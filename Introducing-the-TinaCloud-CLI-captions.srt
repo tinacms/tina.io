@@ -1,0 +1,520 @@
+1
+00:00:00,000 --> 00:00:02,690
+Hey, it's Brook from the Tina team.
+
+2
+00:00:02,690 --> 00:00:06,120
+Vibe coding with TinaCMS has always been super simple,
+
+3
+00:00:06,120 --> 00:00:10,010
+but interacting with TinaCloud has always had to be manual.
+
+4
+00:00:10,010 --> 00:00:13,240
+To manage your projects, you've always had to go to the browser.
+
+5
+00:00:13,240 --> 00:00:15,380
+Well, today I'm super excited to announce
+
+6
+00:00:15,380 --> 00:00:17,900
+a brand new way for you to interact with TinaCloud,
+
+7
+00:00:17,900 --> 00:00:19,600
+and that's through a CLI.
+
+8
+00:00:19,600 --> 00:00:23,480
+Now, power users and vibe coders alike can manage their projects
+
+9
+00:00:23,480 --> 00:00:25,960
+without ever having to leave the terminal.
+
+10
+00:00:25,960 --> 00:00:28,760
+Installing it is as simple as heading to the GitHub page,
+
+11
+00:00:28,760 --> 00:00:30,460
+traversing to the Releases tab,
+
+12
+00:00:30,460 --> 00:00:33,750
+and downloading the latest release for your operating system.
+
+13
+00:00:33,750 --> 00:00:36,240
+With that installed, let's jump into the terminal now
+
+14
+00:00:36,240 --> 00:00:37,820
+and see how we can use it.
+
+15
+00:00:42,030 --> 00:00:43,600
+With the CLI installed,
+
+16
+00:00:43,600 --> 00:00:47,310
+the first thing we need to do is authenticate against TinaCloud.
+
+17
+00:00:47,310 --> 00:00:52,170
+To do so, we can run tinacloud-cli auth login.
+
+18
+00:00:52,170 --> 00:00:55,880
+This is going to automatically open a brand new tab in your browser
+
+19
+00:00:55,880 --> 00:00:58,270
+where you can log in through TinaCloud.
+
+20
+00:00:58,270 --> 00:01:00,260
+If your browser fails to open,
+
+21
+00:01:00,260 --> 00:01:03,280
+you can alternatively copy the URL provided
+
+22
+00:01:03,280 --> 00:01:06,180
+and it will take you to the exact same spot.
+
+23
+00:01:06,180 --> 00:01:09,860
+Since I've previously logged in, it will automatically log me in,
+
+24
+00:01:09,860 --> 00:01:12,500
+and it's now telling me I can close this tab.
+
+25
+00:01:12,500 --> 00:01:13,940
+Navigating back to the terminal,
+
+26
+00:01:13,940 --> 00:01:16,230
+I can see that I've been successfully logged in.
+
+27
+00:01:16,230 --> 00:01:20,750
+To confirm this, we can run tinacloud-cli auth status.
+
+28
+00:01:20,750 --> 00:01:23,120
+tinacloud-cli auth status is going to tell me
+
+29
+00:01:23,120 --> 00:01:26,090
+a little bit of information about the currently logged in user,
+
+30
+00:01:26,090 --> 00:01:28,070
+or whether I'm even logged in at all.
+
+31
+00:01:28,070 --> 00:01:31,180
+So we can see I'm currently signed in as Brook Jeynes.
+
+32
+00:01:31,180 --> 00:01:32,530
+Awesome.
+
+33
+00:01:32,530 --> 00:01:35,820
+As we previously saw, we can log in, log out,
+
+34
+00:01:35,820 --> 00:01:40,200
+and see the status of our user account via the auth subcommand.
+
+35
+00:01:40,200 --> 00:01:42,760
+The org subcommand allows us to list
+
+36
+00:01:42,760 --> 00:01:45,900
+any organization our account is currently in.
+
+37
+00:01:45,900 --> 00:01:49,100
+The project subcommand allows us to see information
+
+38
+00:01:49,100 --> 00:01:51,200
+about any projects that we may have.
+
+39
+00:01:51,200 --> 00:01:54,980
+We're able to list the projects, see the status of projects.
+
+40
+00:01:54,980 --> 00:01:57,760
+We're able to update information about our projects,
+
+41
+00:01:57,760 --> 00:02:01,240
+such as the site URLs or protected branches if you have that enabled.
+
+42
+00:02:01,240 --> 00:02:04,940
+And you're even able to create projects, which is really, really cool.
+
+43
+00:02:04,940 --> 00:02:07,530
+The final subcommand is configure.
+
+44
+00:02:07,530 --> 00:02:11,140
+So in the previous 2 subcommands, org and project,
+
+45
+00:02:11,140 --> 00:02:14,240
+both of these require you to pass in the project ID
+
+46
+00:02:14,240 --> 00:02:17,550
+and the organization ID that you're trying to interact with.
+
+47
+00:02:17,550 --> 00:02:20,510
+This can get a little bit tedious and a little bit finicky
+
+48
+00:02:20,510 --> 00:02:23,230
+to have to pass through every single time.
+
+49
+00:02:23,230 --> 00:02:25,450
+What the configure command will do is
+
+50
+00:02:25,450 --> 00:02:27,880
+if you're in a local TinaCMS project
+
+51
+00:02:27,880 --> 00:02:30,640
+and an existing TinaCloud project exists,
+
+52
+00:02:30,640 --> 00:02:33,440
+we'll try and figure out which project you're referencing,
+
+53
+00:02:33,440 --> 00:02:37,570
+and we'll save the org ID and the project ID of that project
+
+54
+00:02:37,570 --> 00:02:39,650
+inside of your tina folder.
+
+55
+00:02:39,650 --> 00:02:42,580
+Then any command you run from that point onwards
+
+56
+00:02:42,580 --> 00:02:46,870
+will reference those credentials unless specifically overridden.
+
+57
+00:02:46,870 --> 00:02:48,880
+To see the configure command in action,
+
+58
+00:02:48,880 --> 00:02:52,580
+I'm here in my local tina-cloud-starter project,
+
+59
+00:02:52,580 --> 00:02:55,810
+and I've got a GitHub repository already tied to it.
+
+60
+00:02:55,810 --> 00:02:59,390
+If I go ahead and run tinacloud-cli configure,
+
+61
+00:02:59,390 --> 00:03:00,680
+it's going to take a little bit of time
+
+62
+00:03:00,680 --> 00:03:03,540
+to try and guess which project I'm referring to.
+
+63
+00:03:03,540 --> 00:03:04,640
+And we can see here,
+
+64
+00:03:04,640 --> 00:03:07,780
+hey, would you like to continue with the tina-cloud-starter project
+
+65
+00:03:07,780 --> 00:03:10,600
+that's currently in this organization?
+
+66
+00:03:10,600 --> 00:03:13,020
+I'm going to say yes, that sounds fantastic.
+
+67
+00:03:13,020 --> 00:03:16,480
+And it's gone ahead and written to my tina folder
+
+68
+00:03:16,480 --> 00:03:18,750
+a tinacloud.json file.
+
+69
+00:03:18,750 --> 00:03:21,600
+If we take a look at what that looks like,
+
+70
+00:03:23,510 --> 00:03:27,260
+we can see it simply contains the org ID and the project ID.
+
+71
+00:03:27,260 --> 00:03:33,210
+Now any subsequent command, say project list or even project status,
+
+72
+00:03:33,210 --> 00:03:35,500
+is going to reference those tokens
+
+73
+00:03:35,500 --> 00:03:37,840
+instead of asking us to provide them.
+
+74
+00:03:37,840 --> 00:03:40,200
+And we can see that it has successfully returned
+
+75
+00:03:40,200 --> 00:03:42,720
+our tina-cloud-starter project.
+
+76
+00:03:42,720 --> 00:03:46,040
+While a CLI is cool, what it does open up
+
+77
+00:03:46,040 --> 00:03:48,960
+is a wide range of possibilities and ways for you
+
+78
+00:03:48,960 --> 00:03:53,550
+to simplify the creation of TinaCloud projects using AI.
+
+79
+00:03:53,550 --> 00:03:55,380
+In our previous video,
+
+80
+00:03:55,380 --> 00:03:58,800
+Hark was able to fully vibe code a TinaCMS project,
+
+81
+00:03:58,800 --> 00:04:01,400
+but he was stuck at the final crucial part,
+
+82
+00:04:01,400 --> 00:04:04,050
+which was actually creating a TinaCloud project.
+
+83
+00:04:04,050 --> 00:04:07,410
+Well, now I can simply prompt AI to do that for me.
+
+84
+00:04:07,410 --> 00:04:11,040
+So I'm here in an OpenCode instance and I've prompted AI to,
+
+85
+00:04:11,040 --> 00:04:13,600
+for my local TinaCMS project,
+
+86
+00:04:13,600 --> 00:04:17,610
+create a TinaCloud project using the new tinacloud-cli.
+
+87
+00:04:17,610 --> 00:04:20,720
+It's first done some self-exploration of the CLI
+
+88
+00:04:20,720 --> 00:04:23,440
+to try to figure out, you know, what commands it has available
+
+89
+00:04:23,440 --> 00:04:24,990
+and what it can do.
+
+90
+00:04:24,990 --> 00:04:28,700
+It was then able to identify the set of steps that we have to do,
+
+91
+00:04:28,700 --> 00:04:30,320
+such as make sure we're authenticated
+
+92
+00:04:30,320 --> 00:04:32,100
+and then list out the organizations
+
+93
+00:04:32,100 --> 00:04:35,090
+and create the project from there.
+
+94
+00:04:35,090 --> 00:04:37,440
+It then asked me, "Hey, do I want to use a specific name?"
+
+95
+00:04:37,440 --> 00:04:38,820
+"And am I already logged in?"
+
+96
+00:04:38,820 --> 00:04:42,410
+I told it I want to use the project name from AI.
+
+97
+00:04:42,410 --> 00:04:47,920
+It then did some more ideating and figured out a creation plan,
+
+98
+00:04:47,920 --> 00:04:49,750
+and after telling it to go,
+
+99
+00:04:49,750 --> 00:04:53,660
+it was able to successfully run the create project command,
+
+100
+00:04:53,660 --> 00:04:56,470
+passing in all of the information that I provided.
+
+101
+00:04:56,470 --> 00:04:57,540
+In addition to that,
+
+102
+00:04:57,540 --> 00:05:01,470
+it also configured my local project automatically for me.
+
+103
+00:05:01,470 --> 00:05:04,020
+So any future command I run will now have
+
+104
+00:05:04,020 --> 00:05:08,340
+the brand new org and project ID preconfigured for me.
+
+105
+00:05:08,340 --> 00:05:11,040
+Creating projects isn't the only cool thing you can do.
+
+106
+00:05:11,040 --> 00:05:15,110
+This now opens up a whole list of automations that you could do,
+
+107
+00:05:15,110 --> 00:05:18,760
+such as, hey, list out all of my TinaCloud projects
+
+108
+00:05:18,760 --> 00:05:22,330
+that don't have staging URLs and configure them for me.
+
+109
+00:05:22,330 --> 00:05:27,290
+In addition to the documentation in the project's repository,
+
+110
+00:05:27,290 --> 00:05:31,220
+as well as the quick help menus through the CLI itself,
+
+111
+00:05:31,220 --> 00:05:35,090
+we've also got some additional documentation on the tina.io website.
+
+112
+00:05:35,090 --> 00:05:39,060
+So jumping over to tina.io, going to the docs for TinaCMS,
+
+113
+00:05:39,060 --> 00:05:41,860
+and traversing to the TinaCloud side menu
+
+114
+00:05:41,860 --> 00:05:44,420
+and hitting the new TinaCloud CLI docs page.
+
+115
+00:05:44,420 --> 00:05:47,600
+We've got some additional information here on how to install it,
+
+116
+00:05:47,600 --> 00:05:48,760
+how to get started,
+
+117
+00:05:48,760 --> 00:05:52,680
+and a brief overview of the commands that are available.
+
+118
+00:05:52,680 --> 00:05:55,020
+Jumping over to the roadmap now,
+
+119
+00:05:55,020 --> 00:05:57,920
+we've got some really cool features planned in the near future,
+
+120
+00:05:57,920 --> 00:06:00,620
+such as preconfigured Copilot instructions
+
+121
+00:06:00,620 --> 00:06:02,380
+and more ways for you to interact
+
+122
+00:06:02,380 --> 00:06:05,590
+with your TinaCloud projects via the CLI.
+
+123
+00:06:05,590 --> 00:06:07,900
+If you've got some really cool use cases
+
+124
+00:06:07,900 --> 00:06:09,440
+that you want to showcase off,
+
+125
+00:06:09,440 --> 00:06:13,330
+especially with the use of AI, or you just have some feature requests,
+
+126
+00:06:13,330 --> 00:06:16,250
+make sure to put them in our community Discord
+
+127
+00:06:16,250 --> 00:06:19,020
+or the GitHub discussions.
+
+128
+00:06:19,020 --> 00:06:21,720
+I want to extend a really big thank you for watching this video,
+
+129
+00:06:21,720 --> 00:06:23,540
+and I hope to catch you in the next one.
+
+130
+00:06:23,540 --> 00:06:25,820
+This is Brook from Tina, signing off.
+

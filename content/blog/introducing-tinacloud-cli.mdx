@@ -7,15 +7,20 @@ date: '2026-11-27T00:00:00.000Z'
 author: Brook Jeynes
 ---
 
-Create and configure TinaCloud projects from your terminal, or hand the setup to your AI coding agent. The TinaCMS team built the TinaCloud CLI (`tinacloud`) so you can check project status and update site URLs without opening the dashboard. Use `@tinacms/cli` for local TinaCMS development, and `tinacloud` for your TinaCloud organizations and projects.
+Create and configure TinaCloud projects from your terminal, or hand the setup
+to your AI coding agent. The TinaCMS team built the TinaCloud CLI (`tinacloud`)
+so you can check project status and update site URLs without opening the
+dashboard. Use `@tinacms/cli` for local TinaCMS development, and `tinacloud`
+for your TinaCloud organizations and projects.
 
 <Youtube embedSrc="https://www.youtube.com/embed/jN_tmVhRG14" caption="The TinaCloud CLI is here, making it possible to manage TinaCloud projects entirely from the terminal." minutes="6" />
 
 ## Get started
 
 You can download the latest release for your operating system from the [GitHub
-releases page](https://github.com/tinacms/tinacloud-cli/releases) or, if you're
-on Mac or Linux, you can run the command below to install it automatically.
+releases page](https://github.com/tinacms/tinacloud-cli/releases) or, if
+you're on macOS or Linux, you can run the command below to install it
+automatically.
 
 ```sh
 curl -L https://github.com/tinacms/tinacloud-cli/raw/main/scripts/install.sh | bash
@@ -41,11 +46,26 @@ tinacloud org list
 tinacloud project list --org-id <organization-id>
 ```
 
+In addition to being able to read from TinaCloud, the CLI is also able to
+create projects and update their settings.
+
+```bash
+tinacloud project create --org-id <organization-id> --name my-site --repo-url https://github.com/org/my-site
+tinacloud project update site-url add --url https://staging.example.com
+```
+
 If you're working in an existing local TinaCMS project, running `tinacloud
 configure` from the project directory will try to find the matching TinaCloud
 project and save the organization and project IDs in `tina/tinacloud.json`.
 Subsequent commands can use those IDs without asking you to pass them each
 time; you can still provide different IDs explicitly.
+
+<UpdateCallout
+  body={<>
+    `tina/tinacloud.json` only holds a projects organization and project ID
+    and is thus safe to commit if desired.
+  </>}
+/>
 
 ```bash
 tinacloud configure
@@ -60,10 +80,17 @@ TinaCMS project. The agent could then check authentication, find the connected
 organization and create the project for you. It could also configure the local
 project so future commands can use the saved IDs.
 
+You can use the `--json` flag for structured output that agents and scripts can
+parse. For interactive commands such as `configure` and `project create`, you
+can pass `--no-input` to run without prompts, supplying the required values as
+flags instead.
+
 You could try a prompt like:
 
 ```text
-Create a TinaCloud project for this local TinaCMS project using the TinaCloud CLI. Check that I'm signed in, ask me which organization to use, and confirm the project details before creating it.
+Create a TinaCloud project for this local TinaCMS project using the TinaCloud
+CLI. Check that I'm signed in, ask me which organization to use, and confirm
+the project details before creating it.
 ```
 
 The CLI opens up many more opportunities for automation. For example, you could
