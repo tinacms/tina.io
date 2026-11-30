@@ -1,0 +1,69 @@
+---
+seo:
+  title: '意外发生：2026年11月新闻 - 新的登录和更安全的保存'
+  description: '11月更新：TinaCloud登录现在运行在WorkOS上，富文本组件保存您输入的内容，必需标签被检查，构建不再因文件不足而停止。'
+title: '意外发生：2026年11月新闻 - 新的登录和更安全的保存'
+date: '2026-11-27T00:00:00.000Z'
+author: 'TinaCMS团队'
+prev: content/blog-zh/2026-10-month-to-date.mdx
+next: ''
+---
+
+团队又忙碌起来了 🦙。以下是11月的富文本修复、编辑器改进和新的TinaCloud登录，包括截至11月26日的发布内容。
+
+**要获取本次汇总中发布的所有TinaCMS修复，请[按照升级指南](/docs/guides/upgrade-to-latest-version)并使用TinaCMS 3.15.2和`@tinacms/cli` 4.0.5或更高版本。**
+
+## 📦 TinaCMS更新
+
+### ✍️ 保存您输入内容的富文本
+
+- **引号、反斜杠和换行符：** 富文本组件中包含引号、反斜杠或换行符的值现在可以保存并加载回不变。不包含这些字符的值保存方式与之前完全相同。([#7958](https://github.com/tinacms/tinacms/pull/7958))
+- **负数和图像列表：** 负数不再破坏块，富文本组件上的图像列表可以加载回。([#7958](https://github.com/tinacms/tinacms/pull/7958))
+- **空的项目符号：** 带有空项目符号的富文本字段再次保存。([#7951](https://github.com/tinacms/tinacms/pull/7951))
+
+**开发者注意：** 富文本组件上的数字和布尔值现在必须是真实的数字或布尔值。如果不是，保存将失败，并显示一个命名字段的消息。在升级之前，请查看[`@tinacms/mdx` 2.4.2发布说明](https://github.com/tinacms/tinacms/releases/tag/%40tinacms/mdx%402.4.2)。
+
+### 🏷️ 编辑时更少的障碍
+
+- **必需标签：** 必需标签字段现在在为空时显示“必需”，而不是在没有标签的情况下保存。([#7923](https://github.com/tinacms/tinacms/pull/7923))
+- **可视化编辑中的引用：** 在预览中点击引用会聚焦侧边栏中的引用字段。([#7994](https://github.com/tinacms/tinacms/pull/7994))
+- **对象列表：** 点击目标为对象列表的字段不再打开空字段组。
+
+### 🛠️ 针对开发者
+
+- **在Cloudflare Workers上的构建：** `tinacms build`不再在具有1024个打开文件限制的主机（如Cloudflare Workers Builds）上因`EMFILE: too many open files`而失败。([#8019](https://github.com/tinacms/tinacms/pull/8019))
+- **安全更新：** CLI不再引入受[GHSA-7mx3-vvmw-hjmv](https://github.com/advisories/GHSA-7mx3-vvmw-hjmv)影响的`@graphql-tools/utils`版本。([#7966](https://github.com/tinacms/tinacms/pull/7966))
+
+### 🚀 V4持续成型
+
+- **仍在进行中：** V4尚未发布。阅读[TinaCMS v4: 我们的进展](/blog/tinacms-v4-progress)以获取完整的介绍。
+- **新的主页屏幕：** 管理界面在主页屏幕上打开。
+- **更安全的保存：** 被阻止的保存显示**解决N个错误**，**全部保存**位于顶部栏。
+- **插件：** 插件模型允许您在不分叉TinaCMS的情况下添加功能。
+
+## ☁️ TinaCloud更新
+
+### 🔐 新的登录，现在上线
+
+- **WorkOS登录：** TinaCloud现在使用WorkOS进行登录，而不是AWS Cognito。阅读[身份验证更改文章](/blog/october-tinacloud-auth-changes)以获取详细信息。
+- **密码用户：** 下次登录时重置您的密码。
+- **双因素用户：** 下次登录时重新注册。
+
+### 👤 账户和仪表板
+
+- **删除您的账户：** 您可以从仪表板中删除自己的TinaCloud账户。
+- **更整洁的安全设置：** MFA卡现在与其他安全设置匹配。
+- **更清晰的通知：** 仪表板有新的屏幕用于暂停注册、账户设置、维护和禁用账户。
+- **旧版本的帮助：** 如果您从旧版本的TinaCMS登录，登录会指向身份验证更改文章。
+
+## 跟上社交动态
+
+关注产品更新、教程和团队新闻：
+
+- X: [@tinacms](https://x.com/tinacms)
+- LinkedIn: [TinaCMS](https://www.linkedin.com/company/tinacms)
+- YouTube: [@TinaCMS](https://youtube.com/@TinaCMS)
+- Bluesky: [@tina.io](https://bsky.app/profile/tina.io)
+- Discord: [来和我们聊天！](https://tina.io/discord)
+
+下次再见 👋🦙
