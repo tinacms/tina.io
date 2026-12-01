@@ -17,14 +17,29 @@ for your TinaCloud organizations and projects.
 
 ## Get started
 
-You can download the latest release for your operating system from the [GitHub
-releases page](https://github.com/tinacms/tinacloud-cli/releases) or, if
-you're on macOS or Linux, you can run the command below to install it
-automatically.
+On macOS and Linux, we recommend installing with [Homebrew](https://brew.sh):
+
+```sh
+brew install tinacms/tap/tinacloud
+```
+
+Homebrew installs the binary, man pages, and `bash`, `zsh` and `fish` shell
+completions. Upgrade with `brew upgrade tinacloud`. To remove it, run
+`brew uninstall tinacloud` and `brew untap tinacms/tap`.
+
+If you don't use Homebrew, you can run the install script on macOS or Linux
+instead:
 
 ```sh
 curl -fsSL https://github.com/tinacms/tinacloud-cli/raw/main/scripts/install.sh | bash
 ```
+
+The script installs to `~/.local/bin` without `sudo`, verifies SHA256
+checksums, and prints uninstall instructions.
+
+You can also download the latest release for your operating system, including
+Windows, from the [GitHub releases
+page](https://github.com/tinacms/tinacloud-cli/releases).
 
 Once installed, sign in via your browser and check your session:
 
