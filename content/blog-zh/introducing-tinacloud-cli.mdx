@@ -1,0 +1,78 @@
+---
+seo:
+  title: 介绍 TinaCloud CLI | TinaCMS 博客
+  description: 使用新的 TinaCloud CLI 从终端创建和管理 TinaCloud 项目。
+title: 介绍 TinaCloud CLI
+date: '2026-12-01T00:00:00.000Z'
+author: Brook Jeynes
+---
+
+从终端创建和配置 TinaCloud 项目，或者将设置交给你的 AI 编码代理。TinaCMS 团队构建了 TinaCloud CLI (`tinacloud`)，这样你可以在不打开仪表板的情况下检查项目状态和更新站点 URL。使用 `@tinacms/cli` 进行本地 TinaCMS 开发，使用 `tinacloud` 管理你的 TinaCloud 组织和项目。
+
+<Youtube embedSrc="https://www.youtube.com/embed/jN_tmVhRG14" caption="TinaCloud CLI 简介。" minutes="6" />
+
+## 开始使用
+
+你可以从 [GitHub 发布页面](https://github.com/tinacms/tinacloud-cli/releases) 下载适用于你的操作系统的最新版本，或者，如果你使用的是 macOS 或 Linux，可以运行以下命令自动安装。
+
+```sh
+curl -fsSL https://github.com/tinacms/tinacloud-cli/raw/main/scripts/install.sh | bash
+```
+
+安装完成后，通过浏览器登录并检查你的会话：
+
+```bash
+tinacloud auth login
+tinacloud auth status
+```
+
+## 从终端管理你的项目
+
+CLI 可以列出你的组织和项目，从 GitHub 仓库创建项目，显示项目状态并管理项目的站点 URL 和受保护分支。
+
+例如：
+
+```bash
+tinacloud org list
+tinacloud project list --org-id <organization-id>
+```
+
+除了能够从 TinaCloud 读取数据外，CLI 还可以创建项目并更新其设置。
+
+```bash
+tinacloud project create --org-id <organization-id> --name my-site --repo-url https://github.com/org/my-site
+tinacloud project update site-url add --url https://staging.example.com
+```
+
+如果你正在处理现有的本地 TinaCMS 项目，请从项目目录运行 `tinacloud configure`。它将尝试找到匹配的 TinaCloud 项目，并将组织和项目 ID 保存在 `tina/tinacloud.json` 中，以便后续命令不需要每次传递它们。要定位不同的项目，请传递 `--org-id` 和 `--project-id`。
+
+<UpdateCallout
+  body={<>
+    `tina/tinacloud.json` 仅保存项目的组织和项目 ID，因此如果需要，可以安全地提交。
+  </>}
+/>
+
+```bash
+tinacloud configure
+tinacloud project status
+```
+
+## 将 CLI 与你的 AI 编码代理一起使用
+
+大多数命令接受 `--json` 标志，因此 AI 编码代理可以读取输出并对其进行操作。例如，你可以要求你的代理为本地 TinaCMS 项目创建一个 TinaCloud 项目。它可以检查你是否已登录，询问使用哪个组织，创建项目，然后运行 `tinacloud configure`，以便后续命令使用保存的 ID。
+
+你可以使用 `--json` 标志获取结构化输出，以便代理和脚本可以解析。对于交互式命令，如 `configure` 和 `project create`，你可以传递 `--no-input` 以在没有提示的情况下运行，改为通过标志提供所需的值。
+
+你可以尝试这样的提示：
+
+```text
+使用 TinaCloud CLI 为此本地 TinaCMS 项目创建一个 TinaCloud 项目。检查我是否已登录，询问我使用哪个组织，并在创建项目之前确认项目详细信息。
+```
+
+你还可以要求你的代理查找缺少暂存站点 URL 的项目，并使用 `tinacloud project update site-url add` 添加一个。
+
+## 试试看
+
+查看 [TinaCloud CLI 文档](https://tina.io/docs/tinacloud/tinacloud-cli) 了解每个命令和更多示例，或从终端运行 `tinacloud --help`。
+
+有使用案例或功能请求？在 [Discord](https://discord.com/invite/zumN63Ybpf) 或 [GitHub 讨论](https://github.com/tinacms/tinacms/discussions) 中与我们分享。
