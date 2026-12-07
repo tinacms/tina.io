@@ -11,6 +11,9 @@ const TINA_DOCS_LANDING_URL = 'https://tina-docs-landing.vercel.app';
 const GEO_URL =
   process.env.GEO_URL || 'https://tinacms-geo-lead-capture-xi.vercel.app';
 const DOCS_UPSTREAM_URL = process.env.DOCS_UPSTREAM_URL?.replace(/\/$/, '');
+// Keep in step with EN_ORIGIN in utils/i18n/domains.ts (TypeScript, so it
+// can't be required from this file).
+const SITE_ORIGIN = 'https://tina.io';
 
 /**
  * @type {import('next').NextConfig}
@@ -145,9 +148,13 @@ const config = {
   },
 
   async headers() {
-    // No CORS headers here: the site and its API routes are same-origin only,
-    // so browsers block cross-origin reads by default.
+    // The site and its API routes are same-origin only. Leaving the CORS header
+    // out is not enough on Vercel, which adds `Access-Control-Allow-Origin: *`
+    // to static files and prerendered pages that don't set one, so name our
+    // own origin instead. Same-origin requests ignore the header, so tinaio.cn
+    // and preview deployments are unaffected.
     const headers = [
+      { key: 'Access-Control-Allow-Origin', value: SITE_ORIGIN },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
       { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
     ];
@@ -165,6 +172,7 @@ const config = {
       { key: 'Access-Control-Allow-Headers', value: 'Accept, Content-Type' },
     ];
 
+    // Order matters: when two rules set the same header, the later one wins.
     return [
       { source: '/:path*', headers },
       { source: '/api/github-metadata', headers: publicReadCorsHeaders },
