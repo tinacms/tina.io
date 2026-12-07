@@ -151,8 +151,9 @@ const config = {
     // The site and its API routes are same-origin only. Leaving the CORS header
     // out is not enough on Vercel, which adds `Access-Control-Allow-Origin: *`
     // to static files and prerendered pages that don't set one, so name our
-    // own origin instead. Same-origin requests ignore the header, so tinaio.cn
-    // and preview deployments are unaffected.
+    // own origin instead. Same-origin requests ignore the header, so pages on
+    // tinaio.cn and preview deployments load as before. This also covers the
+    // deployments proxied under /docs, /tinadocs and /geo.
     const headers = [
       { key: 'Access-Control-Allow-Origin', value: SITE_ORIGIN },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -172,10 +173,18 @@ const config = {
       { key: 'Access-Control-Allow-Headers', value: 'Accept, Content-Type' },
     ];
 
+    // The blog's comment widget runs in an iframe on giscus.app and loads this
+    // stylesheet (GISCUS_THEME_URL) with crossorigin="anonymous", so the
+    // browser drops the theme unless giscus.app is allowed to read it.
+    const giscusThemeCorsHeaders = [
+      { key: 'Access-Control-Allow-Origin', value: 'https://giscus.app' },
+    ];
+
     // Order matters: when two rules set the same header, the later one wins.
     return [
       { source: '/:path*', headers },
       { source: '/api/github-metadata', headers: publicReadCorsHeaders },
+      { source: '/giscus-light-theme.css', headers: giscusThemeCorsHeaders },
     ];
   },
 
