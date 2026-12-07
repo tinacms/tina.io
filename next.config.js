@@ -144,18 +144,10 @@ const config = {
     SSW_GTM_ID: process.env.SSW_GTM_ID,
   },
 
-  // Avoiding CORS error, more here: https://vercel.com/support/articles/how-to-enable-cors
   async headers() {
+    // No CORS headers here: the site and its API routes are same-origin only,
+    // so browsers block cross-origin reads by default.
     const headers = [
-      { key: 'Access-Control-Allow-Origin', value: '*' },
-      {
-        key: 'Access-Control-Allow-Methods',
-        value: 'GET,OPTIONS,PATCH,DELETE,POST,PUT',
-      },
-      {
-        key: 'Access-Control-Allow-Headers',
-        value: 'Accept, Content-Length, Content-Type',
-      },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
       { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
     ];
@@ -163,7 +155,20 @@ const config = {
       headers.push({ key: 'X-Robots-Tag', value: 'noindex' });
     }
 
-    return [{ source: '/:path*', headers }];
+    // The one deliberate exception. TinaDocs sites (tinacms/tina-docs-demo and
+    // every site built from that starter) call this read-only endpoint from
+    // the browser on their own domains, so it has to allow any origin. It
+    // returns public GitHub commit data and takes no cookies or credentials.
+    const publicReadCorsHeaders = [
+      { key: 'Access-Control-Allow-Origin', value: '*' },
+      { key: 'Access-Control-Allow-Methods', value: 'GET, OPTIONS' },
+      { key: 'Access-Control-Allow-Headers', value: 'Accept, Content-Type' },
+    ];
+
+    return [
+      { source: '/:path*', headers },
+      { source: '/api/github-metadata', headers: publicReadCorsHeaders },
+    ];
   },
 
   async redirects() {
