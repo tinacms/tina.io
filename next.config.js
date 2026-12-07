@@ -166,7 +166,8 @@ const config = {
     // The one deliberate exception. TinaDocs sites (tinacms/tina-docs-demo and
     // every site built from that starter) call this read-only endpoint from
     // the browser on their own domains, so it has to allow any origin. It
-    // returns public GitHub commit data and takes no cookies or credentials.
+    // returns GitHub commit metadata for the repo the caller names and reads
+    // no cookies or credentials from the browser.
     const publicReadCorsHeaders = [
       { key: 'Access-Control-Allow-Origin', value: '*' },
       { key: 'Access-Control-Allow-Methods', value: 'GET, OPTIONS' },
