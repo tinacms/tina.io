@@ -41,12 +41,12 @@ const TYPOGRAPHY: OutlineSection = {
 };
 
 const COLOUR: OutlineSection = {
-  id: 'colour',
-  title: 'Colour',
+  id: 'color',
+  title: 'Color',
   intro:
-    "Each role sets its own text colour, so components don't name colours. To change a text colour, change the surface under it.",
+    "Each role sets its own text color, so components don't name colors. To change a text color, change the surface under it.",
   groups: [
-    { id: 'text-colours', title: 'Text colours' },
+    { id: 'text-colors', title: 'Text colors' },
     { id: 'surfaces', title: 'Surfaces' },
     { id: 'lines', title: 'Lines' },
     { id: 'inks', title: 'Inks' },

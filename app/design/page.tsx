@@ -65,7 +65,7 @@ import { SegmentedToggleExample } from './SegmentedToggleExample';
 export const metadata: Metadata = {
   title: 'Tina.io Style Guide | TinaCMS',
   description:
-    'Pick the type role, colour and button level for anything on tina.io.',
+    'Pick the type role, color and button level for anything on tina.io.',
   robots: { index: false, follow: false },
 };
 
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
  */
 
 const TYPOGRAPHY = sectionOf('typography');
-const COLOUR = sectionOf('colour');
+const COLOUR = sectionOf('color');
 const BUTTONS = sectionOf('buttons');
 const LINKS = sectionOf('links');
 const NAVIGATION = sectionOf('navigation');
@@ -103,7 +103,7 @@ export default function StyleGuidePage() {
           />
           <h1 className={PAGE_TITLE}>Tina.io Style Guide</h1>
           <p className={`${BODY} mt-4 max-w-3xl`}>
-            Use this page to pick the type role, colour and button level for
+            Use this page to pick the type role, color and button level for
             anything on tina.io. Each example uses the same code as the live
             site.
           </p>
@@ -157,8 +157,8 @@ export default function StyleGuidePage() {
 
         <Section id={COLOUR.id} title={COLOUR.title} intro={COLOUR.intro}>
           <Group
-            id="text-colours"
-            title="Text colours"
+            id="text-colors"
+            title="Text colors"
             intro="Check these when you add a role. The values live in app/global.css."
           >
             <GuideTable
@@ -186,7 +186,7 @@ export default function StyleGuidePage() {
           <Group
             id="surfaces"
             title="Surfaces"
-            intro="Put a SURFACE on the chip, pill or row with the fill, and give its text a role. The role takes the paired colour."
+            intro="Put a SURFACE on the chip, pill or row with the fill, and give its text a role. The role takes the paired color."
           >
             <GuideTable
               columns={['Example', 'Surface', 'Use for']}
@@ -445,7 +445,7 @@ export default function StyleGuidePage() {
             <Group
               id="text-links"
               title="Text links"
-              intro="TextLink for a standalone “Read more →”: SLUB in the link colour, underlined, always ending in the short arrow. No other arrow or icon. Inside a card that is itself the link, use as=&quot;span&quot;. Links inside a sentence are LINK."
+              intro="TextLink for a standalone “Read more →”: SLUB in the link color, underlined, always ending in the short arrow. No other arrow or icon. Inside a card that is itself the link, use as=&quot;span&quot;. Links inside a sentence are LINK."
             >
               <div className="flex flex-wrap items-center gap-8">
                 <TextLink href="#text-links">Read more</TextLink>
@@ -455,7 +455,7 @@ export default function StyleGuidePage() {
             <Group
               id="social-links"
               title="Social links"
-              intro="SocialLinks: button size in the neutral outline (white, a light slate border that darkens on hover), an ink label and each network’s own logo colour; in dark mode every logo is near-white. Not a button level, so a row of them needs no Primary."
+              intro="SocialLinks: button size in the neutral outline (white, a light slate border that darkens on hover), an ink label and each network’s own logo color; in dark mode every logo is near-white. Not a button level, so a row of them needs no Primary."
             >
               <SocialLinks links={TINA_SOCIAL_LINKS} />
             </Group>

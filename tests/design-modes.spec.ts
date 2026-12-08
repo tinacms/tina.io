@@ -748,7 +748,7 @@ test.describe('map', () => {
             ).size,
         );
         const strip = document.querySelector(
-          'section#colour > :first-child > :last-child',
+          'section#color > :first-child > :last-child',
         );
         const shown = Array.from(strip?.querySelectorAll('span') ?? []).filter(
           (span) => span.getClientRects().length > 0,
