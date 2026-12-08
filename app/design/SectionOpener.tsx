@@ -72,7 +72,7 @@ const TextLinks = () => (
 /** Each section's graphic, keyed by the section's id. */
 const GRAPHICS: Record<string, () => ReactNode> = {
   typography: TypeScale,
-  colour: ColourStrip,
+  color: ColourStrip,
   buttons: ButtonLevels,
   links: TextLinks,
   // The combined section the page had before Links and Navigation split.

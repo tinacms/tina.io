@@ -292,9 +292,9 @@ export const ROLE_GROUPS: RoleGroup[] = [
 /** The rules, phrased as what to do. */
 export const TYPE_RULES = [
   'Give text one role, and add only layout classes beside it: margin, padding, alignment, width, truncation.',
-  'Fonts, sizes, weights and colours come with the role. IBM Plex Sans ships 500 and 600 only, so headings have no bold.',
+  'Fonts, sizes, weights and colors come with the role. IBM Plex Sans ships 500 and 600 only, so headings have no bold.',
   'On a dark or orange container, put ON_DARK on the container. The roles inside turn white.',
-  'On a chip, pill or coloured row, put a SURFACE on it. The role inside takes the paired colour.',
+  'On a chip, pill or colored row, put a SURFACE on it. The role inside takes the paired color.',
   'Wrap markdown in RICH_TEXT. It maps headings, paragraphs, links and code onto the roles.',
   'If no role fits, add one to styles/tailwind.css, typography.ts and typography.guide.ts, then use it.',
 ];
@@ -302,8 +302,8 @@ export const TYPE_RULES = [
 /** Agreed exceptions: hand-set type here is expected, not a bug. */
 export const TYPE_EXCEPTIONS = [
   'Button labels: the button levels set them (role-button-label). See Buttons below.',
-  'Syntax-highlighting colours in code blocks and the homepage terminal.',
-  'Data-driven brand colours, like partner tier badges.',
+  'Syntax-highlighting colors in code blocks and the homepage terminal.',
+  'Data-driven brand colors, like partner tier badges.',
   'Icons, social icons and logos.',
   'The two-tone homepage headings, until the team decides.',
   'TinaCMS admin field components, which render inside the editor.',
@@ -369,7 +369,7 @@ export const TEXT_COLOURS: {
     swatch: 'bg-link',
     usedBy: ['LINK', 'EYEBROW_LINK', 'NAV_LINK', 'TITLE_LINK'],
     useFor:
-      'Links. TITLE_LINK only turns this colour on hover; NAV_LINK takes it on light only, and is white on dark.',
+      'Links. TITLE_LINK only turns this color on hover; NAV_LINK takes it on light only, and is white on dark.',
   },
 ];
 
@@ -403,7 +403,7 @@ export const PAGE_BACKGROUNDS: {
     label: 'Plain page',
     name: 'pagePlain',
     useFor:
-      'The page colour with no wash: white in light, the dark page in dark. The ground under a sky band, like this page below its map.',
+      'The page color with no wash: white in light, the dark page in dark. The ground under a sky band, like this page below its map.',
   },
   {
     label: 'Card',
@@ -463,7 +463,7 @@ export const SURFACE_GUIDE: {
     example: 'The migration is complete.',
     role: 'BODY',
     useFor:
-      'Good-news callouts in a post, like UpdateCallout. Text keeps its normal colour.',
+      'Good-news callouts in a post, like UpdateCallout. Text keeps its normal color.',
   },
   {
     name: 'warning',

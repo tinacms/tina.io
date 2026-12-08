@@ -45,7 +45,7 @@ const PREVIEWS: Record<string, ReactNode> = {
       ))}
     </div>
   ),
-  colour: (
+  color: (
     <div aria-hidden className="grid w-full grid-cols-3 gap-2">
       {TEXT_COLOURS.map((colour) => (
         <span
