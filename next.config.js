@@ -11,6 +11,9 @@ const TINA_DOCS_LANDING_URL = 'https://tina-docs-landing.vercel.app';
 const GEO_URL =
   process.env.GEO_URL || 'https://tinacms-geo-lead-capture-xi.vercel.app';
 const DOCS_UPSTREAM_URL = process.env.DOCS_UPSTREAM_URL?.replace(/\/$/, '');
+// Keep in step with EN_ORIGIN in utils/i18n/domains.ts (TypeScript, so it
+// can't be required from this file).
+const SITE_ORIGIN = 'https://tina.io';
 
 /**
  * @type {import('next').NextConfig}
@@ -144,18 +147,15 @@ const config = {
     SSW_GTM_ID: process.env.SSW_GTM_ID,
   },
 
-  // Avoiding CORS error, more here: https://vercel.com/support/articles/how-to-enable-cors
   async headers() {
+    // The site and its API routes are same-origin only. Leaving the CORS header
+    // out is not enough on Vercel, which adds `Access-Control-Allow-Origin: *`
+    // to static files and prerendered pages that don't set one, so name our
+    // own origin instead. Same-origin requests ignore the header, so pages on
+    // tinaio.cn and preview deployments load as before. This also covers the
+    // deployments proxied under /docs, /tinadocs and /geo.
     const headers = [
-      { key: 'Access-Control-Allow-Origin', value: '*' },
-      {
-        key: 'Access-Control-Allow-Methods',
-        value: 'GET,OPTIONS,PATCH,DELETE,POST,PUT',
-      },
-      {
-        key: 'Access-Control-Allow-Headers',
-        value: 'Accept, Content-Length, Content-Type',
-      },
+      { key: 'Access-Control-Allow-Origin', value: SITE_ORIGIN },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
       { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
     ];
@@ -163,7 +163,30 @@ const config = {
       headers.push({ key: 'X-Robots-Tag', value: 'noindex' });
     }
 
-    return [{ source: '/:path*', headers }];
+    // The one deliberate exception. TinaDocs sites (tinacms/tina-docs-demo and
+    // every site built from that starter) call this read-only endpoint from
+    // the browser on their own domains, so it has to allow any origin. It
+    // returns GitHub commit metadata for the repo the caller names and reads
+    // no cookies or credentials from the browser.
+    const publicReadCorsHeaders = [
+      { key: 'Access-Control-Allow-Origin', value: '*' },
+      { key: 'Access-Control-Allow-Methods', value: 'GET, OPTIONS' },
+      { key: 'Access-Control-Allow-Headers', value: 'Accept, Content-Type' },
+    ];
+
+    // The blog's comment widget runs in an iframe on giscus.app and loads this
+    // stylesheet (GISCUS_THEME_URL) with crossorigin="anonymous", so the
+    // browser drops the theme unless giscus.app is allowed to read it.
+    const giscusThemeCorsHeaders = [
+      { key: 'Access-Control-Allow-Origin', value: 'https://giscus.app' },
+    ];
+
+    // Order matters: when two rules set the same header, the later one wins.
+    return [
+      { source: '/:path*', headers },
+      { source: '/api/github-metadata', headers: publicReadCorsHeaders },
+      { source: '/giscus-light-theme.css', headers: giscusThemeCorsHeaders },
+    ];
   },
 
   async redirects() {
