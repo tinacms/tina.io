@@ -1,0 +1,271 @@
+{
+  "versionNumber": "2026.11.11",
+  "dateReleased": "2026-12-18T00:15:12Z",
+  "changesObject": [
+    {
+      "changesTitle": "✨ Features",
+      "changesList": [
+        {
+          "changesDescription": "fix(dashboard): show a revealed token on one line inside the copy button",
+          "gitHubName": "joshbermanssw",
+          "gitHubLink": "https://github.com/joshbermanssw"
+        },
+        {
+          "changesDescription": "fix(identity): derive WorkOS user IDs as UUID v5 instead of hand-built v8",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "fix(identity): make MFA enrolment safe and audited before WorkOS goes live",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "feat: auto-generate a Public Search token (search:read) behind a flag",
+          "gitHubName": "joshbermanssw",
+          "gitHubLink": "https://github.com/joshbermanssw"
+        },
+        {
+          "changesDescription": "feat: auto-disable API tokens when they leak (#4529)",
+          "gitHubName": "0xharkirat",
+          "gitHubLink": "https://github.com/0xharkirat"
+        },
+        {
+          "changesDescription": "♻️ TinaCloud - Show more of a tina_ token in the mask",
+          "gitHubName": "0xharkirat",
+          "gitHubLink": "https://github.com/0xharkirat"
+        },
+        {
+          "changesDescription": "🐛 TinaCloud - Send the leaked-token email from the identity queue",
+          "gitHubName": "0xharkirat",
+          "gitHubLink": "https://github.com/0xharkirat"
+        },
+        {
+          "changesDescription": "🐛 TinaCloud - Email the org admins when a leaked token's project has no admin",
+          "gitHubName": "0xharkirat",
+          "gitHubLink": "https://github.com/0xharkirat"
+        },
+        {
+          "changesDescription": "fix(identity): answer a transient WorkOS refresh failure with 503 instead of 401",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "⚡ CI - Cut the \"Run tests\" step time in Build serverless",
+          "gitHubName": "wicksipedia",
+          "gitHubLink": "https://github.com/wicksipedia"
+        },
+        {
+          "changesDescription": "chore: add the Sprint 131 review and Sprint 132 forecast",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "feat(identity): bind the editor's refresh token to a key the browser cannot export",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "fix(security): reject unsafe site_url wildcard origins",
+          "gitHubName": "Aibono1225",
+          "gitHubLink": "https://github.com/Aibono1225"
+        },
+        {
+          "changesDescription": "fix(infra): bring the identity router back under the Lambda env budget",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "🐛 Git Authoring setup: let new users pick Act as bot without GitHub",
+          "gitHubName": "wicksipedia",
+          "gitHubLink": "https://github.com/wicksipedia"
+        },
+        {
+          "changesDescription": "Hide the sign-up survey with a flag, and manage flags in admin",
+          "gitHubName": "wicksipedia",
+          "gitHubLink": "https://github.com/wicksipedia"
+        },
+        {
+          "changesDescription": "feat(auth): accept only WorkOS tokens",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "refactor(dashboard): remove Amplify and the Cognito sign-in code",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "chore: add the Sprint 132 to 136 reviews and Sprint 133 to 137 forecasts",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "🧹 Retire the WORKOS_AUTH feature flag",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "feat: register site MCP addresses with WorkOS",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "chore: use the team's Sprint 131 review and Sprint 132 forecast",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "chore: use TinaCMS colours in the sprint review emails",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "fix(identity): accept pending project invites after sign-in",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "fix: send invitees with an existing account to sign-in instead of sign-up",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "fix(infra): drop the unused Cognito domain from the identity router",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "🐛 Sync WorkOS email changes onto the stored user record",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "fix(identity): send editors back to their site when sign-in fails",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "fix: save project settings when no MCP address is set",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "ci: stop a deploy when a WorkOS sign-in setting is missing",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "🐛 Reconcile verified WorkOS email changes at sign-in and update marketing contacts",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "🧪 Restore dashboard survey and sign-out tests with mocked AuthKit",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "chore(deps): pin the dashboard to vite 8.3.7",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "fix(dashboard): clarify Cloudflare Worker build message",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "chore: remove the unused LoginWrapper component",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        }
+      ]
+    },
+    {
+      "changesTitle": "👒 Dependencies",
+      "changesList": [
+        {
+          "changesDescription": "chore(deps): bump isomorphic-git from 1.29.0 to 1.44.12[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump fflate from 0.4.8 to 0.4.9[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump diff from 5.2.0 to 5.2.2[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump mdast-util-to-hast from 13.2.0 to 13.2.2[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump dompurify from 3.4.17 to 3.5.1[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump cross-spawn from 6.0.6 to 6.0.10[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump ws from 7.5.11 to 7.5.15[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump the patch-and-minor group across 1 directory with 5 updates[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump the patch-and-minor group across 1 directory with 4 updates[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump github.com/klauspost/compress from 1.18.7 to 1.20.2 in /identity[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump github.com/mattn/go-sqlite3 from 1.14.53 to 1.14.54 in /identity in the patch-and-minor group[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps): bump semver from 7.8.5 to 7.8.6[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps-dev): bump vite from 8.3.3 to 8.3.7 in /e2e/tinacms-compat[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        },
+        {
+          "changesDescription": "chore(deps-dev): bump vite from 8.3.5 to 8.3.7[bot]",
+          "gitHubName": "dependabot",
+          "gitHubLink": "https://github.com/dependabot"
+        }
+      ]
+    },
+    {
+      "changesTitle": "New Contributors",
+      "changesList": [
+        {
+          "changesDescription": "their first contribution",
+          "gitHubName": "0xharkirat",
+          "gitHubLink": "https://github.com/0xharkirat"
+        }
+      ]
+    }
+  ]
+}
