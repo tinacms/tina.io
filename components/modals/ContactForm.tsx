@@ -13,8 +13,11 @@ import {
 import { StatusMessage, type StatusType } from '@/component/ui/StatusMessage';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { HONEYPOT_FIELD, PARTNER_APPLICATION } from '@/utils/contactForm';
+import { isLogoErrorReason, type LogoErrorReason } from '@/utils/logoUpload';
 import { addToMailchimp } from '@/utils/mailchimp_helper';
 import { Button } from '../ui';
+import { LogoUploadField } from './LogoUploadField';
 
 interface FormData {
   firstName: string;
@@ -120,7 +123,7 @@ const VARIANTS: Record<
       "Tell us about yourself and the work you do. We'll be in touch about joining the TinaCMS partner program.",
     messagePlaceholder: 'Tell us about your work *',
     submitLabel: 'Apply',
-    inquiryType: 'Partner application',
+    inquiryType: PARTNER_APPLICATION,
     showNewsletter: false,
   },
 };
@@ -166,6 +169,8 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
     ? 'Tell us about your agency *'
     : config.messagePlaceholder;
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
+  const [logo, setLogo] = useState<File | null>(null);
+  const [logoError, setLogoError] = useState<LogoErrorReason | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [message, setMessage] = useState<{
     text: string;
@@ -173,15 +178,31 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
   }>({ text: '', type: '' });
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Read from the DOM, not state: bots often set values without the events
+    // React listens for.
+    const honeypot = e.currentTarget.elements.namedItem(HONEYPOT_FIELD);
     setIsProcessing(true);
     setMessage({ text: '', type: '' });
+    setLogoError(null);
+
+    // Multipart rather than JSON so the logo can come along. The browser sets
+    // the Content-Type boundary itself.
+    const body = new FormData();
+    for (const [key, value] of Object.entries(formData)) {
+      body.append(key, String(value));
+    }
+    if (config.inquiryType) {
+      body.append('inquiryType', config.inquiryType);
+    }
+    if (variant === 'partner' && logo) {
+      body.append('logo', logo);
+    }
+    if (honeypot instanceof HTMLInputElement) {
+      body.append(HONEYPOT_FIELD, honeypot.value);
+    }
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, inquiryType: config.inquiryType }),
-      });
+      const response = await fetch('/api/contact', { method: 'POST', body });
 
       if (response.ok) {
         if (formData.subscribeNewsletter) {
@@ -196,11 +217,21 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
           type: 'success',
         });
         setFormData(initialFormData);
+        setLogo(null);
+        setLogoError(null);
       } else {
-        setMessage({
-          text: '',
-          type: 'error',
-        });
+        const result = await response.json().catch(() => null);
+        if (isLogoErrorReason(result?.logoError)) {
+          // Shown on the logo field itself, not as a form-wide error. Drop
+          // the file, as the field does when its own check fails.
+          setLogo(null);
+          setLogoError(result.logoError);
+        } else {
+          setMessage({
+            text: '',
+            type: 'error',
+          });
+        }
       }
     } catch (error) {
       console.error('Error submitting contact form:', error);
@@ -394,6 +425,15 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
               />
             </>
           )}
+          {(isAgency || isSoleDeveloper) && (
+            <LogoUploadField
+              file={logo}
+              error={logoError}
+              disabled={isProcessing}
+              onFileChange={setLogo}
+              onError={setLogoError}
+            />
+          )}
           <Textarea
             placeholder="Sites you've built with TinaCMS *"
             name="tinaSites"
@@ -449,6 +489,17 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
         required
         className="w-full min-h-[100px] resize-y"
       />
+      <div className="sr-only" aria-hidden="true">
+        <label>
+          Leave this field blank
+          <input
+            type="text"
+            name={HONEYPOT_FIELD}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
       {config.showNewsletter && (
         <label className="flex items-center gap-2 cursor-pointer select-none">
           <input

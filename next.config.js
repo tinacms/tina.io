@@ -154,10 +154,11 @@ const config = {
     // own origin instead. Same-origin requests ignore the header, so pages on
     // tinaio.cn and preview deployments load as before. This also covers the
     // deployments proxied under /docs, /tinadocs and /geo.
+    const frameAncestors = "frame-ancestors 'self'";
     const headers = [
       { key: 'Access-Control-Allow-Origin', value: SITE_ORIGIN },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-      { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+      { key: 'Content-Security-Policy', value: frameAncestors },
     ];
     if (process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview') {
       headers.push({ key: 'X-Robots-Tag', value: 'noindex' });
@@ -181,9 +182,23 @@ const config = {
       { key: 'Access-Control-Allow-Origin', value: 'https://giscus.app' },
     ];
 
+    // An SVG opened on its own is a document, and any script in it runs on
+    // tina.io. Logos and diagrams never need script, so block it for every
+    // .svg: files added by hand, and anything that got past the partner
+    // form's sanitiser (#5040). SVGs in <img> never run script, so pages are
+    // unaffected. Repeats frame-ancestors because this replaces the catch-all
+    // header rather than adding to it.
+    const svgHeaders = [
+      {
+        key: 'Content-Security-Policy',
+        value: `${frameAncestors}; script-src 'none'`,
+      },
+    ];
+
     // Order matters: when two rules set the same header, the later one wins.
     return [
       { source: '/:path*', headers },
+      { source: '/:path*.svg', headers: svgHeaders },
       { source: '/api/github-metadata', headers: publicReadCorsHeaders },
       { source: '/giscus-light-theme.css', headers: giscusThemeCorsHeaders },
     ];
