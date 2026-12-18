@@ -2,7 +2,7 @@
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import type React from 'react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import {
   BODY,
   BODY_SMALL,
@@ -13,7 +13,11 @@ import {
 import { StatusMessage, type StatusType } from '@/component/ui/StatusMessage';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { HONEYPOT_FIELD, PARTNER_APPLICATION } from '@/utils/contactForm';
+import {
+  HONEYPOT_FIELD,
+  PARTNER_APPLICATION,
+  TINACLOUD_REQUIRED_MESSAGE,
+} from '@/utils/contactForm';
 import { isLogoErrorReason, type LogoErrorReason } from '@/utils/logoUpload';
 import { addToMailchimp } from '@/utils/mailchimp_helper';
 import { Button } from '../ui';
@@ -35,6 +39,7 @@ interface FormData {
   referralSource: string;
   message: string;
   subscribeNewsletter: boolean;
+  usesTinaCloud: boolean;
 }
 
 const partnerTypeOptions = ['Sole developer', 'Agency'];
@@ -88,6 +93,32 @@ const FormSelect = ({
     </select>
     <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" />
   </div>
+);
+
+const FormCheckbox = ({
+  checked,
+  onChange,
+  disabled,
+  describedBy,
+  children,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled?: boolean;
+  describedBy?: string;
+  children: React.ReactNode;
+}) => (
+  <label className="flex items-center gap-2 cursor-pointer select-none">
+    <input
+      type="checkbox"
+      checked={checked}
+      onChange={(e) => onChange(e.target.checked)}
+      disabled={disabled}
+      aria-describedby={describedBy}
+      className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500 cursor-pointer"
+    />
+    <span className={BODY_SMALL}>{children}</span>
+  </label>
 );
 
 type ContactVariant = 'contact' | 'partner';
@@ -152,6 +183,7 @@ const initialFormData: FormData = {
   referralSource: '',
   message: '',
   subscribeNewsletter: false,
+  usesTinaCloud: false,
 };
 
 export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
@@ -169,6 +201,9 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
     ? 'Tell us about your agency *'
     : config.messagePlaceholder;
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
+  const lacksTinaCloudExperience =
+    variant === 'partner' && !formData.usesTinaCloud;
+  const tinaCloudMessageId = useId();
   const [logo, setLogo] = useState<File | null>(null);
   const [logoError, setLogoError] = useState<LogoErrorReason | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -216,7 +251,12 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
           text: "Thanks for reaching out! We'll be in touch soon.",
           type: 'success',
         });
-        setFormData(initialFormData);
+        // Keep the TinaCloud answer so the requirement message doesn't
+        // reappear under the success message.
+        setFormData({
+          ...initialFormData,
+          usesTinaCloud: formData.usesTinaCloud,
+        });
         setLogo(null);
         setLogoError(null);
       } else {
@@ -302,193 +342,238 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
           )}
         </StatusMessage>
       )}
-      <div className="flex flex-col gap-4 md:flex-row w-full">
-        <Input
-          placeholder="First name *"
-          name="firstName"
-          type="text"
-          value={formData.firstName}
-          onChange={handleInputChange}
-          disabled={isProcessing}
-          required
-          className="w-full"
-        />
-        <Input
-          placeholder="Last name *"
-          name="lastName"
-          type="text"
-          value={formData.lastName}
-          onChange={handleInputChange}
-          disabled={isProcessing}
-          required
-          className="w-full"
-        />
-      </div>
-      <Input
-        placeholder="Email *"
-        name="email"
-        type="email"
-        // type="email" alone accepts "a@b"; the pattern keeps the stricter
-        // domain.tld rule while letting the browser report it on the field.
-        pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
-        title="Enter a valid email address, e.g. name@example.com"
-        value={formData.email}
-        onChange={handleInputChange}
-        disabled={isProcessing}
-        required
-        className="w-full"
-      />
-      <Input
-        placeholder="Phone number"
-        name="phone"
-        type="tel"
-        value={formData.phone}
-        onChange={handleInputChange}
-        disabled={isProcessing}
-        className="w-full"
-      />
-      <Input
-        placeholder={companyPlaceholder}
-        name="company"
-        type="text"
-        value={formData.company}
-        onChange={handleInputChange}
-        disabled={isProcessing}
-        required={isAgency}
-        className="w-full"
-      />
       {variant === 'partner' && (
-        <>
-          <FormSelect
-            name="partnerType"
-            required
-            placeholder="Are you a sole developer or an agency? *"
-            options={partnerTypeOptions}
-            value={formData.partnerType}
-            onChange={(e) =>
-              // Reset the type-specific answers when switching so hidden fields
-              // don't get submitted with stale values.
-              setFormData((prev) => ({
-                ...prev,
-                partnerType: e.target.value,
-                agencySize: '',
-                availability: '',
-              }))
+        <div className="flex flex-col gap-2">
+          <FormCheckbox
+            checked={formData.usesTinaCloud}
+            onChange={(usesTinaCloud) =>
+              setFormData((prev) => ({ ...prev, usesTinaCloud }))
             }
             disabled={isProcessing}
-          />
-          {isAgency && (
-            <>
-              <Input
-                placeholder="Agency website *"
-                name="portfolioUrl"
-                type="url"
-                value={formData.portfolioUrl}
-                onChange={handleInputChange}
-                onBlur={handleUrlBlur}
-                disabled={isProcessing}
-                required
-                className="w-full"
-              />
-              <FormSelect
-                name="agencySize"
-                required
-                placeholder="How many developers on your team? *"
-                options={agencySizeOptions}
-                value={formData.agencySize}
-                onChange={handleInputChange}
-                disabled={isProcessing}
-              />
-            </>
+            describedBy={
+              lacksTinaCloudExperience ? tinaCloudMessageId : undefined
+            }
+          >
+            I have experience using TinaCloud *
+          </FormCheckbox>
+          {lacksTinaCloudExperience && (
+            <StatusMessage type="warning">
+              <span id={tinaCloudMessageId}>{TINACLOUD_REQUIRED_MESSAGE}</span>
+            </StatusMessage>
           )}
-          {isSoleDeveloper && (
-            <>
-              <Input
-                placeholder="Portfolio or website *"
-                name="portfolioUrl"
-                type="url"
-                value={formData.portfolioUrl}
-                onChange={handleInputChange}
-                onBlur={handleUrlBlur}
-                disabled={isProcessing}
-                required
-                className="w-full"
-              />
-              <FormSelect
-                name="availability"
-                required
-                placeholder="What's your availability? *"
-                options={availabilityOptions}
-                value={formData.availability}
-                onChange={handleInputChange}
-                disabled={isProcessing}
-              />
-            </>
-          )}
-          {(isAgency || isSoleDeveloper) && (
-            <LogoUploadField
-              file={logo}
-              error={logoError}
-              disabled={isProcessing}
-              onFileChange={setLogo}
-              onError={setLogoError}
-            />
-          )}
-          <Textarea
-            placeholder="Sites you've built with TinaCMS *"
-            name="tinaSites"
-            rows={3}
-            value={formData.tinaSites}
-            onChange={handleInputChange}
-            disabled={isProcessing}
-            required
-            className="w-full resize-y"
-          />
+        </div>
+      )}
+      {/* A disabled fieldset disables every control inside it, the Apply
+          button included. */}
+      <fieldset
+        disabled={lacksTinaCloudExperience}
+        className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0"
+      >
+        <div className="flex flex-col gap-4 md:flex-row w-full">
           <Input
-            placeholder={
-              isAgency
-                ? 'GitHub organisation or profile (optional)'
-                : 'GitHub profile *'
-            }
-            name="githubUrl"
-            type="url"
-            value={formData.githubUrl}
+            placeholder="First name *"
+            name="firstName"
+            type="text"
+            value={formData.firstName}
             onChange={handleInputChange}
-            onBlur={handleUrlBlur}
             disabled={isProcessing}
-            required={!isAgency}
+            required
             className="w-full"
           />
-          <Textarea
-            placeholder="How much have you worked with TinaCMS before? *"
-            name="tinaExperience"
-            rows={3}
-            value={formData.tinaExperience}
+          <Input
+            placeholder="Last name *"
+            name="lastName"
+            type="text"
+            value={formData.lastName}
             onChange={handleInputChange}
             disabled={isProcessing}
             required
-            className="w-full resize-y"
+            className="w-full"
           />
-        </>
-      )}
-      <FormSelect
-        name="referralSource"
-        placeholder="How did you hear about us?"
-        options={referralOptions}
-        value={formData.referralSource}
-        onChange={handleInputChange}
-        disabled={isProcessing}
-      />
-      <Textarea
-        placeholder={messagePlaceholder}
-        name="message"
-        rows={4}
-        value={formData.message}
-        onChange={handleInputChange}
-        disabled={isProcessing}
-        required
-        className="w-full min-h-[100px] resize-y"
-      />
+        </div>
+        <Input
+          placeholder="Email *"
+          name="email"
+          type="email"
+          // type="email" alone accepts "a@b"; the pattern keeps the stricter
+          // domain.tld rule while letting the browser report it on the field.
+          pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+          title="Enter a valid email address, e.g. name@example.com"
+          value={formData.email}
+          onChange={handleInputChange}
+          disabled={isProcessing}
+          required
+          className="w-full"
+        />
+        <Input
+          placeholder="Phone number"
+          name="phone"
+          type="tel"
+          value={formData.phone}
+          onChange={handleInputChange}
+          disabled={isProcessing}
+          className="w-full"
+        />
+        <Input
+          placeholder={companyPlaceholder}
+          name="company"
+          type="text"
+          value={formData.company}
+          onChange={handleInputChange}
+          disabled={isProcessing}
+          required={isAgency}
+          className="w-full"
+        />
+        {variant === 'partner' && (
+          <>
+            <FormSelect
+              name="partnerType"
+              required
+              placeholder="Are you a sole developer or an agency? *"
+              options={partnerTypeOptions}
+              value={formData.partnerType}
+              onChange={(e) =>
+                // Reset the type-specific answers when switching so hidden fields
+                // don't get submitted with stale values.
+                setFormData((prev) => ({
+                  ...prev,
+                  partnerType: e.target.value,
+                  agencySize: '',
+                  availability: '',
+                }))
+              }
+              disabled={isProcessing}
+            />
+            {isAgency && (
+              <>
+                <Input
+                  placeholder="Agency website *"
+                  name="portfolioUrl"
+                  type="url"
+                  value={formData.portfolioUrl}
+                  onChange={handleInputChange}
+                  onBlur={handleUrlBlur}
+                  disabled={isProcessing}
+                  required
+                  className="w-full"
+                />
+                <FormSelect
+                  name="agencySize"
+                  required
+                  placeholder="How many developers on your team? *"
+                  options={agencySizeOptions}
+                  value={formData.agencySize}
+                  onChange={handleInputChange}
+                  disabled={isProcessing}
+                />
+              </>
+            )}
+            {isSoleDeveloper && (
+              <>
+                <Input
+                  placeholder="Portfolio or website *"
+                  name="portfolioUrl"
+                  type="url"
+                  value={formData.portfolioUrl}
+                  onChange={handleInputChange}
+                  onBlur={handleUrlBlur}
+                  disabled={isProcessing}
+                  required
+                  className="w-full"
+                />
+                <FormSelect
+                  name="availability"
+                  required
+                  placeholder="What's your availability? *"
+                  options={availabilityOptions}
+                  value={formData.availability}
+                  onChange={handleInputChange}
+                  disabled={isProcessing}
+                />
+              </>
+            )}
+            {(isAgency || isSoleDeveloper) && (
+              <LogoUploadField
+                file={logo}
+                error={logoError}
+                disabled={isProcessing}
+                onFileChange={setLogo}
+                onError={setLogoError}
+              />
+            )}
+            <Textarea
+              placeholder="Sites you've built with TinaCMS *"
+              name="tinaSites"
+              rows={3}
+              value={formData.tinaSites}
+              onChange={handleInputChange}
+              disabled={isProcessing}
+              required
+              className="w-full resize-y"
+            />
+            <Input
+              placeholder={
+                isAgency
+                  ? 'GitHub organisation or profile (optional)'
+                  : 'GitHub profile *'
+              }
+              name="githubUrl"
+              type="url"
+              value={formData.githubUrl}
+              onChange={handleInputChange}
+              onBlur={handleUrlBlur}
+              disabled={isProcessing}
+              required={!isAgency}
+              className="w-full"
+            />
+            <Textarea
+              placeholder="How much have you worked with TinaCMS before? *"
+              name="tinaExperience"
+              rows={3}
+              value={formData.tinaExperience}
+              onChange={handleInputChange}
+              disabled={isProcessing}
+              required
+              className="w-full resize-y"
+            />
+          </>
+        )}
+        <FormSelect
+          name="referralSource"
+          placeholder="How did you hear about us?"
+          options={referralOptions}
+          value={formData.referralSource}
+          onChange={handleInputChange}
+          disabled={isProcessing}
+        />
+        <Textarea
+          placeholder={messagePlaceholder}
+          name="message"
+          rows={4}
+          value={formData.message}
+          onChange={handleInputChange}
+          disabled={isProcessing}
+          required
+          className="w-full min-h-[100px] resize-y"
+        />
+        {config.showNewsletter && (
+          <FormCheckbox
+            checked={formData.subscribeNewsletter}
+            onChange={(subscribeNewsletter) =>
+              setFormData((prev) => ({ ...prev, subscribeNewsletter }))
+            }
+            disabled={isProcessing}
+          >
+            Subscribe to the TinaCMS newsletter
+          </FormCheckbox>
+        )}
+        <div className="w-full flex justify-end">
+          <Button type="submit" disabled={isProcessing || !isValidEmail}>
+            {isProcessing ? 'Sending...' : config.submitLabel}
+          </Button>
+        </div>
+      </fieldset>
+      {/* Outside the fieldset: bots skip disabled fields. */}
       <div className="sr-only" aria-hidden="true">
         <label>
           Leave this field blank
@@ -499,30 +584,6 @@ export const ContactForm = ({ variant = 'contact' }: ContactFormProps) => {
             autoComplete="off"
           />
         </label>
-      </div>
-      {config.showNewsletter && (
-        <label className="flex items-center gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={formData.subscribeNewsletter}
-            onChange={(e) =>
-              setFormData((prev) => ({
-                ...prev,
-                subscribeNewsletter: e.target.checked,
-              }))
-            }
-            disabled={isProcessing}
-            className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500 cursor-pointer"
-          />
-          <span className={BODY_SMALL}>
-            Subscribe to the TinaCMS newsletter
-          </span>
-        </label>
-      )}
-      <div className="w-full flex justify-end">
-        <Button type="submit" disabled={isProcessing || !isValidEmail}>
-          {isProcessing ? 'Sending...' : config.submitLabel}
-        </Button>
       </div>
     </form>
   );

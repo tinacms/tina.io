@@ -1,6 +1,10 @@
 import sgMail from '@sendgrid/mail';
 import { type NextRequest, NextResponse } from 'next/server';
-import { HONEYPOT_FIELD, PARTNER_APPLICATION } from '@/utils/contactForm';
+import {
+  HONEYPOT_FIELD,
+  PARTNER_APPLICATION,
+  TINACLOUD_REQUIRED_MESSAGE,
+} from '@/utils/contactForm';
 import {
   detectLogoType,
   LOGO_MIME_TYPES,
@@ -133,6 +137,17 @@ export async function POST(request: NextRequest) {
     const safeInquiryType = INQUIRY_TYPES.includes(inquiryType)
       ? inquiryType
       : null;
+
+    // The form won't submit without it; this stops a direct POST.
+    if (
+      safeInquiryType === PARTNER_APPLICATION &&
+      field('usesTinaCloud') !== 'true'
+    ) {
+      return NextResponse.json(
+        { error: true, message: TINACLOUD_REQUIRED_MESSAGE },
+        { status: 400 },
+      );
+    }
 
     // Only partner applications take a logo; anything else is ignored.
     const logoFile = body.get('logo');
