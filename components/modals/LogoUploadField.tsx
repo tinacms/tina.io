@@ -70,6 +70,7 @@ export const LogoUploadField = ({
     }
     const reason = await checkLogo(selected);
     if (reason) {
+      e.target.value = '';
       onFileChange(null);
       onError(reason);
       return;
