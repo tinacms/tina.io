@@ -14,8 +14,8 @@ import {
   MAX_LOGO_BYTES,
 } from '@/utils/logoUpload';
 
-// The server checks again, and is the only check of what's inside an SVG.
-// This one just tells people about a wrong file straight away.
+// The server checks again; this one just tells people about a wrong file
+// straight away.
 const checkLogo = async (file: File): Promise<LogoErrorReason | null> => {
   if (file.size > MAX_LOGO_BYTES) {
     return 'too-large';
@@ -132,8 +132,7 @@ export const LogoUploadField = ({
         )}
       </div>
       <p id={hintId} className={CAPTION}>
-        SVG, PNG or WebP, up to 2 MB. SVG is best; a PNG should be at least
-        320px wide.
+        PNG or WebP, up to 2 MB, at least 320px wide.
       </p>
       {error && (
         <StatusMessage type="error">

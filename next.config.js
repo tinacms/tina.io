@@ -184,8 +184,8 @@ const config = {
 
     // An SVG opened on its own is a document, and any script in it runs on
     // tina.io. Logos and diagrams never need script, so block it for every
-    // .svg: files added by hand, and anything that got past the partner
-    // form's sanitiser (#5040). SVGs in <img> never run script, so pages are
+    // .svg, including partner logos we add by hand (#5040). SVGs in <img>
+    // never run script, so pages are
     // unaffected. Repeats frame-ancestors because this replaces the catch-all
     // header rather than adding to it.
     const svgHeaders = [

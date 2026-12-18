@@ -1,13 +1,8 @@
 /**
  * @jest-environment node
  */
-// Node, not Jest 25's jsdom, which has no TextEncoder/TextDecoder.
-import {
-  detectLogoType,
-  isLogoErrorReason,
-  logoFileName,
-  stripSvgPreamble,
-} from './logoUpload';
+// Node, not Jest 25's jsdom, which has no TextEncoder.
+import { detectLogoType, isLogoErrorReason, logoFileName } from './logoUpload';
 
 const bytesOf = (text: string) => new TextEncoder().encode(text);
 
@@ -31,23 +26,13 @@ describe('detectLogoType', () => {
     ).toBe(null);
   });
 
-  it('recognises an SVG after an XML declaration, DOCTYPE and comment', () => {
-    const svg = `\uFEFF<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generator: Adobe Illustrator -->
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
-  <!ENTITY ns_svg "http://www.w3.org/2000/svg">
-]>
-<svg xmlns="http://www.w3.org/2000/svg"></svg>`;
-    expect(detectLogoType(bytesOf(svg))).toBe('svg');
-  });
-
   it('rejects a renamed executable', () => {
     expect(detectLogoType(bytesOf('MZ\u0090\u0000\u0003'))).toBe(null);
   });
 
-  it('rejects an HTML page that contains an SVG', () => {
+  it('rejects an SVG, which can carry script', () => {
     expect(
-      detectLogoType(bytesOf('<html><body><svg></svg></body></html>')),
+      detectLogoType(bytesOf('<svg xmlns="http://www.w3.org/2000/svg"></svg>')),
     ).toBe(null);
   });
 
@@ -56,16 +41,10 @@ describe('detectLogoType', () => {
   });
 });
 
-describe('stripSvgPreamble', () => {
-  it('leaves the file from the root element on', () => {
-    expect(stripSvgPreamble('<?xml version="1.0"?>\n<svg/>')).toBe('<svg/>');
-  });
-});
-
 describe('logoFileName', () => {
   it('builds the name from the company', () => {
-    expect(logoFileName('Acme Studio Pty Ltd', 'svg')).toBe(
-      'acme-studio-pty-ltd-logo.svg',
+    expect(logoFileName('Acme Studio Pty Ltd', 'png')).toBe(
+      'acme-studio-pty-ltd-logo.png',
     );
   });
 
@@ -77,12 +56,12 @@ describe('logoFileName', () => {
 
   it('falls back to "partner" when nothing usable is left', () => {
     expect(logoFileName('日本語', 'webp')).toBe('partner-logo.webp');
-    expect(logoFileName('', 'svg')).toBe('partner-logo.svg');
+    expect(logoFileName('', 'png')).toBe('partner-logo.png');
   });
 
   it('caps very long names', () => {
-    expect(logoFileName('a'.repeat(200), 'svg')).toBe(
-      `${'a'.repeat(50)}-logo.svg`,
+    expect(logoFileName('a'.repeat(200), 'png')).toBe(
+      `${'a'.repeat(50)}-logo.png`,
     );
   });
 });

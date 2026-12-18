@@ -12,7 +12,6 @@ import {
   logoFileName,
   MAX_LOGO_BYTES,
 } from '@/utils/logoUpload';
-import { sanitizeSvgLogo } from '@/utils/sanitizeSvgLogo';
 
 // The endpoint is unauthenticated, so anything that lands in the subject line
 // has to come off a known list rather than straight from the request body.
@@ -48,40 +47,14 @@ const prepareLogo = async (
     return { ok: false, reason: 'unsupported-type' };
   }
 
-  let content = Buffer.from(bytes);
-  if (type === 'svg') {
-    let source: string;
-    try {
-      source = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-    } catch {
-      return { ok: false, reason: 'unreadable-svg' };
-    }
-    // Loaded only when an SVG arrives, so the rest of the form never depends
-    // on jsdom.
-    const { JSDOM } = await import('jsdom');
-    const { window } = new JSDOM('');
-    try {
-      const result = sanitizeSvgLogo(source, window);
-      // `=== false` because strictNullChecks is off, and `!result.ok` then
-      // doesn't narrow the union.
-      if (result.ok === false) {
-        return result;
-      }
-      // Attach the cleaned file, never the original.
-      content = Buffer.from(result.svg, 'utf8');
-    } finally {
-      window.close();
-    }
-  }
-
   return {
     ok: true,
     attachment: {
-      content: content.toString('base64'),
+      content: Buffer.from(bytes).toString('base64'),
       filename: logoFileName(applicantName, type),
       type: LOGO_MIME_TYPES[type],
       disposition: 'attachment',
-      sizeLabel: formatSize(content.length),
+      sizeLabel: formatSize(bytes.length),
     },
   };
 };
@@ -159,6 +132,8 @@ export async function POST(request: NextRequest) {
       logoFile.size > 0
     ) {
       const result = await prepareLogo(logoFile, company || applicantName);
+      // `=== false` because strictNullChecks is off, and `!result.ok` then
+      // doesn't narrow the union.
       if (result.ok === false) {
         return NextResponse.json(
           { error: true, logoError: result.reason },
