@@ -9,8 +9,8 @@ import { SectionIndex } from './SectionIndex';
  * with its own toggle, takes its place.
  */
 export const IndexColumn = () => (
-  <aside className="hidden lg:sticky lg:top-0 lg:flex lg:max-h-dvh lg:w-64 lg:shrink-0 lg:flex-col lg:gap-6 lg:py-4 xl:top-24 xl:max-h-[calc(100dvh-theme(spacing.24))]">
-    <ModeToggle className="self-start" />
+  <aside className="hidden lg:sticky lg:top-0 lg:flex lg:max-h-dvh lg:w-64 lg:shrink-0 lg:flex-col lg:gap-8 lg:py-4 xl:top-24 xl:max-h-[calc(100dvh-theme(spacing.24))]">
+    <ModeToggle />
     <SectionIndex
       categories={OUTLINE_CATEGORIES}
       className="min-h-0 overflow-y-auto"

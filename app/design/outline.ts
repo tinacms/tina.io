@@ -86,8 +86,9 @@ const LINKS: OutlineSection = {
 const NAVIGATION: OutlineSection = {
   id: 'navigation',
   title: 'Navigation',
-  intro: `Pagination, dropdown menus, segmented toggles, tabs and the command field. ${ONE_LOOK}`,
+  intro: `Section navigation, pagination, dropdown menus, segmented toggles, tabs and the command field. ${ONE_LOOK}`,
   groups: [
+    { id: 'section-navigation', title: 'Section navigation' },
     { id: 'pagination', title: 'Pagination' },
     { id: 'menus', title: 'Dropdown menus' },
     { id: 'segmented-toggles', title: 'Segmented toggles' },

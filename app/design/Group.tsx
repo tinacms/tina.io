@@ -10,11 +10,7 @@ export type GroupProps = {
   children: ReactNode;
 };
 
-/**
- * One group inside a section: its heading, an optional intro, then its table
- * or examples. A group that shows one component renders as a ComponentBlock,
- * its examples first on a stage.
- */
+/** Each group opens with a heading and optional intro. ComponentBlock frames live examples. */
 export const Group = ({ id, title, intro, children }: GroupProps) => {
   if (id && COMPONENT_BLOCK_IDS.has(id)) {
     return (

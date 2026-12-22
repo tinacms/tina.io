@@ -103,6 +103,12 @@ export const NAV_LINK = 'role-nav-link';
 /** Items inside a nav menu. Body ink, link blue on hover. 18px in the mobile menu, 16px from xl. */
 export const NAV_MENU_LINK = 'role-nav-menu-link';
 
+/** Group headings in a section sidebar. IBM Plex Sans SemiBold 16px, uppercase. */
+export const SECTION_NAV_HEADING = 'role-section-nav-heading';
+
+/** Same-page section indexes and their phone menus. Orange and bold on hover or press. */
+export const SECTION_NAV_LINK = 'role-section-nav-link';
+
 /** Footer column links. IBM Plex Sans SemiBold 16px, uppercase. Use inside ON_DARK. */
 export const FOOTER_LINK = 'role-footer-link';
 

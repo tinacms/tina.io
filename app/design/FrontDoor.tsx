@@ -56,7 +56,10 @@ const PREVIEWS: Record<string, ReactNode> = {
     </div>
   ),
   buttons: (
-    <div aria-hidden className="flex flex-wrap items-center gap-4">
+    <div
+      aria-hidden
+      className="flex w-full flex-wrap items-center justify-center gap-4"
+    >
       {BUTTON_LEVEL_GUIDE.map((guide) => (
         <span key={guide.level} className={BUTTON[guide.level]}>
           {guide.example}
@@ -65,9 +68,8 @@ const PREVIEWS: Record<string, ReactNode> = {
     </div>
   ),
   links: (
-    <div aria-hidden className="flex flex-wrap items-center gap-4">
+    <div aria-hidden className="mx-auto flex">
       <TextLink as="span">Read more</TextLink>
-      <TextLink as="span">See all events</TextLink>
     </div>
   ),
   navigation: (
@@ -103,7 +105,7 @@ export const FrontDoor = ({
               className={`${SURFACE.card} relative grid content-start gap-2 rounded-2xl p-6 shadow-md hover:shadow-lg hover:scale-[1.01] transition-all duration-150 ease-out`}
             >
               <div
-                className={`${SURFACE.well} mb-2 flex min-h-32 items-center overflow-hidden rounded-xl p-4`}
+                className={`${SURFACE.well} mb-2 flex min-h-32 items-center overflow-hidden rounded-xl p-4 ${section.id === 'buttons' ? 'lg:max-xl:-mx-3 lg:max-xl:px-2' : ''}`}
               >
                 {PREVIEWS[section.id]}
               </div>

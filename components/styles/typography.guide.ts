@@ -222,8 +222,22 @@ export const ROLE_GROUPS: RoleGroup[] = [
         name: 'NAV_MENU_LINK',
         example: 'Docs for TinaCMS',
         exampleKind: 'link',
-        useFor: 'Items inside a nav menu.',
+        useFor: 'Items in a site navigation menu.',
         notFor: { job: 'Top-level nav items', instead: 'NAV_LINK' },
+      },
+      {
+        name: 'SECTION_NAV_HEADING',
+        example: 'Foundations',
+        useFor: 'Group headings in a section sidebar.',
+        notFor: { job: 'Group labels in the phone menu', instead: 'EYEBROW' },
+      },
+      {
+        name: 'SECTION_NAV_LINK',
+        example: 'Navigation and forms',
+        exampleKind: 'link',
+        useFor:
+          'Links in a section index or its “On this page” menu. Hover or press for bold orange text. Keyboard focus shows an inset ring.',
+        notFor: { job: 'Site navigation menus', instead: 'NAV_MENU_LINK' },
       },
       {
         name: 'FIELD',
@@ -309,14 +323,16 @@ export const TYPE_EXCEPTIONS = [
   'TinaCMS admin field components, which render inside the editor.',
 ];
 
-/** Text colour tokens, for reference when adding a role. Values live in app/global.css. */
-export const TEXT_COLOURS: {
+type TextColour = {
   token: string;
   /** A bg-* class that fills a swatch with the token. */
   swatch: string;
   usedBy: RoleName[];
   useFor: string;
-}[] = [
+};
+
+/** Default text colors shown in the guide map and section opener. */
+export const TEXT_COLOURS: TextColour[] = [
   {
     token: '--text-heading-*',
     swatch: 'bg-heading',
@@ -348,7 +364,13 @@ export const TEXT_COLOURS: {
   {
     token: '--text-body',
     swatch: 'bg-body',
-    usedBy: ['BODY', 'BODY_SMALL', 'CAPTION', 'NAV_MENU_LINK'],
+    usedBy: [
+      'BODY',
+      'BODY_SMALL',
+      'CAPTION',
+      'NAV_MENU_LINK',
+      'SECTION_NAV_LINK',
+    ],
     useFor: 'Reading text. The site default.',
   },
   {
@@ -360,9 +382,9 @@ export const TEXT_COLOURS: {
   {
     token: '--text-label',
     swatch: 'bg-label',
-    usedBy: ['EYEBROW', 'FOOTER_LEGAL_LINK', 'FIELD'],
+    usedBy: ['EYEBROW', 'SECTION_NAV_HEADING', 'FOOTER_LEGAL_LINK', 'FIELD'],
     useFor:
-      'SLUB, field placeholders and legal links. The same grey as subtle on light; white at 75% on dark.',
+      'SLUB, sidebar headings, field placeholders and legal links. The same gray as subtle in both themes. On ON_DARK surfaces, labels use 75% white.',
   },
   {
     token: '--text-link',
@@ -370,6 +392,18 @@ export const TEXT_COLOURS: {
     usedBy: ['LINK', 'EYEBROW_LINK', 'NAV_LINK', 'TITLE_LINK'],
     useFor:
       'Links. TITLE_LINK only turns this color on hover; NAV_LINK takes it on light only, and is white on dark.',
+  },
+];
+
+/** The reference table also covers the section index's interaction color. */
+export const TEXT_COLOUR_ROWS: TextColour[] = [
+  ...TEXT_COLOURS,
+  {
+    token: '--section-nav-hover',
+    swatch: 'bg-section-nav-hover',
+    usedBy: ['SECTION_NAV_LINK'],
+    useFor:
+      'Section links on hover or press. Orange-700 in light mode and orange-400 in dark mode.',
   },
 ];
 

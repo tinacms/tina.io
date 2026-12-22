@@ -5,6 +5,7 @@ import { BODY_SMALL, CARD_TITLE, LINE } from '@/component/styles/typography';
 export const COMPONENT_BLOCK_IDS = new Set([
   'text-links',
   'social-links',
+  'section-navigation',
   'pagination',
   'neutral-outline',
   'command-field',
@@ -25,10 +26,7 @@ export type ComponentBlockProps = {
   children: ReactNode;
 };
 
-/**
- * One component: its examples first, centred on a stage drawn with a line and
- * no fill, then its name and text. The heading stays first for screen readers.
- */
+/** The heading and description introduce the live examples below them. */
 export const ComponentBlock = ({
   id,
   title,
@@ -41,7 +39,7 @@ export const ComponentBlock = ({
       {intro && <p className={`${BODY_SMALL} mt-1 max-w-3xl`}>{intro}</p>}
     </div>
     <div
-      className={`order-first grid w-full min-w-0 justify-items-center gap-4 rounded-xl border ${LINE.subtle} p-8`}
+      className={`grid w-full min-w-0 justify-items-center gap-4 rounded-xl border ${LINE.subtle} p-8`}
     >
       {children}
     </div>
