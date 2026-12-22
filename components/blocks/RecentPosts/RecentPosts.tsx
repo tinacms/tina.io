@@ -155,10 +155,7 @@ export const RecentPostsBlock = ({ data, index, recentPosts }) => {
             const slug = post._sys.filename;
             const href = getPostHref(post._sys.path);
             return (
-              <div
-                key={slug}
-                className="flex-1 flex flex-col gap-2 md:min-w-80"
-              >
+              <div key={slug} className="flex-1 flex flex-col gap-2">
                 <span className={BODY_MUTED}>{formatDate(post.date)}</span>
                 <DynamicLink href={href} passHref>
                   <h3 className={`${SUB_HEADING} ${TITLE_LINK} inline-block`}>
