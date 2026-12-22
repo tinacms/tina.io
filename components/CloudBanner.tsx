@@ -40,7 +40,7 @@ export function CloudBanner() {
     >
       <div
         className="
-          flex items-center mt-[0.3rem] mb-2 
+          flex items-center mt-[0.3rem] mb-2
           lg:mb-0
         "
       >
@@ -70,7 +70,9 @@ export function CloudBanner() {
               />
             </svg>
 
-            <span className="ml-1">{formatStarCount(starCount)}</span>
+            {starCount > 0 && (
+              <span className="ml-1">{formatStarCount(starCount)}</span>
+            )}
           </span>
         </Link>
       </div>

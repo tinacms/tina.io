@@ -12,6 +12,13 @@ import './global.css';
 import { TailwindIndicator } from '@/component/util/TailwindIndicator';
 import { MODE_SCRIPT } from './design/mode';
 
+/** A shared preview link opts in before paint without reading guide storage. */
+const HOME_PREVIEW_SCRIPT = `
+  if (location.pathname === '/' && new URLSearchParams(location.search).get('theme') === 'dark') {
+    document.documentElement.classList.add('dark');
+  }
+`;
+
 const TinaChatBot = dynamic(() => import('../components/TinaChatBot'), {
   ssr: false,
 });
@@ -57,12 +64,14 @@ export default async function RootLayout({
   const footerData = previewProps.props.file.data;
 
   return (
-    // The /design mode script adds .dark to <html> before React hydrates.
+    // Apply the guide preference or explicit homepage preview before paint.
     <html lang="en" suppressHydrationWarning>
       <head>
         <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string from app/design/mode.ts that sets /design's mode before the first paint
-          dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }}
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: fixed script with no interpolated user input
+          dangerouslySetInnerHTML={{
+            __html: HOME_PREVIEW_SCRIPT + MODE_SCRIPT,
+          }}
         />
         <meta name="theme-color" content="#E6FAF8" />
         <link rel="alternate" type="application/rss+xml" href="/rss.xml" />

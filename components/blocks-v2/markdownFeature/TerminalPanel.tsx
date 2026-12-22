@@ -15,10 +15,8 @@ function TerminalOutput() {
     <div className={`${SURFACE.terminal} px-5 py-4 space-y-3`}>
       <div>
         <p className={CODE_ILLUSTRATION}>
-          <span className="text-[#9ca3af]">$</span>{' '}
-          <span className="text-[#374151]">
-            npx create-tina-app@latest my-blog
-          </span>
+          <span className="text-[#9ca3af]">$</span> npx create-tina-app@latest
+          my-blog
         </p>
         <div className="mt-1 space-y-0.5">
           <p className={CODE_ILLUSTRATION}>

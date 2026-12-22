@@ -254,6 +254,7 @@
   /* The map's marker coral. */
   --coral-500: #ea6d43;
   /* The orange footer picture's five stops (public/svg/orange-bg.svg). */
+  --orange-bg: url('/svg/orange-bg.svg');
   --orange-bg-1: #eb8860;
   --orange-bg-2: #ea6d43;
   --orange-bg-3: #ec4815;
@@ -475,7 +476,7 @@
   /* Bands: the orange footer (its picture), the legal strip under it, the
      small orange, seafoam and blue bands and discs, and the starred corner.
      Their inks are the on-dark white. */
-  --band-footer: url('/svg/orange-bg.svg');
+  --band-footer: var(--orange-bg);
   --band-footer-fill: transparent;
   --band-footer-edge: transparent;
   /* The footer picture's stops, for check:contrast only (the image is what
@@ -651,6 +652,11 @@
   /* Pictures: the sky glow behind quotes and carousels, and the customer
      logo strip. */
   --decor-glow-opacity: 0.5;
+  /* The home sky keeps both endpoints available while the foreground switches. */
+  --decor-day-sky: var(--sky-wash);
+  --decor-day-footer: var(--orange-bg);
+  --decor-night-base: var(--night-veil), var(--night-fade);
+  --decor-night-sky: var(--night-veil), var(--night-sky), var(--night-fade);
   --logo-strip-filter: none;
   /* Pricing plan cards: no fill in light (a shadow draws them), a hover
      wash, a muted card. */
@@ -1124,7 +1130,7 @@
   --timeline-fade-from: var(--blue-600);
   --timeline-fade-via: color-mix(in oklab, var(--blue-500) 30%, transparent); /* oklab, as Tailwind mixes it */
   --timeline-fade-to: color-mix(in oklab, var(--blue-400) 0%, transparent);
-  --band-footer: url('/svg/orange-bg.svg');
+  --band-footer: var(--orange-bg);
   --band-footer-fill: transparent;
   --band-footer-edge: transparent;
   --band-footer-1: var(--orange-bg-1);
@@ -1226,7 +1232,6 @@
 }
 
 html {
-  min-width: 380px;
   width: 100%;
 }
 

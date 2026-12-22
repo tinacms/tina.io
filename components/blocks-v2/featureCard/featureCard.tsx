@@ -21,6 +21,7 @@ const HexagonBackground = ({
   className?: string;
 }) => (
   <div
+    data-feature-hexagon=""
     className={cn(
       'pointer-events-none absolute w-full aspect-square bottom-[-200px] right-[-150px]',
       headlineClass,
@@ -104,8 +105,7 @@ function FeatureCardItem(data: {
             alt={title}
             width={500}
             height={300}
-            className="rounded-md shadow-xl"
-            style={{ objectFit: 'contain' }}
+            className="rounded-md shadow-xl object-contain"
           />
         )}
       </div>

@@ -109,11 +109,12 @@ pre.prism-code.language-json {
 }
 
 @utility bg-heading {
+  @apply from-(--text-heading-highlight) via-(--text-heading-start) to-(--text-heading-end);
   background-image: linear-gradient(
     to bottom,
-    var(--text-heading-highlight) 0%,
-    var(--text-heading-start) 45%,
-    var(--text-heading-end) 100%
+    var(--tw-gradient-from) 0%,
+    var(--tw-gradient-via) 45%,
+    var(--tw-gradient-to) 100%
   );
 }
 
@@ -274,6 +275,11 @@ pre.prism-code.language-json {
   background-size: var(--surface-page-wash-size);
   background-position: var(--surface-page-wash-position);
   background-attachment: fixed;
+  /* Keep the fixed sky behind the page content, even when the header sticks. */
+  &:has(.decor-home-sky) {
+    isolation: isolate;
+    background-image: none;
+  }
 }
 /* The page colour without the wash, for the plain ground under a sky band
    (/design below its map). Fill only, so the roles inside keep their inks. */
@@ -300,11 +306,11 @@ pre.prism-code.language-json {
 /* Glass cards: a wash over the page rather than a solid fill. Light matches
    Tailwind's bg-linear-to-br gradients (in oklab); dark adds the blur. */
 @utility surface-glass {
-  background-image: linear-gradient(to bottom right in oklab, var(--surface-glass-from), var(--surface-glass-to));
+  @apply bg-linear-to-br from-(--surface-glass-from) to-(--surface-glass-to);
   backdrop-filter: var(--surface-glass-filter);
 }
 @utility surface-frosted {
-  background-image: linear-gradient(to bottom right in oklab, var(--surface-frosted-from), var(--surface-frosted-via), var(--surface-frosted-to));
+  @apply bg-linear-to-br from-(--surface-frosted-from) via-(--surface-frosted-via) to-(--surface-frosted-to);
   backdrop-filter: var(--surface-glass-filter);
 }
 
@@ -454,7 +460,8 @@ pre.prism-code.language-json {
 }
 /* The cloud banner: a CSS gradient in sRGB, as its arbitrary value painted. */
 @utility surface-cloud-banner {
-  background-image: linear-gradient(90deg, var(--cloud-banner-1), var(--cloud-banner-2) 33.3%, var(--cloud-banner-3) 100%);
+  @apply from-(--cloud-banner-1) via-(--cloud-banner-2) to-(--cloud-banner-3);
+  background-image: linear-gradient(90deg, var(--tw-gradient-from), var(--tw-gradient-via) 33.3%, var(--tw-gradient-to) 100%);
   border-color: var(--cloud-banner-edge);
   @apply shadow-[0_0_8px_2px_var(--cloud-banner-shadow)];
   backdrop-filter: var(--surface-glass-filter);
@@ -692,6 +699,111 @@ pre.prism-code.language-json {
 }
 @utility decor-sky-glow {
   opacity: var(--decor-glow-opacity);
+}
+/* Fade the live page with the sky. Tailwind's typed gradient stops can
+   interpolate even though a background image itself cannot. */
+:root:has(.decor-home-sky) {
+  --home-fade: 500ms;
+  --home-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --home-delay: 150ms;
+  --home-timing: var(--home-fade) var(--home-ease) var(--home-delay);
+  &.dark {
+    --home-delay: 0ms;
+  }
+  /* Use the lighter well fill for borderless cards against the night sky.
+     Fade out the glass stops so they don't darken the solid fill. */
+  &.dark main :is(.surface-glass, .surface-frosted) {
+    @apply surface-well from-transparent to-transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    &.surface-frosted {
+      @apply via-transparent;
+    }
+    &.hover\:surface-card:hover {
+      @apply surface-glass-hover;
+    }
+  }
+  /* Keep the black feature accent darker than the card as text turns light. */
+  &.dark [data-feature-hexagon].ink-strong {
+    color: var(--surface-page);
+  }
+  /* The footer illustration needs its own layer to fade like the sky. */
+  & .surface-footer-band {
+    @apply relative isolate bg-none;
+    &::before {
+      @apply absolute inset-0 -z-10 bg-cover bg-center pointer-events-none;
+      content: '';
+      background-image: var(--decor-day-footer);
+    }
+  }
+  &.dark .surface-footer-band::before {
+    @apply opacity-0;
+  }
+}
+:root[data-home-fade] {
+  --home-paint: color, background-color, box-shadow, backdrop-filter,
+    --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+
+  & :is(body, [class*="role-"], [class*="ink-"], .arrow-link, .icon-btn, .btn) {
+    transition: color var(--home-timing), background-color var(--home-timing);
+  }
+  & :is([class*="surface-"], .role-page-title, .command-copy) {
+    transition: color var(--home-timing);
+    transition-property: var(--home-paint);
+  }
+  & :is([class*="border"], .command-field, .neutral-outline, .line-subtle, .line-strong) {
+    transition: color var(--home-timing);
+    transition-property: var(--home-paint), border-color;
+  }
+  & .decor-logo-strip {
+    transition: filter var(--home-timing);
+  }
+  & .icon-btn > svg,
+  & .surface-footer-band::before {
+    transition: opacity var(--home-timing);
+  }
+}
+/* The night image includes the navy gradient. Lighten keeps that gradient
+   stationary while the brighter stars move above it. */
+@utility decor-home-sky {
+  @apply fixed inset-0 -z-10 overflow-hidden pointer-events-none;
+  background-image: var(--decor-night-base);
+
+  /* Keep the mask still so falling stars disappear by the midpoint. */
+  & [data-stars] {
+    @apply absolute inset-0 mix-blend-lighten mask-b-from-25% mask-b-to-50%;
+  }
+  & [data-stars]::before,
+  &::after {
+    @apply absolute inset-0;
+    content: '';
+  }
+  & [data-stars]::before {
+    /* Keep brightness and height on the same gentle curve in both directions. */
+    @apply bg-cover bg-bottom transition-[transform,opacity] duration-700;
+    transition-timing-function: var(--home-ease);
+    background-image: var(--decor-night-sky);
+    transform: translateY(24%);
+    opacity: 0;
+  }
+  &::after {
+    /* Let the stars dim as they descend before daylight covers them. */
+    transition: opacity var(--home-timing);
+    background: var(--decor-day-sky) top / 100% 100% no-repeat;
+  }
+  &[data-night='true'] [data-stars]::before {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  &[data-night='true']::after {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:not([data-preview-motion]) [data-stars]::before,
+    &:not([data-preview-motion])::after {
+      transition: none;
+    }
+  }
 }
 @utility decor-logo-strip {
   filter: var(--logo-strip-filter);
