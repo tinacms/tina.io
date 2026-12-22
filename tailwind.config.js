@@ -324,6 +324,7 @@ module.exports = {
         label: 'var(--text-label)',
         link: 'var(--text-link)',
         'link-hover': 'var(--text-link-hover)',
+        'section-nav-hover': 'var(--section-nav-hover)',
         'neutral-border': 'var(--neutral-border)',
         'neutral-border-subtle': 'var(--neutral-border-subtle)',
         selected: 'var(--border-selected)',
