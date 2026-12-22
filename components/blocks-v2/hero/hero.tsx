@@ -83,7 +83,7 @@ export default function HeroV2(data: { data: PageBlocksHeroV2 }) {
         )}
       </div>
       {image && (
-        <div className="relative w-[250px] h-[300px] md:w-[450px] md:h-[500px] mx-auto">
+        <div className="relative max-w-full w-[250px] h-[300px] md:w-[450px] md:h-[500px] mx-auto">
           <Image
             src={image}
             alt={title || 'Hero image'}
