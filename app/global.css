@@ -301,10 +301,11 @@
      design for short labels and secondary links. Don't "fix" this without
      checking with design. */
   --text-on-dark-label: color-mix(in srgb, var(--white) 75%, transparent);
-  /* Links: blue-700 is 6.3:1 on white; hover goes a step darker. Blue keeps
-     orange for the page title. The top-level nav items share this token. */
+  /* Links keep their resting ink and share an orange hover. The orange
+     footer needs white for contrast until its surface turns dark. */
   --text-link: var(--blue-700);
-  --text-link-hover: var(--blue-800);
+  --text-link-hover: var(--orange-700);
+  --footer-link-hover: var(--white);
 
   /* Surface pairs: a fill and the text colour that belongs on it, for chips,
      pills, badges and coloured table rows. A component names the pair (the
@@ -522,7 +523,7 @@
   --social-logo-github: var(--brand-github);
   --social-logo-x: var(--brand-x);
   --ink-external-link: var(--blue-200);
-  --ink-external-link-hover: var(--blue-400);
+  --ink-external-link-hover: var(--orange-700);
   --ink-decor: var(--gray-300);
   /* Scrims behind the drawer, the consent settings (black at 50%, as the code intended) and
      every dialog. Tailwind's black on this site is the ink (--color-black). */
@@ -807,7 +808,8 @@
      grey is a step of the neutral ramp. Mirror each line in .light. */
   /* Links in the email's blue, and a near-white focus ring. */
   --text-link: var(--email-blue-300);
-  --text-link-hover: var(--email-blue-200);
+  --text-link-hover: var(--orange-400);
+  --footer-link-hover: var(--orange-400);
   --focus-ring: var(--neutral-50);
   /* Buttons: Primary and Secondary keep their light gradients and
      white labels; Tertiary is a clear orange-400 outline; icon buttons
@@ -835,7 +837,7 @@
   --segmented-track-to: var(--neutral-900);
   --segmented-track-edge: var(--neutral-500);
   --segmented-ink: var(--neutral-200);
-  /* Top-level nav links in the strong ink, blue on hover. */
+  /* Top-level nav links in the strong ink, orange on hover. */
   --nav-link-ink: var(--neutral-50);
   --pagination-ink: var(--neutral-50);
   --pagination-hover-border: var(--neutral-500);
@@ -887,7 +889,7 @@
   --line-callout-tip: color-mix(in srgb, var(--seafoam-700) 40%, var(--neutral-800));
   /* Blues that follow the links. */
   --ink-external-link: var(--email-blue-300);
-  --ink-external-link-hover: var(--email-blue-200);
+  --ink-external-link-hover: var(--orange-400);
   --ink-blue: var(--email-blue-300);
   --ink-active: var(--email-blue-200);
   --timeline-from: var(--email-blue-300);
@@ -1050,7 +1052,8 @@
 
   /* Component roles, at their :root values. */
   --text-link: var(--blue-700);
-  --text-link-hover: var(--blue-800);
+  --text-link-hover: var(--orange-700);
+  --footer-link-hover: var(--white);
   --focus-ring: var(--ink-900);
   --button-tertiary-fill: var(--white);
   --button-tertiary-border: var(--orange-600);
@@ -1116,7 +1119,7 @@
   --partner-premier-ring: color-mix(in srgb, var(--amber-300) 70%, transparent);
   --line-callout-tip: var(--teal-400);
   --ink-external-link: var(--blue-200);
-  --ink-external-link-hover: var(--blue-400);
+  --ink-external-link-hover: var(--orange-700);
   --ink-blue: var(--blue-600);
   --ink-active: var(--blue-800);
   --timeline-from: var(--blue-700);

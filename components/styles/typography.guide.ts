@@ -189,7 +189,7 @@ export const ROLE_GROUPS: RoleGroup[] = [
         example: 'Tipping the iceberg',
         exampleKind: 'heading-link',
         useFor:
-          'A heading that is a link, like a post title in a list. Ink, link blue on hover.',
+          'A linked heading, like a post title in a list. It turns orange on hover.',
         notFor: { job: 'A link inside text', instead: 'LINK' },
       },
       {
@@ -197,7 +197,7 @@ export const ROLE_GROUPS: RoleGroup[] = [
         example: 'Star us on GitHub',
         exampleKind: 'subtle-link',
         useFor:
-          'A quiet standalone link, like the top banner. Darkens on hover.',
+          'A quiet standalone link, like the top banner. Turns orange on hover.',
         notFor: {
           job: 'A link that should stand out',
           instead: 'EYEBROW_LINK',
@@ -215,7 +215,7 @@ export const ROLE_GROUPS: RoleGroup[] = [
         example: 'TinaCMS',
         exampleKind: 'link',
         useFor:
-          'Top-level nav items. Link blue on light, white on dark; both turn the link hover blue on hover.',
+          'Top-level nav items. Blue in light mode and white in dark mode. Both turn orange on hover.',
         notFor: { job: 'Items inside a nav menu', instead: 'NAV_MENU_LINK' },
       },
       {
@@ -367,9 +367,9 @@ export const TEXT_COLOURS: {
   {
     token: '--text-link',
     swatch: 'bg-link',
-    usedBy: ['LINK', 'EYEBROW_LINK', 'NAV_LINK', 'TITLE_LINK'],
+    usedBy: ['LINK', 'EYEBROW_LINK', 'NAV_LINK'],
     useFor:
-      'Links. TITLE_LINK only turns this color on hover; NAV_LINK takes it on light only, and is white on dark.',
+      'Blue text links. Navigation, titles and text links share an orange hover (--text-link-hover). Links on orange backgrounds stay white.',
   },
 ];
 

@@ -369,12 +369,6 @@
     "reason": "light unchanged, an exception in light only: today's paint, moved onto a role; dark passes or is listed"
   },
   {
-    "fg": "--ink-external-link-hover",
-    "bg": "well",
-    "mode": "light",
-    "reason": "light unchanged, an exception in light only: today's paint, moved onto a role; dark passes or is listed"
-  },
-  {
     "fg": "--text-subtle",
     "bg": "--surface-success",
     "mode": "dark",

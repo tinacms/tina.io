@@ -166,6 +166,9 @@ pre.prism-code.language-json {
   --text-label: var(--text-on-dark-label);
   --text-link: var(--text-on-dark);
   --text-link-hover: var(--text-on-dark);
+  &:is(.surface-footer-band, .surface-legal-band) {
+    --text-link-hover: var(--footer-link-hover);
+  }
   /* Buttons inside follow the band: Primary goes white, Tertiary a white
      outline, focus rings white. */
   --button-primary-from: var(--button-on-dark-fill);
@@ -807,12 +810,12 @@ pre.prism-code.language-json {
   @apply font-sans font-medium text-lg xl:text-base leading-normal tracking-normal normal-case text-body transition-colors hover:text-link-hover;
 }
 @utility role-footer-link {
-  @apply font-ibm-plex font-semibold text-base leading-normal tracking-wide uppercase text-strong;
+  @apply font-ibm-plex font-semibold text-base leading-normal tracking-wide uppercase text-strong hover:text-link-hover;
 }
 /* Legal links under the footer: white at 75% on dark (agreed below AA),
-   solid white on hover. */
+   using the same hover as footer links. */
 @utility role-footer-legal-link {
-  @apply font-sans font-normal text-base leading-normal tracking-normal normal-case text-label transition-colors hover:text-strong;
+  @apply font-sans font-normal text-base leading-normal tracking-normal normal-case text-label transition-colors hover:text-link-hover;
 }
 
 /* Form fields. 16px stops iOS zooming on focus. A select still showing its
@@ -829,16 +832,15 @@ pre.prism-code.language-json {
 }
 
 /* A heading that is a link, like a post title in a list. It keeps its role
-   and ink, and turns link blue on hover. */
+   and ink, and turns orange on hover. */
 @utility title-link {
-  @apply transition-colors hover:text-link;
+  @apply transition-colors hover:text-link-hover;
 }
 
 /* A standalone link that should stay quiet, like the GitHub stars line in
-   the top banner. It keeps its role's colour, no underline, and darkens to
-   ink on hover. */
+   the top banner. It keeps its role's colour until hover and has no underline. */
 @utility subtle-link {
-  @apply transition-colors hover:text-strong;
+  @apply transition-colors hover:text-link-hover;
 }
 
 /* Decorative shimmer on short promo text (the homepage news banner). The
@@ -1024,7 +1026,7 @@ pre.prism-code.language-json {
    outline, with an ink label and the network's own logo colour. Not a
    button level: they sit in rows of their own. */
 @utility social-link {
-  @apply btn neutral-outline;
+  @apply btn neutral-outline hover:text-link-hover;
   color: var(--social-link-ink);
 }
 
@@ -1087,7 +1089,7 @@ pre.prism-code.language-json {
     color: var(--command-menu-icon);
     transition: color 150ms ease-out;
   }
-  /* Doubled so the orange beats the link blue hover in NAV_MENU_LINK. */
+  /* Keep the starter menu’s own orange on its grey hover row. */
   &&:hover {
     background-color: var(--command-menu-hover);
     color: var(--command-menu-hover-ink);
@@ -1111,6 +1113,9 @@ pre.prism-code.language-json {
   &:hover {
     border-color: var(--pagination-hover-border);
   }
+  &:any-link:hover {
+    color: var(--text-link-hover);
+  }
   &[aria-current='page'] {
     @apply neutral-outline;
   }
@@ -1121,6 +1126,8 @@ pre.prism-code.language-json {
 @utility post-card {
   @apply neutral-outline focus-ring flex flex-col gap-1 rounded-lg p-4 transition duration-150 ease-out;
   &:hover {
+    --text-strong: var(--text-link-hover);
+    --text-label: var(--text-link-hover);
     box-shadow: var(--post-card-hover-shadow);
   }
 }
