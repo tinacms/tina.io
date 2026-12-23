@@ -279,6 +279,47 @@ for (const mode of MODES) {
   }
 }
 
+for (const mode of MODES) {
+  test(`link hover uses the shared orange in ${mode} without changing weight`, async ({
+    page,
+  }) => {
+    await openDesign(page);
+    await chooseMode(page, mode);
+    const orange = await modeRoot(page).evaluate((root, mode) => {
+      const token = mode === 'light' ? '--orange-700' : '--orange-400';
+      const hex = getComputedStyle(root).getPropertyValue(token).trim();
+      return hex
+        .match(/[a-f0-9]{2}/gi)
+        .map((pair) => parseInt(pair, 16))
+        .join(', ');
+    }, mode);
+    const links = [
+      indexLocator(page).getByRole('link', { name: 'Color', exact: true }),
+      page.locator('main a.link').first(),
+      page.locator('main .title-link').first(),
+      page.locator('main .subtle-link').first(),
+      page.locator('main a.arrow-link').first(),
+      page.locator('main a.social-link').first(),
+      page.locator('main a.pagination-item').first(),
+      page.locator('main a.post-card .role-sub-heading').first(),
+    ];
+    for (const link of links) {
+      const weight = await link.evaluate(
+        (el) => getComputedStyle(el).fontWeight,
+      );
+      await link.hover();
+      await expect(link).toHaveCSS('color', `rgb(${orange})`);
+      await expect(link).toHaveCSS('font-weight', weight);
+    }
+    const footer = page.locator('#on-dark a.role-footer-link');
+    await footer.hover();
+    await expect(footer).toHaveCSS(
+      'color',
+      mode === 'light' ? 'rgb(255, 255, 255)' : `rgb(${orange})`,
+    );
+  });
+}
+
 // Every section and group has its own id, the slug of its own title.
 test('no DOM id repeats on /design', async ({ page }) => {
   await openDesign(page);

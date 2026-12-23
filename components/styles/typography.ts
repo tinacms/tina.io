@@ -100,13 +100,13 @@ export const CODE_ILLUSTRATION = 'role-code-illustration';
 /** Top-level nav items. Link blue. 18px in the mobile menu, 16px from xl. */
 export const NAV_LINK = 'role-nav-link';
 
-/** Items inside a nav menu. Body ink, link blue on hover. 18px in the mobile menu, 16px from xl. */
+/** Items inside a nav menu. Body ink, orange on hover. 18px in the mobile menu, 16px from xl. */
 export const NAV_MENU_LINK = 'role-nav-menu-link';
 
 /** Footer column links. IBM Plex Sans SemiBold 16px, uppercase. Use inside ON_DARK. */
 export const FOOTER_LINK = 'role-footer-link';
 
-/** The small legal links under the footer. White at 75% on dark, white on hover. Use inside ON_DARK. */
+/** The small legal links under the footer. White at 75% on dark, with the footer hover colour. Use inside ON_DARK. */
 export const FOOTER_LEGAL_LINK = 'role-footer-legal-link';
 
 /**
@@ -117,13 +117,13 @@ export const LINK = 'link';
 
 /**
  * A heading that is a link, like a post title in a list. Keeps the heading's
- * role and ink and turns link blue on hover, e.g. `${CARD_TITLE} ${TITLE_LINK}`.
+ * role and ink and turns orange on hover, e.g. `${CARD_TITLE} ${TITLE_LINK}`.
  */
 export const TITLE_LINK = 'title-link';
 
 /**
  * A standalone link that should stay quiet, like the GitHub stars line in the
- * top banner. Keeps its role's colour with no underline and darkens to ink on
+ * top banner. Keeps its role's colour with no underline and turns orange on
  * hover, e.g. `${BODY_SMALL} ${SUBTLE_LINK}`.
  */
 export const SUBTLE_LINK = 'subtle-link';
@@ -341,7 +341,7 @@ export const INK = {
   socialDiscord: 'ink-social-discord',
   socialGithub: 'ink-social-github',
   socialX: 'ink-social-x',
-  /** The external-link icon beside a nav item: blue-200, blue-400 on group hover; the link blues in dark. */
+  /** The external-link icon beside a nav item: blue at rest, orange on group hover. */
   externalLink: 'ink-external-link',
   /** A decorative icon (an empty state): grey-300 in light, the subtle line grey in dark. */
   decor: 'ink-decor',
@@ -353,7 +353,7 @@ export const INK = {
   subtleFixed: 'ink-subtle-fixed',
   /** A blue icon: blue-600 in light, the link blue in dark. */
   blue: 'ink-blue',
-  /** An active blue icon: blue-800 in light, the link hover blue in dark. */
+  /** An active blue icon: blue-800 in light, email-blue-200 in dark. */
   active: 'ink-active',
   /** A mark at half strength: black at 50% in light, the subtle ink in dark. */
   subtitle: 'ink-subtitle',

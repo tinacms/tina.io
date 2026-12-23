@@ -307,7 +307,7 @@
     },
     {
       "context": "Social links and the command field: ink on the neutral outline fill",
-      "fg": ["--social-link-ink", "--text-strong"],
+      "fg": ["--social-link-ink", "--text-strong", "--text-link-hover"],
       "bg": "--neutral-outline-fill",
       "kind": "text"
     },
@@ -346,6 +346,12 @@
       "context": "Nav menus: row text and its hover colour, on the panel and the hover row",
       "fg": ["--text-body", "--text-link-hover"],
       "bg": ["--menu-surface", "menu-item-hover"],
+      "kind": "text"
+    },
+    {
+      "context": "Legal links on hover (the orange footer uses the existing on-dark white in light mode)",
+      "fg": "--footer-link-hover",
+      "bg": "footer-legal-band",
       "kind": "text"
     },
     {
@@ -489,7 +495,7 @@
       "kind": "edge"
     },
     {
-      "context": "Component roles: links and blue marks on the card",
+      "context": "Component roles: links on cards and wells",
       "fg": ["--text-link", "--text-link-hover"],
       "bg": ["card", "well"],
       "kind": "text"
@@ -521,7 +527,7 @@
       "exempt": "decorative line or mark"
     },
     {
-      "context": "Component roles: blue icons on the card (non-text marks)",
+      "context": "Component roles: icons on the card (non-text marks)",
       "fg": [
         "--ink-blue",
         "--ink-active",
