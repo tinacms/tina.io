@@ -215,7 +215,7 @@ export const Crossover = ({ stat, data }: SceneProps<CrossoverData>) => {
               >
                 <TinaClip
                   clip="rocket"
-                  className="absolute bottom-3 left-0 h-28 w-28 -translate-x-[65%] md:h-48 md:w-48"
+                  className="absolute bottom-3 left-0 h-28 w-28 -translate-x-[65%] md:[@media(min-height:50rem)]:h-48 md:[@media(min-height:50rem)]:w-48"
                 />
               </Tip>
 

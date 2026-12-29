@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useId, useState } from 'react';
+import { type MouseEvent, useId, useState } from 'react';
 import { tinaField } from 'tinacms/dist/react';
 import { FOCUS_RING_PEER } from '@/component/styles/buttons';
 import { BAND, DATA } from '@/component/styles/data';
@@ -43,6 +43,19 @@ export const Climb = ({ stat, data }: SceneProps<ClimbData>) => {
     .map((point, i) => `${i ? 'L' : 'M'}${x(i)} ${y(point.value ?? 0)}`)
     .join('');
   const chosen = points[picked];
+
+  /** A label gives its radio focus, and the browser scrolls to the radio. */
+  const pickWithoutScrolling = (
+    event: MouseEvent<HTMLLabelElement>,
+    index: number,
+  ) => {
+    const radio = event.currentTarget.control;
+    if (event.target !== radio) {
+      event.preventDefault();
+      radio?.focus({ preventScroll: true });
+      setPicked(index);
+    }
+  };
   const apps = (data.apps ?? []).map((app) => ({
     app: app.app ?? '',
     shares: parseNumbers(app.shares),
@@ -105,6 +118,7 @@ export const Climb = ({ stat, data }: SceneProps<ClimbData>) => {
             <label
               key={point.label}
               className="group relative flex min-w-0 flex-1 cursor-pointer items-end justify-center"
+              onClick={(event) => pickWithoutScrolling(event, i)}
             >
               <input
                 type="radio"
@@ -112,7 +126,7 @@ export const Climb = ({ stat, data }: SceneProps<ClimbData>) => {
                 checked={i === picked}
                 onChange={() => setPicked(i)}
                 aria-label={`${point.name}: ${formatValue(point.value ?? 0, data.unit)}`}
-                className="peer sr-only"
+                className="peer sr-only top-1/2"
               />
               <span
                 aria-hidden="true"
