@@ -4,20 +4,21 @@ import { useMotionAllowed } from '@/utils/useMotionAllowed';
 
 /** Every move the page can ask for. Each one is in this folder's clip files. */
 export const TINA_CLIPS = [
-  'beret',
-  'churros',
-  'clogs',
+  'baguette',
   'confetti',
   'cricket',
   'dance',
-  'kangaroo',
-  'keepie',
+  'dyke',
+  'guitar',
+  'hockey',
+  'koala',
   'nap',
-  'pancakes',
+  'pizza',
   'pretzel',
   'pronk',
   'rocket',
   'shorn',
+  'spaghetti',
   'teacup',
   'walk',
   'wave',
@@ -26,8 +27,12 @@ export const TINA_CLIPS = [
 
 export type TinaClipId = (typeof TINA_CLIPS)[number];
 
+const MAX_FRAME_SECONDS = 0.1;
+
 type TinaClipProps = {
   clip: TinaClipId;
+  /** Runs each time she gets to the end of the move, before it starts again. */
+  onEnd?: () => void;
   className?: string;
 };
 
@@ -36,8 +41,10 @@ type TinaClipProps = {
  * from screen readers. The rig downloads when a clip nears the screen, plays
  * only while visible, and holds one pose when motion is off.
  */
-export const TinaClip = ({ clip, className }: TinaClipProps) => {
+export const TinaClip = ({ clip, onEnd, className }: TinaClipProps) => {
   const svgRef = useRef<SVGSVGElement>(null);
+  const onEndRef = useRef(onEnd);
+  onEndRef.current = onEnd;
   const moving = useMotionAllowed();
 
   useEffect(() => {
@@ -64,11 +71,19 @@ export const TinaClip = ({ clip, className }: TinaClipProps) => {
         pose(move.still ?? 0);
         return;
       }
-      const started = performance.now();
+      let seconds = 0;
+      let last = performance.now();
       play = () => {
-        const seconds = (performance.now() - started) / 1000;
+        // Off screen no frames run, so a short step picks up where she stopped.
+        const now = performance.now();
+        seconds += Math.min(MAX_FRAME_SECONDS, (now - last) / 1000);
+        last = now;
         pose(seconds % move.len);
         frame = requestAnimationFrame(play);
+        if (seconds >= move.len) {
+          seconds %= move.len;
+          onEndRef.current?.();
+        }
       };
       play();
     };

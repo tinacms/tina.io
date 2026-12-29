@@ -24,21 +24,18 @@ import type { PlanetData, SceneProps } from '../types';
 
 const LazyEarth = lazy(() => import('./Earth'));
 
-/** How long the tour stays in one country before moving on. */
-const STOP_MS = 5000;
-
 /**
- * The planet with its top countries on either side. It tours them by itself
- * until the reader picks one, in the list or on the planet.
+ * The planet with its top countries on either side. It tours them by itself,
+ * staying in each until her scene there ends, until the reader picks one in
+ * the list or on the planet.
  */
 export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
   const section = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
   const places = data.places ?? [];
-  const { active, moving, playing, pick, step, toggle } = useTour(
+  const { active, moving, playing, pick, step, advance, toggle } = useTour(
     section,
     places.length,
-    STOP_MS,
   );
   const max = Math.max(1, ...places.map((place) => place.value ?? 0));
   const half = Math.ceil(places.length / 2);
@@ -110,7 +107,7 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
       <SceneHeading data={stat} className="relative px-4" />
       <div className="relative mx-auto grid max-w-[90rem] items-center gap-6 px-4 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)_minmax(0,1fr)]">
         <div className="relative lg:order-2">
-          <div className="h-[24rem] pb-24 lg:h-[36rem] lg:pb-28">
+          <div className="h-[34rem] pb-64 lg:h-[44rem] lg:pb-60">
             {near && (
               <Suspense fallback={null}>
                 <LazyEarth places={places} active={active} onPick={pick} />
@@ -123,10 +120,11 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
             </div>
           )}
           {chosen && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center gap-2">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center justify-center gap-2 lg:flex-row lg:items-end lg:gap-6">
               <TinaClip
                 clip={(chosen.clip as TinaClipId) || 'wave'}
-                className="h-32 w-40 lg:h-44 lg:w-56"
+                onEnd={advance}
+                className="aspect-[440/312] w-64 lg:w-[23rem]"
               />
               {/* Outside the words that swap, so screen readers hear them. */}
               <div aria-live={playing ? 'off' : 'polite'}>
@@ -136,7 +134,7 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
-                    className="flex w-44 flex-col pb-4 lg:w-56"
+                    className="flex w-56 flex-col text-center lg:pb-4 lg:text-left"
                   >
                     <span className={CAPTION}>Top city, {chosen.country}</span>
                     <span className={CARD_TITLE}>{chosen.city}</span>

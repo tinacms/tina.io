@@ -12,6 +12,23 @@ const files = readdirSync(PAGES).filter((file) =>
   /^wrapped-\d{4}\.json$/.test(file),
 );
 
+/** The rig needs a browser, so the clip ids are read from its source files. */
+const drawnClips = () => {
+  const rig = join(process.cwd(), 'components/ui/tina');
+  return [rig, join(rig, 'countries')].flatMap((folder) =>
+    readdirSync(folder)
+      .filter((file) => file.endsWith('.js'))
+      .flatMap((file) =>
+        Array.from(
+          readFileSync(join(folder, file), 'utf8').matchAll(
+            /^ {2}id: '(\w+)'/gm,
+          ),
+          ([, id]) => id,
+        ),
+      ),
+  );
+};
+
 describe.each(files)('%s', (file) => {
   const page = JSON.parse(readFileSync(join(PAGES, file), 'utf8'));
   const stats = page.blocks.filter((b) => b._template === 'wrappedStat');
@@ -26,6 +43,13 @@ describe.each(files)('%s', (file) => {
     expect(scenes).toHaveLength(stats.length);
     const kinds = scenes.map((scene) => scene._template);
     expect(new Set(kinds).size).toBe(kinds.length);
+  });
+
+  it('gives every country a llama scene that is drawn', () => {
+    const [planet] = ofType('planet');
+    const clips = planet.places.map((place) => place.clip);
+    expect(new Set(clips).size).toBe(clips.length);
+    expect(drawnClips()).toEqual(expect.arrayContaining(clips));
   });
 
   it('says who every stat counts, and when', () => {

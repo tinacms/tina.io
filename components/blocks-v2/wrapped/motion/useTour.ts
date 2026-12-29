@@ -7,12 +7,13 @@ const ON_SCREEN = '-35% 0px';
 /**
  * Steps through `count` stops by itself while the scene is on screen, until
  * the reader picks a stop or pauses it. Without motion it never starts, and
- * `step` moves on by hand.
+ * `step` moves on by hand. Leave out `stopMs` when stops last different times,
+ * and call `advance` as each one ends.
  */
 export const useTour = (
   scene: RefObject<HTMLElement>,
   count: number,
-  stopMs: number,
+  stopMs?: number,
 ) => {
   const moving = useMotionAllowed();
   const [active, setActive] = useState(0);
@@ -40,7 +41,7 @@ export const useTour = (
   }, [scene]);
 
   useEffect(() => {
-    if (!touring || count < 2) {
+    if (!touring || count < 2 || !stopMs) {
       return;
     }
     const timer = setInterval(
@@ -62,6 +63,11 @@ export const useTour = (
       setActive(index);
     },
     step,
+    advance: () => {
+      if (touring) {
+        step(1);
+      }
+    },
     toggle: () => {
       // Moves on at once, so the press is seen to work.
       if (!playing) {

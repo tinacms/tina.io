@@ -4,11 +4,11 @@
 import { TinaLlama } from './rig';
 
 const L = TinaLlama;
-const { el, worlds, mouthAt, clamp } = L;
+const { el, worlds, clamp } = L;
 const D = Math.PI / 180;
 
 // ---------- palette ----------
-// Brand colours from llama.js / kit.css, plus a few food tones. Each is a CSS variable, so a page can retheme props.
+// Each is a CSS variable, so a page can retheme props.
 /** The helmet's radius, and where its collar meets the neck. */
 const HELMET = { r: 43, collar: '-15 38' };
 
@@ -25,24 +25,17 @@ const ASTRO = {
 const C = {
   astro: '#17191e',
   orange: '#ec4815',
-  orangeDark: '#d13f13',
   navy: '#1d2c6c',
   blue: '#0084ff',
   sky: '#4ba8ff',
   teal: '#2bb5a8',
-  seafoam: '#53e9dd',
-  grass: '#2fae74',
-  ink: '#28252b',
   white: '#ffffff',
   paper: '#fff7ee',
   steel: '#c9d6e6',
   yellow: '#ffc93c',
-  bread: '#e8a849',
   crumbTan: '#f1d49a',
   crust: '#c07a2e',
   pretzel: '#a8561f',
-  tea: '#b5651d',
-  choc: '#5b3220',
   pink: '#ff8fb1',
 };
 const fill = (c) => `fill:var(--tp-${c},${C[c]})`;
@@ -81,162 +74,6 @@ const DRAW = {
         g,
       );
     }
-  },
-  pretzelStand(g, H = 146) {
-    // pole from the ground (0,0) up to a peg at (0,-H), the peg pointing back (-x)
-    el(
-      'rect',
-      {
-        x: -3,
-        y: -H,
-        width: 6,
-        height: H,
-        rx: 3,
-        style: fill('navy'),
-        'data-name': 'stand pole',
-      },
-      g,
-    );
-    el(
-      'rect',
-      {
-        x: -22,
-        y: -H - 3,
-        width: 25,
-        height: 5,
-        rx: 2.5,
-        style: fill('navy'),
-        'data-name': 'stand peg',
-      },
-      g,
-    );
-    el(
-      'rect',
-      {
-        x: -14,
-        y: -3,
-        width: 28,
-        height: 5,
-        rx: 2.5,
-        style: fill('navy'),
-        'data-name': 'stand foot',
-      },
-      g,
-    );
-  },
-  beret(g) {
-    // sits on the forehead; origin at the band
-    P(g, 'M-17 0C-19-10-6-15 4-13C14-11 20-5 18 0Z', fill('navy'), 'beret');
-    el(
-      'rect',
-      {
-        x: -1,
-        y: -17,
-        width: 3,
-        height: 5,
-        rx: 1.5,
-        style: fill('navy'),
-        'data-name': 'beret stalk',
-      },
-      g,
-    );
-  },
-  baguette(g) {
-    // held at 0,0; runs from x -38 (back) to x +58 (front)
-    el(
-      'rect',
-      {
-        x: -38,
-        y: -6,
-        width: 96,
-        height: 12,
-        rx: 6,
-        style: fill('bread'),
-        'data-name': 'baguette',
-      },
-      g,
-    );
-    for (let i = 0; i < 5; i++) {
-      P(
-        g,
-        `M${-24 + i * 17} 3L${-15 + i * 17} -3`,
-        stroke('crust', 2.4),
-        'baguette score',
-      );
-    }
-  },
-  teacup(g) {
-    // origin at the bottom centre of the cup
-    P(g, 'M-11-17L11-17C11-5 8 0 0 0C-8 0-11-5-11-17Z', fill('sky'), 'teacup');
-    el(
-      'rect',
-      {
-        x: -11,
-        y: -12,
-        width: 22,
-        height: 3,
-        style: fill('white'),
-        'data-name': 'teacup band',
-      },
-      g,
-    );
-    P(g, 'M10-13C17-14 17-5 9-5', stroke('sky', 2.6), 'teacup handle');
-  },
-  saucer(g) {
-    el(
-      'rect',
-      {
-        x: -17,
-        y: -3,
-        width: 34,
-        height: 3.5,
-        rx: 1.75,
-        style: fill('blue'),
-        'data-name': 'saucer',
-      },
-      g,
-    );
-  },
-  teaTable(g) {
-    // top at y -120 above the ground (0,0)
-    el(
-      'rect',
-      {
-        x: -30,
-        y: -122,
-        width: 60,
-        height: 6,
-        rx: 3,
-        style: fill('navy'),
-        'data-name': 'table top',
-      },
-      g,
-    );
-    el(
-      'rect',
-      {
-        x: -3,
-        y: -118,
-        width: 6,
-        height: 116,
-        style: fill('navy'),
-        'data-name': 'table leg',
-      },
-      g,
-    );
-    el(
-      'rect',
-      {
-        x: -16,
-        y: -4,
-        width: 32,
-        height: 5,
-        rx: 2.5,
-        style: fill('navy'),
-        'data-name': 'table foot',
-      },
-      g,
-    );
   },
   steam(g) {
     P(g, 'M0 0C-5-6 5-10 0-16C-5-22 5-26 0-32', stroke('steel', 2.6), 'steam');
@@ -366,14 +203,6 @@ const DRAW = {
       'sparkle core',
     );
   },
-  star(g) {
-    P(
-      g,
-      'M0-7L1.8-1.8L7 0L1.8 1.8L0 7L-1.8 1.8L-7 0L-1.8-1.8Z',
-      fill('white'),
-      'star',
-    );
-  },
   speedLine(g) {
     el(
       'rect',
@@ -467,36 +296,6 @@ const DRAW = {
       g,
     );
   },
-  hoofCap(g) {
-    el(
-      'rect',
-      {
-        x: -7.5,
-        y: -8,
-        width: 15,
-        height: 9,
-        rx: 3,
-        style: fill('navy'),
-        'data-name': 'hoof',
-      },
-      g,
-    );
-  },
-  clog(g) {
-    // fits round a hoof; origin at the sole under the hoof centre, toe at +x
-    P(g, 'M-9 0L13 0C19 0 19-6 13-8L2-12L-9-12Z', fill('yellow'), 'clog');
-    el(
-      'circle',
-      {
-        cx: 9,
-        cy: -5,
-        r: 2.2,
-        style: fill('orange'),
-        'data-name': 'clog tulip',
-      },
-      g,
-    );
-  },
 };
 
 // ---------- attaching ----------
@@ -506,6 +305,9 @@ function layers(r) {
   if (!r.propBack) {
     r.propBack = el('g', { 'data-name': 'props behind' });
     r.g.prepend(r.propBack);
+    // between the far legs and the body: what the far feet wear
+    r.propMid = el('g', { 'data-name': 'props on the far legs' });
+    r.e2.before(r.propMid);
     r.propFront = el('g', { 'data-name': 'props in front' }, r.g);
     r.props = [];
   }
@@ -527,11 +329,11 @@ function place(g, x, y, r = 0, sx = 1, sy = sx, opacity = 1) {
   g.style.display = opacity <= 0 ? 'none' : '';
 }
 // attach: a prop that follows a bone. o.at is the attach point in rest (logo) coordinates; o.r, o.s, o.x, o.y adjust it
-// each frame (set them on the returned handle). layer "front" (default) or "back".
+// each frame (set them on the returned handle). layer "front" (default), "mid" (over the far legs) or "back".
 function attach(r, name, bone, o = {}) {
   layers(r);
   const g = make(
-    o.layer === 'back' ? r.propBack : r.propFront,
+    { back: r.propBack, mid: r.propMid }[o.layer] || r.propFront,
     name,
     ...(o.args || []),
   );
@@ -609,7 +411,6 @@ function k(t, frames) {
 const win = (t, a, b) => t >= a && t < b;
 const bump = (t, a, b) =>
   win(t, a, b) ? Math.sin((Math.PI * (t - a)) / (b - a)) : 0;
-const twitch = (t, at, amp = -14) => amp * bump(t, at, at + 0.32);
 function chewing(t, a, b, rate = 1.4, amp = 13) {
   if (!win(t, a, b)) {
     return { r: 0, x: 0, nod: 0, mouth: 0 };
@@ -656,13 +457,6 @@ const lean = (lv) => ({
   n2: { r: 30 * lv },
   h: { r: -10 * lv },
 });
-// the dainty raised front hoof (the "pinkie"), 0..1
-const pinkie = (u) => ({
-  fl: { r: -78 * u, px: 148, py: 168 },
-  flk: { r: -42 * u },
-});
-// pronk one hop, 0..1 over 1.2 s, borrowed from the pronk move
-const hop = (u) => base('pronk').pose(clamp(u) * 1.2);
 // labels drawn inside a scene (signs, gauges): navy Inter bold, as kit.css .fx
 function text(parent, x, y, size, str, color = 'white', anchor = 'middle') {
   const n = el(
@@ -699,34 +493,6 @@ function crumbs(list, P, a, spread = 16, sc = 1) {
     );
   });
 }
-let masks = 0;
-// a bite mask on a free prop: returns circles whose r you grow, in the prop's local coordinates
-function biteMask(r, g, bites) {
-  const id = `tp-bite-${++masks}`,
-    defs = el('defs', {}, r.svg),
-    m = el(
-      'mask',
-      {
-        id,
-        maskUnits: 'userSpaceOnUse',
-        x: -200,
-        y: -200,
-        width: 400,
-        height: 400,
-      },
-      defs,
-    );
-  el('rect', { x: -200, y: -200, width: 400, height: 400, fill: '#fff' }, m);
-  const inner = el('g', {}, g);
-  while (g.firstChild !== inner) {
-    inner.append(g.firstChild);
-  }
-  inner.setAttribute('mask', `url(#${id})`);
-  return bites.map(([x, y]) =>
-    el('circle', { cx: x, cy: y, r: 0, fill: '#000' }, m),
-  );
-}
-
 // ---------- clips ----------
 // Each clip adds: insight (what it illustrates), label (the number shown beside it), still (the time used as the
 // reduced-motion still) and shot (a mid-animation time for screenshots). Everything else is as in llama.js.
@@ -735,335 +501,6 @@ const clip = (c) => {
   NEW.push(c);
   L.CLIPS.push(c);
 };
-
-// W1. Germany: bites a pretzel hanging from a market stand, chews, hops, and the pretzel grows back.
-// The stand is placed from the pose itself: at the bite the open jaw sits on the pretzel's near edge, whatever the lean.
-const PZ = { lean: 1.08, open: 28, hang: 18, R: 27, s: 1.3 };
-clip({
-  id: 'pretzel',
-  n: 'W1',
-  title: 'Pretzel bite',
-  insight: 'Germany: a top country for editor browsers',
-  label: 'Editor browsers in Germany',
-  text: 'Eyes a pretzel on a stand, leans in with her jaw wide and bites a piece off. It swings, she chews, does a happy nod, and the pretzel grows back.',
-  vb: [-30, -75, 340, 335],
-  len: 7,
-  loop: 7,
-  still: 1.6,
-  reducedMotionStill: 1.6,
-  shot: 1.55,
-  shotTimes: [0.9, 1.3, 1.55, 2.4, 3.6],
-  init(r) {
-    // where the mouth is at the bite: lean forward, jaw wide
-    const bp = add(lean(PZ.lean), { j: { r: PZ.open } }),
-      m = mouthAt(worlds(bp), bp);
-    const cx = m[0] + PZ.R - 8,
-      cy = m[1] + 5; // pretzel centre: its near edge is inside the open jaw
-    r.pzPivot = [cx, cy - PZ.hang]; // the peg tip
-    place(make(r.back, 'pretzelStand', 255 - r.pzPivot[1] - 1), cx + 22, 255);
-    r.pz = make(r.back, 'pretzel');
-    r.pzBites = biteMask(r, r.pz, [
-      [-17, -6],
-      [-12, -15],
-      [-20, 4],
-    ]);
-    r.bit = attach(r, 'crumb', 'j', {
-      at: [180, 38],
-      args: ['pretzel'],
-      s: 1.6,
-    });
-    r.cr = [0, 1, 2, 3, 4].map(() => make(r.front, 'crumb', 'crumbTan'));
-    r.bitePos = [m[0] - 4, m[1] + 2];
-  },
-  pose(t, r) {
-    const BITE = 1.42;
-    const lv = k(t, [
-      [0.6, 0],
-      [1.2, PZ.lean, 'out'],
-      [BITE + 0.12, PZ.lean],
-      [2.1, 0, 'out'],
-    ]);
-    const jaw = k(t, [
-      [0.7, 0],
-      [1.1, PZ.open],
-      [1.3, PZ.open],
-      [BITE, 3, 'in'],
-      [2.1, 3],
-      [2.3, 0],
-    ]);
-    const ch = chewing(t, 2.3, 4.6);
-    const tug = k(t, [
-      [BITE, 0],
-      [BITE + 0.14, -6, 'out'],
-      [1.8, 0],
-    ]);
-    const look = k(t, [
-      [0, 0],
-      [0.3, -6],
-      [0.6, 0],
-    ]);
-    // the finish is a happy nod with all four hooves down, not a hop: a hop pose tucks the legs
-    const nod = bump(t, 4.9, 6.0),
-      hp = {
-        h: { r: -9 * nod },
-        neck: { r: -4 * nod },
-        body: { r: -1.5 * nod },
-      };
-    const p = add(
-      lean(lv),
-      {
-        neck: { r: tug + look },
-        h: { r: ch.nod + look },
-        j: { r: jaw + ch.r, x: ch.x },
-        mouth: ch.r ? ch.mouth : undefined,
-        e: { r: twitch(t, BITE, -18) + twitch(t, 4.7, -14) },
-        t: { r: twitch(t, 2.6, 16) + twitch(t, 3.1, 12) },
-      },
-      hp,
-    );
-    // the pretzel hangs from the peg, swings after the tug, and is bitten at the tear
-    const sw =
-      t < BITE
-        ? 0
-        : 16 * Math.exp(-(t - BITE) * 2.6) * Math.sin((t - BITE) * 9);
-    const a = sw * D,
-      pv = r.pzPivot;
-    place(
-      r.pz,
-      pv[0] - PZ.hang * Math.sin(a),
-      pv[1] + PZ.hang * Math.cos(a),
-      sw,
-      PZ.s,
-    );
-    const bitten = k(t, [
-      [BITE - 0.01, 0],
-      [BITE + 0.03, 1, 'out'],
-      [6.1, 1],
-      [6.8, 0, 'back'],
-    ]);
-    r.pzBites.forEach((c, i) =>
-      c.setAttribute('r', Math.max(0, (i ? 6 : 10) * bitten)),
-    );
-    r.bit.opacity = win(t, BITE, 4.2) ? 1 : 0;
-    r.bit.s =
-      1.6 *
-      k(t, [
-        [2.3, 1],
-        [4.2, 0.2],
-      ]);
-    crumbs(r.cr, r.bitePos, t - BITE, 16, 2);
-    sync(r, p);
-    return p;
-  },
-});
-
-// W2. France: beret on, baguette in the mouth, a little sway, tosses it and catches it, bites the end off.
-clip({
-  id: 'beret',
-  n: 'W2',
-  title: 'Beret and baguette',
-  insight: 'France: a top country for editor browsers',
-  label: 'Editor browsers in France',
-  text: 'Sways with a baguette in her teeth, tosses it up, catches it, bites off the end and chews. The beret stays put. The bread grows back.',
-  vb: [-60, -95, 360, 355],
-  len: 8,
-  still: 1.0,
-  shot: 2.35,
-  init(r) {
-    r.beret = attach(r, 'beret', 'h', { at: [168, 22], r: 30, s: 1.55 });
-    r.bag = attach(r, 'baguette', 'j', { at: [178, 38], r: 4, layer: 'back' }); // behind the head: the back end is tucked at the mouth, not drawn across the face
-    r.bagBites = biteMask(r, r.bag.g, [
-      [60, 0],
-      [51, -3],
-      [51, 4],
-    ]);
-    r.fly = make(r.front, 'baguette');
-    r.ghost = [0, 1].map(() => make(r.front, 'baguette')); // a short smear behind the loaf in the air, so the toss reads
-    r.cr = [0, 1, 2, 3].map(() => make(r.front, 'crumb', 'crust'));
-  },
-  pose(t, r) {
-    const sway = Math.sin((2 * Math.PI * t) / 1.25),
-      on =
-        1 -
-        k(t, [
-          [1.7, 0],
-          [1.9, 1],
-          [2.9, 1],
-          [3.1, 0],
-        ]);
-    const toss = k(t, [
-      [1.5, 0],
-      [1.8, 1, 'out'],
-      [2.2, 0.4],
-      [2.75, 1, 'out'],
-      [3.1, 0],
-    ]); // chin up to throw, up again to catch
-    const jaw = k(t, [
-      [1.75, 0],
-      [1.85, 18],
-      [2.6, 18],
-      [2.8, 3, 'in'],
-      [3.6, 3],
-      [3.85, 24],
-      [4.0, 2, 'in'],
-      [4.3, 0],
-    ]);
-    const ch = chewing(t, 4.3, 6.6);
-    const p = add({
-      body: { r: 1.2 * sway * on, x: 3 * sway * on },
-      neck: { r: 3 * sway * on - 9 * toss },
-      h: { r: -2 * sway * on - 18 * toss + ch.nod },
-      j: { r: jaw + ch.r, x: ch.x },
-      mouth: ch.r ? ch.mouth : undefined,
-      e: { r: -10 * toss + twitch(t, 4.0, -16) },
-      t: { r: 10 + 8 * sway },
-    });
-    const air = win(t, 1.85, 2.75),
-      u = (t - 1.85) / 0.9;
-    r.bag.opacity = air ? 0 : 1; // set before sync, so the held loaf is hidden on the very frame it is in the air
-    const W = sync(r, p);
-    // in the air: from the mouth at the throw, up and round once, back to the mouth at the catch
-    if (air) {
-      const m = mouthAt(W, p),
-        at = (uu) => [
-          m[0] + 10 * Math.sin(Math.PI * uu),
-          m[1] - 85 * 4 * uu * (1 - uu),
-          4 - 360 * uu,
-        ];
-      place(r.fly, ...at(u));
-      r.ghost.forEach((g, i) => {
-        const uu = u - 0.07 * (i + 1),
-          a = at(Math.max(0, uu));
-        place(
-          g,
-          a[0],
-          a[1],
-          a[2],
-          1,
-          1,
-          uu > 0 && u < 0.97 ? 0.28 - 0.12 * i : 0,
-        );
-      });
-    } else {
-      place(r.fly, 0, 0, 0, 1, 1, 0);
-      r.ghost.forEach((g) => place(g, 0, 0, 0, 1, 1, 0));
-    }
-    // the bite: the front end goes at 3.95 and grows back near the end
-    const bitten = k(t, [
-      [3.94, 0],
-      [4.0, 1, 'out'],
-      [7.0, 1],
-      [7.8, 0, 'back'],
-    ]);
-    r.bagBites.forEach((c, i) =>
-      c.setAttribute('r', Math.max(0, (i ? 8 : 13) * bitten)),
-    );
-    crumbs(r.cr, world(W, p, 'j', 232, 40), t - 3.98, 10);
-    return p;
-  },
-});
-
-// W3. UK: a cup of tea on a little table. Lifts a hoof daintily (the pinkie), lifts the cup by the rim, sips, sighs.
-// The neck stays on one steady line from the first lean to the last: only the head tips for the sip.
-const TEA = { lean: 0.86, table: 262 };
-clip({
-  id: 'teacup',
-  n: 'W3',
-  title: 'Tea, pinkie hoof up',
-  insight: 'UK: a top country for editor browsers',
-  label: 'Editor browsers in the UK',
-  text: 'Lifts one front hoof high and daintily, picks the cup up by its rim, tips her head back for a sip, puts it down and sighs. Steam curls up the whole time.',
-  vb: [-30, -30, 340, 290],
-  len: 8,
-  loop: 8,
-  still: 3.6,
-  reducedMotionStill: 3.6,
-  shot: 3.4,
-  shotTimes: [0.9, 2.0, 3.3, 5.2, 6.2],
-  init(r) {
-    place(make(r.back, 'teaTable'), TEA.table, 255);
-    place(make(r.back, 'saucer'), TEA.table - 6, 133, 0, 1.3);
-    r.cup = make(r.front, 'teacup');
-    r.steam = [0, 1, 2].map(() => make(r.back, 'steam'));
-    r.glint = make(r.front, 'star2');
-  },
-  pose(t, r) {
-    const pk = k(t, [
-      [0.4, 0],
-      [1.1, 1, 'back'],
-      [6.6, 1],
-      [7.3, 0],
-    ]);
-    const lv = k(t, [
-      [1.2, 0],
-      [2.0, TEA.lean],
-      [4.7, TEA.lean],
-      [5.5, 0],
-    ]); // one steady lean, held for the whole tea
-    const sip = k(t, [
-      [2.3, 0],
-      [2.9, 1],
-      [4.0, 1],
-      [4.6, 0],
-    ]); // the cup tips back while it is held up
-    const jaw = k(t, [
-      [1.6, 0],
-      [1.9, 10],
-      [2.2, 2],
-      [4.7, 2],
-      [4.9, 8],
-      [5.1, 0],
-    ]);
-    const sigh = bump(t, 5.6, 6.6);
-    const flick = ((9 * Math.max(0, pk - 0.6)) / 0.4) * Math.sin(t * 7.5); // the raised hoof gives a dainty little wave the whole time it is up
-    const p = add(lean(lv), pinkie(pk), {
-      flk: { r: flick },
-      h: { r: -12 * sip },
-      j: { r: jaw },
-      e: { r: -24 * sigh + twitch(t, 6.9, -12) },
-      body: { sy: 1 + 0.03 * sigh, oy: 250 },
-      t: { r: 14 * pk },
-    });
-    const W = sync(r, p);
-    // held between 2.2 and 4.7: the cup hangs from her lips by the near side of its rim, and tips back with the sip
-    const CS = 1.3,
-      held = k(t, [
-        [2.15, 0],
-        [2.25, 1],
-        [4.65, 1],
-        [4.75, 0],
-      ]);
-    const m = world(W, p, 'j', 181, 37),
-      rest = [TEA.table - 6, 130];
-    const a = -34 * sip * D,
-      rx = -11 * CS,
-      ry = -17 * CS; // the rim point in cup space
-    const hang = [
-      m[0] - (rx * Math.cos(a) - ry * Math.sin(a)),
-      m[1] - (rx * Math.sin(a) + ry * Math.cos(a)),
-    ];
-    const cx = rest[0] + (hang[0] - rest[0]) * held,
-      cy = rest[1] + (hang[1] - rest[1]) * held;
-    place(r.cup, cx, cy, (a / D) * held, CS);
-    r.steam.forEach((s, i) => {
-      const u = (t * 0.55 + i / 3) % 1;
-      place(
-        s,
-        cx - 5 + i * 5,
-        cy - 26 - 26 * u,
-        0,
-        0.8,
-        0.8,
-        Math.sin(Math.PI * u) * 0.9,
-      );
-    });
-    // a small sparkle at the raised hoof, so the pinkie reads
-    const hoof = world(W, p, 'flk', 148, 250);
-    const tw = 2.5 + 0.5 * Math.sin(t * 6);
-    place(r.glint, hoof[0] + 4, hoof[1] - 20, 20 * t, tw, tw, pk > 0.6 ? 1 : 0);
-    return p;
-  },
-});
 
 // W4. Weekends: a sign flips Mon to Fri while saves pop above her, then reads Sat and she naps right through Sunday.
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'];
@@ -1291,43 +728,6 @@ clip({
   },
 });
 
-// W9. Netherlands: the walk move in a pair of yellow clogs on each hoof.
-clip({
-  id: 'clogs',
-  n: 'W9',
-  title: 'Clog walk',
-  insight: 'Netherlands: a top country for editor browsers',
-  label: 'Editor browsers in the Netherlands',
-  text: 'The walk move, in yellow clogs. Same paired steps, now with a clip-clop.',
-  vb: [-40, -30, 840, 290],
-  wide: true,
-  ar: '3/1',
-  get len() {
-    return base('walk').len;
-  },
-  still: 2,
-  shot: 2.3,
-  init(r) {
-    base('walk').init(r);
-    r.clogs = [
-      ['flk', 148, 252],
-      ['fflk', 148, 252],
-      ['hlk', 25, 252],
-      ['fhlk', 69, 252],
-    ].map(([b, x, y]) =>
-      attach(r, 'clog', b, {
-        at: [x, y],
-        s: 1.35,
-        layer: b === 'fflk' || b === 'fhlk' ? 'back' : 'front',
-      }),
-    );
-  },
-  pose(t, r) {
-    const p = base('walk').pose(t, r);
-    sync(r, p);
-    return p;
-  },
-});
 export const TinaProps = {
   C,
   DRAW,
@@ -1341,10 +741,7 @@ export const TinaProps = {
   bump,
   win,
   chewing,
-  base,
   lean,
-  pinkie,
-  hop,
   text,
   crumbs,
   CLIPS: NEW,

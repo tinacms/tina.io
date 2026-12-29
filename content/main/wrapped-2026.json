@@ -126,7 +126,7 @@
               "value": 23,
               "latitude": 40.71,
               "longitude": -74.01,
-              "clip": "pancakes"
+              "clip": "pizza"
             },
             {
               "country": "Germany",
@@ -150,7 +150,7 @@
               "value": 5,
               "latitude": 48.86,
               "longitude": 2.35,
-              "clip": "beret"
+              "clip": "baguette"
             },
             {
               "country": "India",
@@ -166,7 +166,7 @@
               "value": 4,
               "latitude": 40.42,
               "longitude": -3.7,
-              "clip": "churros"
+              "clip": "guitar"
             },
             {
               "country": "Netherlands",
@@ -174,7 +174,7 @@
               "value": 3,
               "latitude": 52.37,
               "longitude": 4.9,
-              "clip": "clogs"
+              "clip": "dyke"
             },
             {
               "country": "Australia",
@@ -182,7 +182,7 @@
               "value": 3,
               "latitude": -37.81,
               "longitude": 144.96,
-              "clip": "kangaroo"
+              "clip": "koala"
             },
             {
               "country": "Canada",
@@ -190,7 +190,7 @@
               "value": 3,
               "latitude": 43.65,
               "longitude": -79.38,
-              "clip": "pronk"
+              "clip": "hockey"
             },
             {
               "country": "Italy",
@@ -198,7 +198,7 @@
               "value": 2,
               "latitude": 45.46,
               "longitude": 9.19,
-              "clip": "keepie"
+              "clip": "spaghetti"
             }
           ],
           "_template": "planet"

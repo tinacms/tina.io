@@ -582,10 +582,12 @@ const CLIPS = [];
 // A planted hoof sweeps 2·REACH during the stance, so the body moves at that speed.
 const WALK = { P: 1, S: 0.68, REACH: 27, SPAN: 420, TURN: 1.8, RAMP: 0.5 };
 WALK.v = (2 * WALK.REACH) / (WALK.S * WALK.P);
-WALK.D1 = WALK.SPAN / WALK.v + WALK.RAMP;
-// Distance walked after u seconds, with the same ramps as the stride at each end.
-function walked(u) {
-  const { v, D1, RAMP: R } = WALK,
+// Seconds it takes to walk `span`, ramps included.
+const walkTime = (span) => span / WALK.v + WALK.RAMP;
+WALK.D1 = walkTime(WALK.SPAN);
+// Distance walked after u seconds of a walk that lasts D1, with the same ramps as the stride at each end.
+function walked(u, D1) {
+  const { v, RAMP: R } = WALK,
     a = u / R,
     b = (D1 - u) / R;
   return (
@@ -596,6 +598,43 @@ function walked(u) {
         ? u - R / 2
         : D1 - R - (R * Math.max(0, b) * Math.max(0, b)) / 2)
   );
+}
+
+// The legs and body u seconds into a walk that lasts D1. Holds still outside it.
+function stride(u, D1) {
+  const { P, REACH, RAMP } = WALK,
+    walking = u > 0 && u < D1,
+    amp = walking ? clamp(u / RAMP) * clamp((D1 - u) / RAMP) : 0,
+    c = u / P;
+  const leg = (ph, len, bias, knee, lift) =>
+    step(
+      (((c + ph) % 1) + 1) % 1,
+      len,
+      REACH * amp,
+      bias * amp,
+      knee * amp,
+      lift * amp,
+    );
+  const nh = leg(0, 89, 10, -30, 6),
+    nf = leg(-0.14, 82, 0, 62, 7),
+    fh = leg(0.5, 90, -12, -30, 6),
+    ff = leg(0.36, 82, 0, 62, 7);
+  const nod = amp * (0.5 + 0.5 * Math.cos(4 * Math.PI * (c - 0.2)));
+  return {
+    body: { y: -0.5 * amp * Math.cos(4 * Math.PI * c) },
+    neck: { r: 3 * amp + 3.5 * nod },
+    h: { r: 1.5 * nod },
+    e: { r: 3 * amp * Math.sin(2 * Math.PI * c + 1) },
+    t: { r: 14 + 4 * amp * Math.sin(2 * Math.PI * c) },
+    fl: { r: nf.r, y: nf.y, px: 146, py: 172 },
+    flk: { r: nf.k },
+    ffl: { r: ff.r, y: ff.y, px: 146, py: 172 },
+    fflk: { r: ff.k },
+    hl: { r: nh.r, y: nh.y, px: 36, py: 165 },
+    hlk: { r: nh.k },
+    fhl: { r: fh.r, y: fh.y, px: 50, py: 165 },
+    fhlk: { r: fh.k },
+  };
 }
 
 // 1. Walk. From reference footage: the legs on one side move as a pair, hind first and front just after.
@@ -626,7 +665,7 @@ CLIPS.push({
       u = back ? t - half : t,
       walking = u < D1,
       dir = back ? -1 : 1;
-    const dist = walked(Math.min(u, D1)),
+    const dist = walked(Math.min(u, D1), D1),
       x = back ? SPAN - dist : dist;
     const f = walking ? 0 : (u - D1) / TURN;
     const amp = walking
@@ -789,6 +828,18 @@ CLIPS.push({
 // 10. Dance, traced from reference footage of an alpaca stepping on the spot: the front feet take turns with a high knee,
 // the hind feet shift now and then, and one ear flops back and comes up again. At the end both ears flop to the beat.
 const BEAT = 0.62;
+// The two front legs are the same shape in the same place, so planted side by side they read as one leg.
+// These angles stand them apart, near hoof back and far hoof forward, and `planted` keeps both on the ground.
+const APART = { near: 11, far: -19 };
+const planted = (r) =>
+  82 * (1 - Math.cos(r * D)) - 7 * Math.abs(Math.sin(r * D));
+// A front leg that stands at angle `at` and lifts into a high step, up 0..1.
+const frontLeg = (at, up) => ({
+  r: at + (-58 - at) * up,
+  y: planted(at) * (1 - up) - 12 * up,
+  px: 146,
+  py: 172,
+});
 CLIPS.push({
   id: 'dance',
   n: '10',
@@ -831,9 +882,9 @@ CLIPS.push({
       e: { r: flop - 70 * both, px: 158, py: 18 },
       e2: { r: -70 * both2, px: 158, py: 18 },
       t: { r: 9 + 11 * sway },
-      fl: { r: -58 * nf, y: -12 * nf, px: 146, py: 172 },
+      fl: frontLeg(APART.near, nf),
       flk: { r: 66 * nf },
-      ffl: { r: -58 * ff, y: -12 * ff, px: 146, py: 172 },
+      ffl: frontLeg(APART.far, ff),
       fflk: { r: 66 * ff },
       hl: { r: 5 * nh, y: -2 * nh, px: 36, py: 165 },
       hlk: { r: -38 * nh },
@@ -852,4 +903,9 @@ export const TinaLlama = {
   el,
   NS,
   clamp,
+  APART,
+  frontLeg,
+  stride,
+  walked,
+  walkTime,
 };
