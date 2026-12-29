@@ -1,0 +1,330 @@
+import type { MotionValue } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { cn } from '@/lib/utils';
+import { prefersReducedMotion } from '../motion/useSceneProgress';
+import type { Box, Formation, LlamaColour } from './formations';
+import { seeded } from './formations';
+import { LLAMA_SHAPE, loadLlama, makeSprites, type Sprites } from './llama';
+
+export type Stage = {
+  box: Box;
+  /** An element's box, measured from the canvas's own corner. */
+  boxOf: (element: HTMLElement | null) => Box;
+  fontFamily: string;
+};
+
+export type Scene = {
+  llamas: Formation;
+  /** How they get here from the scene before. */
+  travel?: 'swarm' | 'drop' | 'tumble';
+  /** They stand still on the page with this element as the page scrolls. */
+  anchor?: HTMLElement | null;
+  /** Reduced motion draws every resting scene at once, and no travelling. */
+  rests?: boolean;
+};
+
+export type BuildScenes = (stage: Stage) => Scene[];
+
+type HerdCanvasProps = {
+  /** 0 is the first scene, 1 the second, and so on. */
+  position: MotionValue<number>;
+  /** Keep this stable (useCallback): a new one rebuilds every scene. */
+  build: BuildScenes;
+  className?: string;
+};
+
+/** The share of a move that one llama spends moving. The rest is the stagger. */
+const FLIGHT = 0.45;
+/** Llamas are this much taller than the space each one gets. */
+const HEIGHT_PER_RADIUS = 2.5;
+/** How fast the herd catches up with the scroll, per second. */
+const CATCH_UP = 11;
+const MAX_FRAME_SECONDS = 0.05;
+/** The magnifying glass under the pointer. */
+const LENS_RADIUS = 130;
+const LENS_POWER = 2.8;
+const TOUCH_LENS_MS = 1600;
+
+const COLOURS: LlamaColour[] = [
+  '--data-lead',
+  '--data-lead-soft',
+  '--data-compare',
+  '--data-context',
+];
+
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+const smooth = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+
+/** Falls faster and faster, then lands with two small bounces. */
+const bounce = (t: number) => {
+  if (t < 0.6) {
+    return (t / 0.6) ** 2;
+  }
+  if (t < 0.85) {
+    return 1 - 0.09 * (1 - ((t - 0.725) / 0.125) ** 2);
+  }
+  return 1 - 0.02 * (1 - ((t - 0.925) / 0.075) ** 2);
+};
+
+/** Lets go slowly, then settles, for a long way down. */
+const settle = (t: number) => (t < 0.7 ? 1.4 * t * t : 1 - (1 - t) ** 2 * 3.5);
+
+/**
+ * Thousands of llamas that move between scenes, small enough to pass for dots.
+ * The pointer is a magnifying glass, so a closer look shows what they are.
+ * Decoration: pair it with text.
+ */
+export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context) {
+      return;
+    }
+    const still = prefersReducedMotion();
+    let scenes: (Scene & { builtAt: number })[] = [];
+    let sprites: Sprites | undefined;
+    let llama: Path2D | undefined;
+    let ratio = 1;
+    let frame = 0;
+    let shown: number | undefined;
+    let drawnAt = 0;
+    let onScreen = true;
+    let cancelled = false;
+    const lens = { x: 0, y: 0, power: 0, wanted: 0, timer: 0 };
+
+    /** Draws one llama, standing at x,y, through the magnifying glass. */
+    const stamp = (
+      x: number,
+      y: number,
+      r: number,
+      angle: number,
+      colour: LlamaColour,
+    ) => {
+      let height = r * HEIGHT_PER_RADIUS;
+      if (y < -height || y > canvas.height / ratio + height || !sprites) {
+        return;
+      }
+      if (lens.power > 0.01) {
+        const dx = x - lens.x;
+        const dy = y - lens.y;
+        const away = Math.hypot(dx, dy) / LENS_RADIUS;
+        if (away < 1) {
+          // A fisheye: llamas grow, and make room for each other.
+          const power = LENS_POWER * lens.power;
+          const spread = (power + 1) / (power * away + 1);
+          x = lens.x + dx * spread;
+          y = lens.y + dy * spread;
+          height *= 1 + (spread - 1) * (1 - away);
+        }
+      }
+      const width = height * LLAMA_SHAPE;
+      const sprite = sprites(colour, height * ratio);
+      if (angle) {
+        const cos = Math.cos(angle) * ratio;
+        const sin = Math.sin(angle) * ratio;
+        context.setTransform(cos, sin, -sin, cos, x * ratio, y * ratio);
+        context.drawImage(sprite, -width / 2, -height / 2, width, height);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      } else {
+        context.drawImage(sprite, x - width / 2, y - height / 2, width, height);
+      }
+    };
+
+    const draw = (now: number) => {
+      frame = 0;
+      const corner = canvas.getBoundingClientRect();
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, corner.width, corner.height);
+      const moved = scenes.map(({ anchor, builtAt }) =>
+        anchor ? anchor.getBoundingClientRect().top - corner.top - builtAt : 0,
+      );
+
+      const elapsed = Math.min(MAX_FRAME_SECONDS, (now - drawnAt) / 1000);
+      drawnAt = now;
+      lens.power += (lens.wanted - lens.power) * (1 - Math.exp(-elapsed * 10));
+
+      if (still) {
+        scenes.forEach(({ llamas, rests }, i) => {
+          if (rests) {
+            for (const { x, y, r, colour } of llamas) {
+              stamp(x, y + moved[i], r, 0, colour);
+            }
+          }
+        });
+        return;
+      }
+
+      const last = Math.max(1, scenes.length - 1);
+      const target = Math.min(last, Math.max(0, position.get()));
+      shown ??= target;
+      shown += (target - shown) * (1 - Math.exp(-elapsed * CATCH_UP));
+      if (Math.abs(target - shown) < 0.0005) {
+        shown = target;
+      }
+      const leg = Math.min(Math.floor(shown), last - 1);
+      const from = scenes[leg];
+      const to = scenes[leg + 1] ?? from;
+      const t = shown - leg;
+      const travel = to?.travel ?? 'swarm';
+
+      for (let i = 0; i < (from?.llamas.length ?? 0); i += 1) {
+        const a = from.llamas[i];
+        const b = to.llamas[i];
+        const local = clamp((t - b.order * (1 - FLIGHT)) / FLIGHT);
+        const across = smooth(local);
+        const down =
+          travel === 'drop'
+            ? bounce(local)
+            : travel === 'tumble'
+              ? settle(local)
+              : across;
+        const startY = a.y + moved[leg];
+        const endY = b.y + (moved[leg + 1] ?? 0);
+        let x = a.x + (b.x - a.x) * across;
+        let y = startY + (endY - startY) * down;
+        let angle = 0;
+        if (local > 0 && local < 1) {
+          const arc = Math.sin(Math.PI * local);
+          if (travel === 'swarm') {
+            x += arc * (seeded(i, 7) - 0.5) * 80;
+            y -= arc * seeded(i, 8) * 60;
+            angle = arc * (seeded(i, 9) - 0.5);
+          } else if (travel === 'tumble') {
+            x += arc * (seeded(i, 7) - 0.5) * 140;
+            // One or two whole turns either way, so each lands on its feet.
+            const turns = (seeded(i, 9) < 0.5 ? -1 : 1) * (1 + (i % 2));
+            angle = across * turns * Math.PI * 2;
+          }
+        }
+        stamp(
+          x,
+          y,
+          a.r + (b.r - a.r) * across,
+          angle,
+          local < 0.5 ? a.colour : b.colour,
+        );
+      }
+      if (shown !== target || Math.abs(lens.wanted - lens.power) > 0.01) {
+        schedule();
+      }
+    };
+
+    const schedule = () => {
+      if (!frame && onScreen && !cancelled && scenes.length) {
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    const rebuild = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      if (cancelled || !llama || !width || !height) {
+        return;
+      }
+      // Follows browser zoom too, so zooming in shows sharper llamas.
+      ratio = Math.max(1, window.devicePixelRatio || 1);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      const style = getComputedStyle(canvas);
+      sprites = makeSprites(
+        llama,
+        Object.fromEntries(
+          COLOURS.map((name) => [name, style.getPropertyValue(name).trim()]),
+        ) as Record<LlamaColour, string>,
+      );
+      const boxOf = (element: HTMLElement | null) => {
+        const corner = canvas.getBoundingClientRect();
+        const box = element?.getBoundingClientRect();
+        return {
+          x: (box?.left ?? 0) - corner.left,
+          y: (box?.top ?? 0) - corner.top,
+          width: box?.width ?? 0,
+          height: box?.height ?? 0,
+        };
+      };
+      const built = build({
+        box: { x: 0, y: 0, width, height },
+        boxOf,
+        fontFamily: style.fontFamily,
+      });
+      // Scenes share their llamas, so only draw the ones they all have.
+      const shared = Math.min(...built.map(({ llamas }) => llamas.length));
+      scenes = built.map((scene) => ({
+        ...scene,
+        llamas: scene.llamas.slice(0, shared),
+        builtAt: scene.anchor ? boxOf(scene.anchor).y : 0,
+      }));
+      cancelAnimationFrame(frame);
+      draw(performance.now());
+    };
+
+    const look = (event: PointerEvent) => {
+      const { left, top } = canvas.getBoundingClientRect();
+      lens.x = event.clientX - left;
+      lens.y = event.clientY - top;
+      lens.wanted = 1;
+      window.clearTimeout(lens.timer);
+      if (event.pointerType !== 'mouse') {
+        lens.timer = window.setTimeout(lookAway, TOUCH_LENS_MS);
+      }
+      schedule();
+    };
+    const lookAway = () => {
+      lens.wanted = 0;
+      schedule();
+    };
+
+    // Lettering is traced from the heading font, so wait for it.
+    const { fontFamily } = getComputedStyle(canvas);
+    Promise.all([
+      loadLlama(),
+      document.fonts.load(`600 100px ${fontFamily}`).catch(() => undefined),
+    ])
+      .then(([shape]) => {
+        llama = shape;
+        rebuild();
+      })
+      .catch(() => undefined);
+
+    const resizing = new ResizeObserver(rebuild);
+    resizing.observe(canvas);
+    const watching = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      schedule();
+    });
+    watching.observe(canvas);
+    const stopListening = position.on('change', schedule);
+    window.addEventListener('scroll', schedule, { passive: true });
+    if (!still) {
+      window.addEventListener('pointermove', look);
+      window.addEventListener('pointerdown', look);
+      document.documentElement.addEventListener('pointerleave', lookAway);
+    }
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      window.clearTimeout(lens.timer);
+      resizing.disconnect();
+      watching.disconnect();
+      stopListening();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('pointermove', look);
+      window.removeEventListener('pointerdown', look);
+      document.documentElement.removeEventListener('pointerleave', lookAway);
+    };
+  }, [position, build]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className={cn(
+        'pointer-events-none absolute inset-0 size-full font-ibm-plex',
+        className,
+      )}
+    />
+  );
+};

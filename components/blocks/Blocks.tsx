@@ -13,6 +13,7 @@ import type {
 import FeatureCard from '../blocks-v2/featureCard/featureCard';
 import HeroV2 from '../blocks-v2/hero/hero';
 import MarkdownFeature from '../blocks-v2/markdownFeature/markdownFeature';
+import { WrappedCards } from '../blocks-v2/wrapped/WrappedCards';
 import { WrappedHero } from '../blocks-v2/wrapped/WrappedHero';
 import { WrappedMethod } from '../blocks-v2/wrapped/WrappedMethod';
 import { WrappedStat } from '../blocks-v2/wrapped/WrappedStat';
@@ -148,6 +149,8 @@ const blockByType = (block: PageBlocks, index: number, recentPosts?) => {
       return <WrappedHero data={block} />;
     case 'PageBlocksWrappedStat':
       return <WrappedStat data={block} />;
+    case 'PageBlocksWrappedCards':
+      return <WrappedCards data={block} />;
     case 'PageBlocksWrappedMethod':
       return <WrappedMethod data={block} />;
     default:
@@ -160,6 +163,7 @@ const UNWRAPPED_BLOCKS = [
   'PageBlocksFooterLinkContent',
   'PageBlocksWrappedHero',
   'PageBlocksWrappedStat',
+  'PageBlocksWrappedCards',
   'PageBlocksWrappedMethod',
 ];
 

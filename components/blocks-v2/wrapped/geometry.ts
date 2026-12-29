@@ -1,4 +1,4 @@
-import { seeded } from './dots/formations';
+import { seeded } from './herd/formations';
 
 /** Sites stay in this much of the sky, clear of the ground. */
 const SKY = 0.95;
@@ -47,6 +47,35 @@ export const skySpots = (
   }
   return [];
 };
+
+/**
+ * Where everyone in a crowd stands, in percent, back row first. Rows at the
+ * back are closer together and their people smaller.
+ */
+export const crowdSpots = (count: number, columns: number) => {
+  const rows = Math.ceil(count / columns);
+  return Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / columns);
+    const near = rows > 1 ? row / (rows - 1) : 1;
+    const shift = row % 2 ? 0.75 : 0.25;
+    const spread = 0.86 + near * 0.14;
+    const across =
+      ((i % columns) + shift + (seeded(i, 22) - 0.5) * 0.35) / columns;
+    return {
+      x: rounded((0.5 + (across - 0.5) * spread) * 100),
+      y: rounded(26 + 74 * near ** 1.25),
+      scale: rounded(0.7 + near * 0.6),
+    };
+  });
+};
+
+/** Roughly how wide a word is, in letters. Square scripts count double. */
+export const textUnits = (text: string) =>
+  Array.from(text).reduce(
+    (units, letter) =>
+      units + (/[\u1100-\u11ff\u2e80-\ud7af]/.test(letter) ? 1.7 : 1),
+    0,
+  );
 
 /** Width divided by height. */
 export const DESKTOP_SHAPE = 16 / 10;

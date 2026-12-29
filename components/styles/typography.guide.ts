@@ -78,6 +78,12 @@ export const ROLE_GROUPS: RoleGroup[] = [
         notFor: { job: 'Prices and numbers in cards', instead: 'CARD_TITLE' },
       },
       {
+        name: 'SHOUT',
+        example: 'Hola',
+        useFor: 'One decorative word that fills the width it’s given.',
+        notFor: { job: 'Anything a reader has to read', instead: 'STAT' },
+      },
+      {
         name: 'CARD_TITLE',
         example: 'Visual editing',
         useFor: 'Card, tier and tile headings; prices; markdown h1–h2.',

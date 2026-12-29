@@ -1,8 +1,53 @@
-import type { Template } from 'tinacms';
+import type { Template, TinaField } from 'tinacms';
+import { TINA_CLIPS } from '@/component/ui/tina/TinaClip';
 import { sceneTemplates } from './scenes.template';
 
 const required = (message: string) => (value?: string) =>
   value?.trim() ? undefined : message;
+
+/** The words every stat has, wherever it lives. */
+const statFields: TinaField[] = [
+  {
+    name: 'stat',
+    label: 'Stat',
+    type: 'string',
+    description: 'One number, like 375,610 or 86%. Round it.',
+    ui: { validate: required('Add the number') },
+  },
+  {
+    name: 'meaning',
+    label: 'What it means',
+    type: 'string',
+    description: 'Finishes the sentence the number starts.',
+    ui: { validate: required('Say what the number means') },
+  },
+  {
+    name: 'detail',
+    label: 'Detail',
+    type: 'string',
+    description: 'One or two short sentences.',
+    ui: { component: 'textarea' },
+  },
+];
+const whoFields: TinaField[] = [
+  {
+    name: 'whoCounted',
+    label: 'Who’s counted',
+    type: 'string',
+    description:
+      'Shown under the picture. Name the people or sites behind the number, so nobody takes it for our own team’s activity.',
+    ui: {
+      component: 'textarea',
+      validate: required('Say who the number counts'),
+    },
+  },
+  {
+    name: 'period',
+    label: 'Period',
+    type: 'string',
+    description: 'The dates the number covers.',
+  },
+];
 
 export const wrappedHeroTemplate: Template = {
   name: 'wrappedHero',
@@ -27,18 +72,56 @@ export const wrappedHeroTemplate: Template = {
       ui: { component: 'textarea' },
     },
     {
-      name: 'dots',
-      label: 'Spelled in dots',
+      name: 'word',
+      label: 'Spelled in llamas',
       type: 'string',
       description: 'Short, like the year.',
     },
+    { name: 'llamaNote', label: 'What a llama is', type: 'string' },
     {
-      name: 'dotCount',
-      label: 'How many dots',
-      type: 'number',
-      description: 'Commits this year ÷ 100, to match the first stat.',
+      name: 'firstStat',
+      label: 'First stat',
+      type: 'object',
+      description:
+        'The same llamas fall down the page, land as this number, then sort themselves into months.',
+      fields: [
+        ...statFields,
+        {
+          name: 'takeaway',
+          label: 'Takeaway',
+          type: 'string',
+          description: 'The sentence the reader should leave with.',
+        },
+        {
+          name: 'perLlama',
+          label: 'One llama is',
+          type: 'number',
+          description: 'How many commits each llama stands for.',
+        },
+        {
+          name: 'months',
+          label: 'Months',
+          type: 'object',
+          list: true,
+          ui: {
+            itemProps: (item) => ({ label: `${item?.label}: ${item?.perDay}` }),
+          },
+          fields: [
+            { name: 'label', label: 'Label', type: 'string' },
+            { name: 'days', label: 'Days counted', type: 'number' },
+            { name: 'perDay', label: 'Average per day', type: 'number' },
+            {
+              name: 'highlight',
+              label: 'Highlight',
+              type: 'boolean',
+              description:
+                'Draws the month in full orange and prints its value.',
+            },
+          ],
+        },
+        ...whoFields,
+      ],
     },
-    { name: 'dotNote', label: 'What a dot is', type: 'string' },
   ],
 };
 
@@ -51,33 +134,13 @@ export const wrappedStatTemplate: Template = {
     }),
     defaultItem: {
       stat: '86%',
-      meaning: 'of live Tina sites run on TinaCloud',
+      meaning: 'of live TinaCMS sites run on TinaCloud',
       whoCounted:
-        'People building and editing sites with Tina. The Tina team’s own sites are left out.',
+        'People building and editing sites with TinaCMS. Our own sites are left out.',
     },
   },
   fields: [
-    {
-      name: 'stat',
-      label: 'Stat',
-      type: 'string',
-      description: 'One number, like 375,610 or 86%. Round it.',
-      ui: { validate: required('Add the number') },
-    },
-    {
-      name: 'meaning',
-      label: 'What it means',
-      type: 'string',
-      description: 'Finishes the sentence the number starts.',
-      ui: { validate: required('Say what the number means') },
-    },
-    {
-      name: 'detail',
-      label: 'Detail',
-      type: 'string',
-      description: 'One or two short sentences.',
-      ui: { component: 'textarea' },
-    },
+    ...statFields,
     {
       name: 'scene',
       label: 'Scene',
@@ -87,22 +150,51 @@ export const wrappedStatTemplate: Template = {
       ui: { visualSelector: true, max: 1 },
       templates: sceneTemplates,
     },
+    ...whoFields,
+  ],
+};
+
+export const wrappedCardsTemplate: Template = {
+  name: 'wrappedCards',
+  label: 'Wrapped: Llama cards',
+  fields: [
+    { name: 'title', label: 'Title', type: 'string' },
+    { name: 'opening', label: 'Opening line', type: 'string' },
     {
-      name: 'whoCounted',
-      label: 'Who’s counted',
-      type: 'string',
-      description:
-        'Shown under the picture. Name the people or sites behind the number, so nobody takes it for the Tina team’s own activity.',
-      ui: {
-        component: 'textarea',
-        validate: required('Say who the number counts'),
-      },
-    },
-    {
-      name: 'period',
-      label: 'Period',
-      type: 'string',
-      description: 'The dates the number covers.',
+      name: 'cards',
+      label: 'Cards',
+      type: 'object',
+      list: true,
+      description: 'Five fit side by side.',
+      ui: { itemProps: (item) => ({ label: item?.stat }) },
+      fields: [
+        { name: 'stat', label: 'Stat', type: 'string' },
+        {
+          name: 'meaning',
+          label: 'What it means',
+          type: 'string',
+          ui: { component: 'textarea' },
+        },
+        {
+          name: 'clip',
+          label: 'What the llama does',
+          type: 'string',
+          options: [...TINA_CLIPS],
+        },
+        {
+          name: 'workings',
+          label: 'The working, on the back',
+          type: 'object',
+          list: true,
+          ui: { itemProps: (item) => ({ label: item?.label }) },
+          fields: [
+            { name: 'label', label: 'Line', type: 'string' },
+            { name: 'value', label: 'Value', type: 'string' },
+          ],
+        },
+        { name: 'sourceText', label: 'Source', type: 'string' },
+        { name: 'sourceUrl', label: 'Source URL', type: 'string' },
+      ],
     },
   ],
 };
@@ -136,5 +228,6 @@ export const wrappedMethodTemplate: Template = {
 export const wrappedTemplates = [
   wrappedHeroTemplate,
   wrappedStatTemplate,
+  wrappedCardsTemplate,
   wrappedMethodTemplate,
 ];

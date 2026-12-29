@@ -15,9 +15,10 @@ import {
 import { TinaClip, type TinaClipId } from '@/component/ui/tina/TinaClip';
 import { cn } from '@/lib/utils';
 import { formatValue, percentOf } from '../format';
-import { prefersReducedMotion } from '../motion/useSceneProgress';
+import { useTour } from '../motion/useTour';
 import { SceneFootnote } from '../parts/SceneFootnote';
 import { SceneHeading } from '../parts/SceneHeading';
+import { TourButton } from '../parts/TourButton';
 import type { PlanetData, SceneProps } from '../types';
 
 const LazyEarth = lazy(() => import('./Earth'));
@@ -31,11 +32,13 @@ const STOP_MS = 5000;
  */
 export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
   const section = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
   const [near, setNear] = useState(false);
-  const [touring, setTouring] = useState(false);
-  const picked = useRef(false);
   const places = data.places ?? [];
+  const { active, playing, pick, toggle } = useTour(
+    section,
+    places.length,
+    STOP_MS,
+  );
   const max = Math.max(1, ...places.map((place) => place.value ?? 0));
   const half = Math.ceil(places.length / 2);
   const chosen = places[active];
@@ -48,37 +51,9 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
       ([entry]) => entry.isIntersecting && setNear(true),
       { rootMargin: '400px' },
     );
-    const watching = new IntersectionObserver(
-      ([entry]) =>
-        setTouring(
-          entry.isIntersecting && !picked.current && !prefersReducedMotion(),
-        ),
-      { threshold: 0.3 },
-    );
     loading.observe(section.current);
-    watching.observe(section.current);
-    return () => {
-      loading.disconnect();
-      watching.disconnect();
-    };
+    return () => loading.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!touring || places.length < 2) {
-      return;
-    }
-    const timer = setInterval(
-      () => setActive((current) => (current + 1) % places.length),
-      STOP_MS,
-    );
-    return () => clearInterval(timer);
-  }, [touring, places.length]);
-
-  const pick = (index: number) => {
-    picked.current = true;
-    setTouring(false);
-    setActive(index);
-  };
 
   const list = (from: number, to: number, mirrored: boolean) => (
     <ol className="flex flex-col gap-1" start={from + 1}>
@@ -150,7 +125,7 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
               <AnimatePresence mode="wait">
                 <motion.p
                   key={chosen.country}
-                  aria-live={touring ? 'off' : 'polite'}
+                  aria-live={playing ? 'off' : 'polite'}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
@@ -174,6 +149,7 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
           {data.takeaway}
         </p>
         <p className={BODY_SMALL}>Pick a country to fly there.</p>
+        <TourButton playing={playing} onClick={toggle} />
       </div>
       <SceneFootnote data={stat} />
     </section>

@@ -10,11 +10,11 @@ export const percentOf = (value: number | null | undefined, max: number) =>
   `${((value ?? 0) / max) * 100}%`;
 
 /** "410, 295, 200" → [410, 295, 200]. */
-export const parseHours = (hours?: string | null) =>
-  (hours ?? '')
+export const parseNumbers = (list?: string | null) =>
+  (list ?? '')
     .split(',')
-    .map((hour) => Number.parseFloat(hour))
-    .filter((hour) => !Number.isNaN(hour));
+    .map((number) => Number.parseFloat(number))
+    .filter((number) => !Number.isNaN(number));
 
 /** 14 → "2 pm". */
 export const formatHour = (hour: number) => {

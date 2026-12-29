@@ -7,9 +7,9 @@ import {
   SUB_HEADING,
 } from '@/component/styles/typography';
 import { cn } from '@/lib/utils';
-import { type BuildFormations, DotCanvas } from '../dots/DotCanvas';
-import { above, packed } from '../dots/formations';
 import { formatValue, percentOf } from '../format';
+import { above, packed } from '../herd/formations';
+import { type BuildScenes, HerdCanvas } from '../herd/HerdCanvas';
 import { usePlayed } from '../motion/usePlayed';
 import { useReveal } from '../motion/useReveal';
 import { SceneFootnote } from '../parts/SceneFootnote';
@@ -20,27 +20,36 @@ import type { SceneProps, TwoJarsData } from '../types';
 const FULL = 0.9;
 const POUR_SECONDS = 3.2;
 
-/** Two jars the same size, filled with the same size of ball. */
+/** Two jars the same size, filled with the same size of llama. */
 export const TwoJars = ({ stat, data }: SceneProps<TwoJarsData>) => {
   const { ref, revealed } = useReveal<HTMLDivElement>();
   const poured = usePlayed(revealed, POUR_SECONDS);
   const beforeJar = useRef<HTMLDivElement>(null);
   const afterJar = useRef<HTMLDivElement>(null);
   const { before = 0, after = 0 } = data;
-  const perDot = data.perDot || 100;
+  const perLlama = data.perLlama || 100;
 
-  const build = useCallback<BuildFormations>(
+  const build = useCallback<BuildScenes>(
     ({ box, boxOf }) => {
-      const most = Math.max(before, after) / perDot;
+      const most = Math.max(before, after) / perLlama;
       const jar = (count: number, element: HTMLElement, colour) =>
-        packed(Math.round(count / perDot), most, FULL, colour, boxOf(element));
+        packed(
+          Math.round(count / perLlama),
+          most,
+          FULL,
+          colour,
+          boxOf(element),
+        );
       const full = [
         ...jar(before, beforeJar.current, '--data-compare'),
         ...jar(after, afterJar.current, '--data-lead'),
       ];
-      return [above(full, box), full];
+      return [
+        { llamas: above(full, box) },
+        { llamas: full, travel: 'drop', rests: true },
+      ];
     },
-    [before, after, perDot],
+    [before, after, perLlama],
   );
 
   return (
@@ -49,7 +58,7 @@ export const TwoJars = ({ stat, data }: SceneProps<TwoJarsData>) => {
         ref={ref}
         className="relative mx-auto grid max-w-[90rem] grid-cols-2 items-end gap-x-6 gap-y-10 px-4 md:px-12 lg:grid-cols-[1fr_1.4fr_1fr]"
       >
-        <DotCanvas progress={poured} build={build} travel="drop" />
+        <HerdCanvas position={poured} build={build} />
         <div className="relative col-span-2 self-center lg:col-span-1 lg:col-start-2 lg:row-start-1">
           <SceneHeading data={stat} />
           <p
@@ -59,7 +68,7 @@ export const TwoJars = ({ stat, data }: SceneProps<TwoJarsData>) => {
             {data.takeaway}
           </p>
           <p className={`${BODY_SMALL} text-center`}>
-            One ball is {formatValue(perDot)} {data.what}.
+            One llama is {formatValue(perLlama)} {data.what}.
           </p>
         </div>
         <Jar

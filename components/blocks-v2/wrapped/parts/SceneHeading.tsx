@@ -1,12 +1,12 @@
 import { type MotionStyle, motion } from 'framer-motion';
-import type { PageBlocksWrappedStat } from 'tina/__generated__/types';
 import { tinaField } from 'tinacms/dist/react';
 import { BODY, CARD_TITLE, STAT } from '@/component/styles/typography';
 import { cn } from '@/lib/utils';
+import type { StatText } from '../types';
 import { RollingNumber } from './RollingNumber';
 
 type SceneHeadingProps = {
-  data: PageBlocksWrappedStat;
+  data: StatText;
   /** `beside` is for a heading with a picture on its left. */
   align?: 'center' | 'left' | 'right' | 'beside';
   className?: string;

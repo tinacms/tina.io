@@ -1,19 +1,17 @@
 import type { PageBlocksWrappedStat } from 'tina/__generated__/types';
 
-export type CommitDotsData = {
-  takeaway?: string;
-  perDot?: number;
-  months?: {
-    label?: string;
-    days?: number;
-    perDay?: number;
-    highlight?: boolean;
-  }[];
+/** The words every stat has, wherever it lives. */
+export type StatText = {
+  stat?: string | null;
+  meaning?: string | null;
+  detail?: string | null;
+  whoCounted?: string | null;
+  period?: string | null;
 };
 
 export type TwoJarsData = {
   takeaway?: string;
-  perDot?: number;
+  perLlama?: number;
   beforeName?: string;
   afterName?: string;
   what?: string;
@@ -37,7 +35,7 @@ export type PlanetData = {
   }[];
 };
 
-export type HelloWallData = {
+export type ChorusData = {
   mainGreeting?: string;
   mainLanguage?: string;
   mainCount?: number;
@@ -49,12 +47,10 @@ export type ClimbData = {
   unit?: string;
   points?: { label?: string; value?: number }[];
   appsTitle?: string;
-  beforeName?: string;
-  afterName?: string;
-  apps?: { app?: string; before?: number; after?: number }[];
+  apps?: { app?: string; shares?: string }[];
 };
 
-export type TakeoverData = {
+export type CrossoverData = {
   takeaway?: string;
   unit?: string;
   leadName?: string;

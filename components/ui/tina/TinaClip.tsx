@@ -16,6 +16,7 @@ export const TINA_CLIPS = [
   'pretzel',
   'pronk',
   'rocket',
+  'shorn',
   'teacup',
   'walk',
   'wave',

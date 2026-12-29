@@ -334,11 +334,11 @@ pre.prism-code.language-json {
   );
 }
 
-/* A pinned scene: the track is how far the reader scrolls, the stage stays on
-   screen meanwhile. Reduced motion gets the finished stage and no extra
-   scrolling. */
+/* A pinned scene plays by itself (useSelfPlay) while the stage stays on
+   screen. The track's extra height is the pause on the finished picture, so
+   nobody scrolls past it by accident. Reduced motion gets no extra scrolling. */
 @utility pin-track {
-  height: 280svh;
+  height: 200svh;
   @media (prefers-reduced-motion: reduce) {
     height: auto;
   }
@@ -351,6 +351,92 @@ pre.prism-code.language-json {
   /* Clear of the site header, which stays on top. */
   padding-top: 6rem;
   overflow: hidden;
+}
+
+/* The herd's canvas: stays on screen behind everything in its container, and
+   takes up no room. */
+@utility herd-stage {
+  --herd-height: max(100svh, 40rem);
+  position: sticky;
+  top: 0;
+  height: var(--herd-height);
+  margin-bottom: calc(-1 * var(--herd-height));
+}
+
+/* One llama in a crowd, the logo's shape in the current colour. Its row sets
+   --grown, so the ones at the back are smaller. */
+@utility crowd-llama {
+  display: block;
+  height: calc(var(--grown) * 3.25rem);
+  aspect-ratio: 49 / 68;
+  background-color: currentColor;
+  mask: url('/svg/tina-icon.svg') center / contain no-repeat;
+  transition: color 0.3s;
+  @media (width >= 48rem) {
+    height: calc(var(--grown) * 5rem);
+  }
+}
+@utility crowd-hop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: crowd-hop 0.7s ease-in-out 3 backwards;
+  }
+}
+@keyframes crowd-hop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-28%) rotate(-4deg);
+  }
+  75% {
+    transform: translateY(-7%);
+  }
+}
+/* What a llama shouts: pops out of its mouth, floats up, goes. */
+@utility crowd-word {
+  position: absolute;
+  bottom: 85%;
+  left: 60%;
+  z-index: 1;
+  border-radius: 0.75rem 0.75rem 0.75rem 0;
+  padding: 0.125rem 0.625rem;
+  white-space: nowrap;
+  opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: crowd-word 1.9s ease-out backwards;
+  }
+}
+@keyframes crowd-word {
+  0% {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.2);
+  }
+  15%,
+  60% {
+    opacity: 1;
+    transform: translateY(-0.5rem) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3.5rem) scale(1);
+  }
+}
+
+/* A trading card's shine. The card moves its background with the pointer. */
+@utility card-foil {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    115deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-white) 55%, transparent) 46%,
+    color-mix(in srgb, var(--seafoam-200) 45%, transparent) 52%,
+    transparent 68%
+  );
+  background-size: 260% 100%;
+  mix-blend-mode: soft-light;
 }
 
 /* Digits that roll into place, like a counter. */
@@ -422,6 +508,14 @@ pre.prism-code.language-json {
    Wrapped page. Ink, not orange: the chart beside it holds the colour. */
 @utility role-stat {
   @apply font-ibm-plex font-semibold text-6xl sm:text-8xl xl:text-9xl leading-none tracking-tight text-strong;
+}
+/* One word as wide as its @container. Set --units to its length in letters. */
+@utility role-shout {
+  @apply font-ibm-plex font-semibold leading-none tracking-tight text-strong;
+  font-size: min(
+    calc(92cqw / (var(--units, 5) * 0.6)),
+    calc(100cqh / var(--lines, 1))
+  );
 }
 /* 18px on phones so it stays a step below CARD_TITLE (20px there). */
 @utility role-sub-heading {

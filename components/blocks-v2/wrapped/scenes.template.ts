@@ -1,6 +1,6 @@
 import type { Template, TinaField } from 'tinacms';
 import { TINA_CLIPS } from '@/component/ui/tina/TinaClip';
-import { parseHours } from './format';
+import { parseNumbers } from './format';
 
 const takeaway: TinaField = {
   name: 'takeaway',
@@ -40,42 +40,15 @@ const labelOf = (item) => ({
     .join(': '),
 });
 
-const commitDots: Template = {
-  name: 'commitDots',
-  label: 'The number breaks into months (dots)',
-  fields: [
-    takeaway,
-    number('perDot', 'One dot is', 'How many commits each dot stands for.'),
-    {
-      name: 'months',
-      label: 'Months',
-      type: 'object',
-      list: true,
-      ui: { itemProps: labelOf },
-      fields: [
-        text('label', 'Label'),
-        number('days', 'Days counted'),
-        number('perDay', 'Average per day'),
-        {
-          name: 'highlight',
-          label: 'Highlight',
-          type: 'boolean',
-          description: 'Draws the month in full orange and prints its value.',
-        },
-      ],
-    },
-  ],
-};
-
 const twoJars: Template = {
   name: 'twoJars',
   label: 'Two jars (then and now)',
   fields: [
     takeaway,
-    number('perDot', 'One ball is'),
+    number('perLlama', 'One llama is'),
     text('beforeName', 'Before is called'),
     text('afterName', 'After is called'),
-    text('what', 'What the balls are', 'Like “commits”.'),
+    text('what', 'What the llamas stand for', 'Like “commits”.'),
     number('before', 'Before'),
     number('after', 'After'),
     text('secondWhat', 'Second count', 'Printed under the jars.'),
@@ -113,9 +86,9 @@ const planet: Template = {
   ],
 };
 
-const helloWall: Template = {
-  name: 'helloWall',
-  label: '100 people saying hello',
+const chorus: Template = {
+  name: 'chorus',
+  label: '100 llamas saying hello',
   fields: [
     text('mainGreeting', 'Main greeting'),
     text('mainLanguage', 'Main language'),
@@ -152,33 +125,34 @@ const climb: Template = {
       ui: { itemProps: labelOf },
       fields: [text('label', 'Label'), number('value', 'Value')],
     },
-    text('appsTitle', 'What it is made of, title'),
-    text('beforeName', 'First period'),
-    text('afterName', 'Second period'),
+    text('appsTitle', 'Bubbles title', 'The month is written after it.'),
     {
       name: 'apps',
-      label: 'What it is made of',
-      description: 'Each period has to add up to 100. Three at most.',
+      label: 'Bubbles',
+      description: 'What each point is made of. Four at most.',
       type: 'object',
       list: true,
-      ui: { max: 3, itemProps: (item) => ({ label: item?.app }) },
+      ui: { max: 4, itemProps: (item) => ({ label: item?.app }) },
       fields: [
-        text('app', 'App'),
-        number('before', 'First period'),
-        number('after', 'Second period'),
+        text('app', 'App', 'Its logo is used if we have one.'),
+        text(
+          'shares',
+          'Share at each point',
+          'One number per point, separated by commas. At each point the bubbles add up to 100.',
+        ),
       ],
     },
   ],
 };
 
-const takeover: Template = {
-  name: 'takeover',
-  label: 'Takeover (scroll through the year)',
+const crossover: Template = {
+  name: 'crossover',
+  label: 'Crossover (two lines)',
   fields: [
-    takeaway,
+    { ...takeaway, description: 'The title of the table under the chart.' },
     unit,
-    text('leadName', 'Growing side'),
-    text('compareName', 'Shrinking side'),
+    text('leadName', 'Main line is', 'Its logo is used if we have one.'),
+    text('compareName', 'Other line is'),
     {
       name: 'points',
       label: 'Points',
@@ -187,8 +161,8 @@ const takeover: Template = {
       ui: { itemProps: labelOf },
       fields: [
         text('label', 'Label'),
-        number('value', 'Growing side'),
-        number('compareValue', 'Shrinking side'),
+        number('value', 'Main line'),
+        number('compareValue', 'Other line'),
       ],
     },
     {
@@ -261,7 +235,9 @@ const week: Template = {
           ui: {
             component: 'textarea',
             validate: (value?: string) =>
-              parseHours(value).length === 24 ? undefined : 'Needs 24 numbers',
+              parseNumbers(value).length === 24
+                ? undefined
+                : 'Needs 24 numbers',
           },
         },
         { name: 'weekend', label: 'Weekend', type: 'boolean' },
@@ -282,12 +258,11 @@ const toScale: Template = {
 };
 
 export const sceneTemplates: Template[] = [
-  commitDots,
   twoJars,
   planet,
-  helloWall,
+  chorus,
   climb,
-  takeover,
+  crossover,
   closingGap,
   liftOff,
   week,

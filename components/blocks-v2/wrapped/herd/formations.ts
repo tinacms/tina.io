@@ -1,25 +1,25 @@
-/** Token names, read off the canvas so dots follow the design tokens. */
-export type DotColour =
+/** Token names, read off the canvas so llamas follow the design tokens. */
+export type LlamaColour =
   | '--data-lead'
   | '--data-lead-soft'
   | '--data-compare'
   | '--data-context';
 
-export type Dot = {
+export type Llama = {
   x: number;
   y: number;
   r: number;
-  colour: DotColour;
-  /** When this dot sets off for here, 0 (first) to 1 (last). */
+  colour: LlamaColour;
+  /** When this llama sets off for here, 0 (first) to 1 (last). */
   order: number;
 };
 
-/** Where every dot stands at one moment. Dot 5 stays dot 5 in each formation. */
-export type Formation = Dot[];
+/** Where every llama stands at one moment. Llama 5 stays llama 5 throughout. */
+export type Formation = Llama[];
 
 export type Box = { x: number; y: number; width: number; height: number };
 
-const byX = (a: Dot, b: Dot) => a.x - b.x || a.y - b.y;
+const byX = (a: Llama, b: Llama) => a.x - b.x || a.y - b.y;
 
 /** The same every time, so a redraw or a test gives the same picture. */
 export const seeded = (index: number, salt = 1) => {
@@ -27,25 +27,31 @@ export const seeded = (index: number, salt = 1) => {
   return value - Math.floor(value);
 };
 
-/** Dots waiting above the box, to rain into the formation after them. */
+/** Llamas waiting above the box, to rain into the formation after them. */
 export const above = (next: Formation, box: Box): Formation =>
-  next.map((dot, i) => ({
-    ...dot,
-    x: dot.x + (seeded(i, 2) - 0.5) * box.width * 0.4,
-    y: box.y - seeded(i, 3) * box.height * 0.6 - dot.r * 4,
+  next.map((llama, i) => ({
+    ...llama,
+    x: llama.x + (seeded(i, 2) - 0.5) * box.width * 0.4,
+    y: box.y - seeded(i, 3) * box.height * 0.6 - llama.r * 4,
   }));
 
-/** Dots that have dropped out of the bottom of the box. */
-export const below = (previous: Formation, box: Box): Formation =>
-  previous.map((dot, i) => ({
-    ...dot,
-    x: dot.x + (seeded(i, 4) - 0.5) * box.width * 0.2,
-    y: box.y + box.height + dot.r * 4,
-    // The lowest dots let go first.
-    order: 1 - (dot.y - box.y) / box.height,
+/** The same formation, but whoever stood lowest in `previous` leaves first. */
+export const lowestFirst = (
+  next: Formation,
+  previous: Formation,
+): Formation => {
+  const heights = previous.map((llama) => llama.y);
+  const top = Math.min(...heights);
+  const reach = Math.max(1, Math.max(...heights) - top);
+  return next.map((llama, i) => ({
+    ...llama,
+    order:
+      (1 - ((previous[i]?.y ?? top) - top) / reach) * 0.55 +
+      seeded(i, 5) * 0.45,
   }));
+};
 
-/** Dots that spell a word, as large as the box allows. */
+/** Llamas that spell a word, as large as the box allows. */
 export const lettering = (
   text: string,
   count: number,
@@ -82,7 +88,7 @@ export const lettering = (
     return points;
   };
 
-  // The widest spacing that still leaves a place for every dot.
+  // The widest spacing that still leaves a place for every llama.
   let tight = 1;
   let loose = canvas.height;
   for (let i = 0; i < 14; i += 1) {
@@ -111,12 +117,12 @@ export const lettering = (
 export type Month = { days: number; perDay: number; highlight?: boolean };
 
 /**
- * A pile of dots per month. A pile is as wide as its month is long and as tall
+ * A pile of llamas per month. A pile is as wide as its month is long and as tall
  * as its average day was busy, so 28 days of December don't look like a slump.
  */
 export const monthPiles = (
   months: Month[],
-  perDot: number,
+  perLlama: number,
   gap: number,
   box: Box,
 ): Formation => {
@@ -126,8 +132,8 @@ export const monthPiles = (
     return [];
   }
   const dayWidth = (box.width - gap * (months.length - 1)) / days;
-  // The area each dot covers, so that the busiest month fills the box.
-  const area = (box.height * perDot * dayWidth) / busiest;
+  // The area each llama covers, so that the busiest month fills the box.
+  const area = (box.height * perLlama * dayWidth) / busiest;
   const size = Math.sqrt(area);
   let left = box.x;
   return months.flatMap((month) => {
@@ -137,7 +143,7 @@ export const monthPiles = (
     const rowHeight = area / columnWidth;
     const start = left;
     left += width + gap;
-    return Array.from({ length: dotsIn(month, perDot) }, (_, i) => {
+    return Array.from({ length: llamasIn(month, perLlama) }, (_, i) => {
       const row = Math.floor(i / across);
       const x = start + ((i % across) + 0.5) * columnWidth;
       return {
@@ -148,27 +154,28 @@ export const monthPiles = (
           ? ('--data-lead' as const)
           : ('--data-lead-soft' as const),
         order:
-          ((x - box.x) / box.width) * 0.6 + (i / dotsIn(month, perDot)) * 0.4,
+          ((x - box.x) / box.width) * 0.6 +
+          (i / llamasIn(month, perLlama)) * 0.4,
       };
     });
   });
 };
 
-export const dotsIn = (month: Month, perDot: number) =>
-  Math.round((month.perDay * month.days) / perDot);
+export const llamasIn = (month: Month, perLlama: number) =>
+  Math.round((month.perDay * month.days) / perLlama);
 
-/** Balls packed into a jar from the bottom, `fill` of the way up at `fullAt`. */
+/** Llamas packed into a jar from the bottom, `fill` of the way up at `fullAt`. */
 export const packed = (
   count: number,
   fullAt: number,
   fill: number,
-  colour: DotColour,
+  colour: LlamaColour,
   jar: Box,
 ): Formation => {
   if (jar.width < 1 || jar.height < 1 || !fullAt) {
     return [];
   }
-  // Rows nest into each other, so each is this much of a ball higher.
+  // Rows nest into each other, so each is this much of a llama higher.
   const NEST = Math.sqrt(3) / 2;
   const ideal = Math.sqrt((jar.width * jar.height * fill) / (fullAt * NEST));
   const across = Math.max(2, Math.round(jar.width / ideal - 0.5));

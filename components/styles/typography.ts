@@ -38,6 +38,9 @@ export const SECTION_TITLE = 'role-section-title';
 /** One huge figure that is the point of its section, like a Wrapped stat. Ink. 48 → 60 → 72px. */
 export const STAT = 'role-stat';
 
+/** One word that fills the width it's given, like the greeting on the Wrapped page. Decoration, so hide it from screen readers. Needs a `[container-type:size]` parent with a height, and `--units`, the word's length (`--lines` if it wraps). */
+export const SHOUT = 'role-shout';
+
 /** A heading in a card, tier, tile or grid item, and h1–h2 in rich text. Also prices. 20 → 24 → 30px. */
 export const CARD_TITLE = 'role-card-title';
 

@@ -123,20 +123,23 @@ Every piece of text uses one type role. Role names live in `components/styles/ty
 
 ## Charts and data stories
 
-Tina Wrapped (`/wrapped-2026`) tells each stat with its own scene. Scenes live in `components/blocks-v2/wrapped/scenes/`, their editing fields in `scenes.template.ts` and their data types in `types.ts`. Series colours are in `components/styles/data.ts` (`DATA`, `BAND`), with classes in `styles/tailwind.css` and tokens (`--data-*`, `--band-*`) in `app/global.css`.
+TinaCMS Wrapped (`/wrapped-2026`) tells each stat with its own scene. Scenes live in `components/blocks-v2/wrapped/scenes/`, their editing fields in `scenes.template.ts` and their data types in `types.ts`. Series colours are in `components/styles/data.ts` (`DATA`, `BAND`), with classes in `styles/tailwind.css` and tokens (`--data-*`, `--band-*`) in `app/global.css`.
 
 - **Colour:** `DATA.lead` (orange) is the point, `DATA.compare` (blue) is what it's compared with, `DATA.context` (slate) is everything else. Text never wears a series colour.
-- **Motion shows the data:** things move because the number does (dots sort into months, a line's end swings to its new value). Don't fade sections in for decoration.
-- **One layout per scene:** a new stat gets a composition of its own. Reuse `SceneHeading`, `SceneFootnote`, `NumbersTable`, `DotCanvas` and the hooks in `motion/`, not another scene's layout.
-- **Say the takeaway:** a chart's title is the sentence the reader should leave with, not a description of the axes.
-- **Say who is counted:** every scene names the people or sites behind it. Usage data counts people using Tina, never the Tina team's own work.
-- **Finished without motion:** the server render and `prefers-reduced-motion` show the end of the animation. `useSceneProgress` and `useReveal` do this; check it when you add a scene.
+- **Motion shows the data:** things move because the number does (llamas sort into months, a line's end swings to its new value). Don't fade sections in for decoration.
+- **Never make people scroll to finish an animation:** a pinned scene is a `pin-track` around a `pin-stage`, and `useSelfPlay` plays it to the end by itself. The track is taller than the stage so the finished chart stays put for a while before the page moves on. Scenes that go round a list use `useTour` with a `TourButton`, so there is always a Pause.
+- **The herd:** `HerdCanvas` draws thousands of tiny llamas in one sticky canvas, and `herd/formations.ts` says where they stand. A formation that starts in one section and ends in the next must be one canvas behind both, not two that hand over.
+- **One layout per scene:** a new stat gets a composition of its own. Reuse `SceneHeading`, `SceneFootnote`, `NumbersTable`, `HerdCanvas` and the hooks in `motion/`, not another scene's layout.
+- **Say who is counted:** every scene names the people or sites behind it. Usage data counts people using TinaCMS or TinaCloud, never our own team's work.
+- **Words:** write TinaCMS or TinaCloud, never just “Tina” (a test checks). A line under a number is either a fact or a dry joke. If it only describes the chart, delete it.
+- **Other companies:** show their logo with `BrandLogo` (`components/ui/BrandLogo.tsx`), not their name in our type. Use the official file, saved in `public/svg/logos/brands/`.
+- **Finished without motion:** the server render and `prefers-reduced-motion` show the end of the animation. The hooks in `motion/` do this; check it when you add a scene.
 - **Inline styles** are only for sizes, positions and progress calculated from the data or the scroll.
-- **Next year:** copy `content/main/wrapped-2026.json`, change the numbers in Tina, and run `wrapped.test.ts`. It checks that every headline matches what its scene draws.
+- **Next year:** copy `content/main/wrapped-2026.json`, change the numbers in the TinaCMS editor, and run `wrapped.test.ts`. It checks that every headline matches what its scene draws.
 
 ## Animated Tina
 
-`TinaClip` (`components/ui/tina/TinaClip.tsx`) draws the flat logo Tina doing one of the actions in `TINA_CLIPS`. It loads on demand, plays only on screen and holds a pose for reduced motion. Use it instead of new llama artwork; `rig.js` and `props.js` hold the drawing code, and a new action goes in `clips.js`.
+`TinaClip` (`components/ui/tina/TinaClip.tsx`) draws the flat logo Tina doing one of the actions in `TINA_CLIPS`. It loads on demand, plays only on screen and holds a pose for reduced motion. Use it instead of new llama artwork; `rig.js` and `props.js` hold the drawing code, and a new action goes in `clips.js`. Anything she wears is drawn inside her head or body group, so it moves with her.
 
 ## Buttons
 

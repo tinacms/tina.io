@@ -2,6 +2,7 @@ import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader';
+import { LLAMA_SHAPE, loadLlama, paintLlama } from '../herd/llama';
 import { prefersReducedMotion } from '../motion/useSceneProgress';
 import type { PlanetData } from '../types';
 
@@ -27,7 +28,7 @@ const placeOnEarth = (latitude = 0, longitude = 0) => {
   ).multiplyScalar(SURFACE_RADIUS * BADGE_HEIGHT);
 };
 
-/** Draws the Tina logo mark on a disc, as a texture that always faces out. */
+/** Draws the logo llama on a disc, as a texture that always faces out. */
 const useBadge = (disc: string, mark: string) => {
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
 
@@ -37,37 +38,30 @@ const useBadge = (disc: string, mark: string) => {
     canvas.width = SIZE;
     canvas.height = SIZE;
     const context = canvas.getContext('2d');
-    const image = new Image(SIZE, SIZE);
     let made: THREE.CanvasTexture | null = null;
-    image.onload = () => {
-      if (!context) {
-        return;
-      }
-      const height = SIZE * 0.62;
-      const width = height * (49 / 68);
-      context.drawImage(
-        image,
-        (SIZE - width) / 2,
-        (SIZE - height) / 2,
-        width,
-        height,
-      );
-      // Tint the logo, then slide the disc in behind it.
-      context.globalCompositeOperation = 'source-in';
-      context.fillStyle = mark;
-      context.fillRect(0, 0, SIZE, SIZE);
-      context.globalCompositeOperation = 'destination-over';
-      context.fillStyle = disc;
-      context.beginPath();
-      context.arc(SIZE / 2, SIZE / 2, SIZE / 2 - 2, 0, FULL_TURN);
-      context.fill();
-      made = new THREE.CanvasTexture(canvas);
-      made.colorSpace = THREE.SRGBColorSpace;
-      setTexture(made);
-    };
-    image.src = '/svg/tina-icon.svg';
+    let cancelled = false;
+    loadLlama()
+      .then((llama) => {
+        if (!context || cancelled) {
+          return;
+        }
+        context.fillStyle = disc;
+        context.beginPath();
+        context.arc(SIZE / 2, SIZE / 2, SIZE / 2 - 2, 0, FULL_TURN);
+        context.fill();
+        const height = SIZE * 0.62;
+        context.translate(
+          (SIZE - height * LLAMA_SHAPE) / 2,
+          (SIZE - height) / 2,
+        );
+        paintLlama(context, llama, height, mark);
+        made = new THREE.CanvasTexture(canvas);
+        made.colorSpace = THREE.SRGBColorSpace;
+        setTexture(made);
+      })
+      .catch(() => undefined);
     return () => {
-      image.onload = null;
+      cancelled = true;
       made?.dispose();
     };
   }, [disc, mark]);
@@ -130,13 +124,24 @@ const Model = ({
               key={`${places[i].country}-${map.uuid}`}
               position={position}
               scale={[badgeSize, badgeSize, 1]}
-              renderOrder={isActive ? 1 : 0}
+              renderOrder={isActive ? 2 : 1}
               onClick={(event) => {
                 event.stopPropagation();
                 onPick(i);
               }}
             >
-              <spriteMaterial args={[{ map, transparent: true }]} />
+              {/* A sprite is a square. Without these its see-through corners
+                  hide whatever is behind them, like the next badge. */}
+              <spriteMaterial
+                args={[
+                  {
+                    map,
+                    transparent: true,
+                    depthWrite: false,
+                    alphaTest: 0.01,
+                  },
+                ]}
+              />
             </sprite>
           )
         );

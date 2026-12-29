@@ -1,117 +1,110 @@
 {
   "seo": {
-    "title": "Tina Wrapped 2026: how people built with Tina this year",
-    "description": "Ten numbers from 2026 on how people build and edit websites with Tina: commits, countries, Astro, AI apps, hosting and more."
+    "title": "TinaCMS Wrapped 2026: ten numbers and a lot of llamas",
+    "description": "How people built and edited websites with TinaCMS in 2026: commits, countries, Astro, AI apps, hosting, and five llama statistics nobody asked for."
   },
   "blocks": [
     {
-      "title": "Tina Wrapped 2026",
-      "opening": "Ten numbers that show how people built and edited websites with Tina this year.",
-      "whoCounted": "People using Tina: the developers and editors behind thousands of websites. These aren’t numbers about the Tina team, and our own sites are left out wherever we can identify them.",
-      "dots": "2026",
-      "dotCount": 3756,
-      "dotNote": "Each dot is 100 commits made with Tina this year.",
+      "title": "TinaCMS Wrapped 2026",
+      "opening": "Ten numbers about how people used TinaCMS this year, and five about llamas.",
+      "whoCounted": "These are the people using TinaCMS: the developers and editors behind thousands of websites. We left our own team out wherever we could spot ourselves.",
+      "word": "2026",
+      "llamaNote": "Each llama is 100 commits made to the TinaCMS ecosystem this year. Yes, they’re actually llamas.",
+      "firstStat": {
+        "stat": "375,610",
+        "meaning": "content commits made with TinaCMS in 2026",
+        "detail": "That’s one every 83 seconds, including while you were asleep.",
+        "takeaway": "A normal day went from 740 commits in January to 1,334 in September",
+        "perLlama": 100,
+        "months": [
+          {
+            "label": "Jan",
+            "days": 31,
+            "perDay": 740,
+            "highlight": true
+          },
+          {
+            "label": "Feb",
+            "days": 28,
+            "perDay": 858,
+            "highlight": false
+          },
+          {
+            "label": "Mar",
+            "days": 31,
+            "perDay": 895,
+            "highlight": false
+          },
+          {
+            "label": "Apr",
+            "days": 30,
+            "perDay": 890,
+            "highlight": false
+          },
+          {
+            "label": "May",
+            "days": 31,
+            "perDay": 917,
+            "highlight": false
+          },
+          {
+            "label": "Jun",
+            "days": 30,
+            "perDay": 1044,
+            "highlight": false
+          },
+          {
+            "label": "Jul",
+            "days": 31,
+            "perDay": 1180,
+            "highlight": false
+          },
+          {
+            "label": "Aug",
+            "days": 31,
+            "perDay": 1040,
+            "highlight": false
+          },
+          {
+            "label": "Sep",
+            "days": 30,
+            "perDay": 1334,
+            "highlight": true
+          },
+          {
+            "label": "Oct",
+            "days": 31,
+            "perDay": 1283,
+            "highlight": false
+          },
+          {
+            "label": "Nov",
+            "days": 30,
+            "perDay": 1212,
+            "highlight": false
+          },
+          {
+            "label": "Dec",
+            "days": 28,
+            "perDay": 1051,
+            "highlight": false
+          }
+        ],
+        "whoCounted": "People saving content to their own projects through TinaCloud, one commit per saved file. Commits to our own code and projects don’t count.",
+        "period": "Average commits per day in each month, 1 January to 28 December 2026."
+      },
       "_template": "wrappedHero"
-    },
-    {
-      "stat": "375,610",
-      "meaning": "content commits made with Tina in 2026",
-      "detail": "That’s one every 83 seconds, all year. A commit is one saved file, stored in the project’s own Git history.",
-      "whoCounted": "People saving content to their own projects through TinaCloud. These are not commits to Tina’s own code, and the Tina team’s projects are left out.",
-      "period": "Average commits per day in each month, 1 January to 28 December 2026.",
-      "scene": [
-        {
-          "takeaway": "A normal day went from 740 commits in January to 1,334 in September",
-          "perDot": 100,
-          "months": [
-            {
-              "label": "Jan",
-              "days": 31,
-              "perDay": 740,
-              "highlight": true
-            },
-            {
-              "label": "Feb",
-              "days": 28,
-              "perDay": 858,
-              "highlight": false
-            },
-            {
-              "label": "Mar",
-              "days": 31,
-              "perDay": 895,
-              "highlight": false
-            },
-            {
-              "label": "Apr",
-              "days": 30,
-              "perDay": 890,
-              "highlight": false
-            },
-            {
-              "label": "May",
-              "days": 31,
-              "perDay": 917,
-              "highlight": false
-            },
-            {
-              "label": "Jun",
-              "days": 30,
-              "perDay": 1044,
-              "highlight": false
-            },
-            {
-              "label": "Jul",
-              "days": 31,
-              "perDay": 1180,
-              "highlight": false
-            },
-            {
-              "label": "Aug",
-              "days": 31,
-              "perDay": 1040,
-              "highlight": false
-            },
-            {
-              "label": "Sep",
-              "days": 30,
-              "perDay": 1334,
-              "highlight": true
-            },
-            {
-              "label": "Oct",
-              "days": 31,
-              "perDay": 1283,
-              "highlight": false
-            },
-            {
-              "label": "Nov",
-              "days": 30,
-              "perDay": 1212,
-              "highlight": false
-            },
-            {
-              "label": "Dec",
-              "days": 28,
-              "perDay": 1051,
-              "highlight": false
-            }
-          ],
-          "_template": "commitDots"
-        }
-      ],
-      "_template": "wrappedStat"
     },
     {
       "stat": "88%",
       "meaning": "more commits this December than last December",
-      "detail": "More projects are active too, so this isn’t a few busy teams.",
-      "whoCounted": "People saving content to their own projects through TinaCloud. These are not commits to Tina’s own code, and the Tina team’s projects are left out.",
+      "detail": "From 541 more projects, so it isn’t one very anxious editor.",
+      "whoCounted": "People saving content to their own projects through TinaCloud, one commit per saved file. Commits to our own code and projects don’t count.",
       "period": "1 to 28 December in each year.",
       "scene": [
         {
           "takeaway": "The same 28 days, one year apart",
-          "perDot": 100,
+          "perLlama": 100,
           "beforeName": "December 2025",
           "afterName": "December 2026",
           "what": "commits",
@@ -127,9 +120,9 @@
     },
     {
       "stat": "136",
-      "meaning": "countries where someone edited a live Tina site",
-      "detail": "From New York to Berlin to Bengaluru, people changed their own websites all over the world.",
-      "whoCounted": "People who saved a change on a live site built with Tina. The Tina team’s own sites are left out. The list shows the ten countries with the most editors.",
+      "meaning": "countries where someone edited a live TinaCMS site",
+      "detail": "Typos turn out to be universal.",
+      "whoCounted": "People who saved a change on a live site built with TinaCMS. We left our own sites out. The list shows the ten countries with the most editors.",
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
@@ -225,8 +218,8 @@
     {
       "stat": "66%",
       "meaning": "of editors work in English",
-      "detail": "The other third work in 38 more languages, led by German, Spanish and French.",
-      "whoCounted": "People who saved a change on a live site built with Tina. The Tina team’s own sites are left out. Language is the one their browser is set to.",
+      "detail": "The other third work in 38 more languages. Real llamas mostly hum.",
+      "whoCounted": "People who saved a change on a live site built with TinaCMS. We left our own sites out. Language is the one their browser is set to.",
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
@@ -295,16 +288,16 @@
               "greetings": "Cześć, 안녕하세요, Hej, Merhaba, Hei, Hallå"
             }
           ],
-          "_template": "helloWall"
+          "_template": "chorus"
         }
       ],
       "_template": "wrappedStat"
     },
     {
       "stat": "28%",
-      "meaning": "of developers running Tina locally now open it in an AI app",
-      "detail": "In March it was 2%, and Cursor was the favorite. By December almost all of them used Claude.",
-      "whoCounted": "Everyone who opened Tina on their own computer. We can’t separate out the Tina team here, so a few of our own developers may be included.",
+      "meaning": "of developers running TinaCMS locally now open it in an AI app",
+      "detail": "In March it was 2%. The robots have taken an interest in your CMS.",
+      "whoCounted": "Everyone who opened TinaCMS on their own computer. We can’t separate our own developers out here, so a few of us may be in it.",
       "period": "March to 28 December 2026.",
       "scene": [
         {
@@ -352,24 +345,23 @@
               "value": 28
             }
           ],
-          "appsTitle": "Which AI app they use",
-          "beforeName": "March",
-          "afterName": "December",
+          "appsTitle": "Which AI app they used in",
           "apps": [
             {
               "app": "Claude",
-              "before": 40,
-              "after": 95
+              "shares": "40, 45, 38, 57, 82, 88, 90, 92, 91, 95"
             },
             {
               "app": "Cursor",
-              "before": 60,
-              "after": 4
+              "shares": "60, 49, 36, 40, 18, 12, 10, 8, 6, 4"
+            },
+            {
+              "app": "Codex",
+              "shares": "0, 6, 26, 1, 0, 0, 0, 0, 0, 0"
             },
             {
               "app": "Antigravity",
-              "before": 0,
-              "after": 1
+              "shares": "0, 0, 0, 2, 0, 0, 0, 0, 3, 1"
             }
           ],
           "_template": "climb"
@@ -379,13 +371,13 @@
     },
     {
       "stat": "73%",
-      "meaning": "of new Tina projects now start with Astro",
-      "detail": "In January it was 17%. Astro is a framework for building fast, content-heavy websites.",
+      "meaning": "of new TinaCMS projects now start with Astro",
+      "detail": "It was 17% in January. We made Astro the default in August, a month after everyone else had.",
       "whoCounted": "People creating a new project with create-tina-app. Our automated test runs are left out.",
       "period": "Share of each month’s new projects, 1 January to 28 December 2026.",
       "scene": [
         {
-          "takeaway": "Astro passed Next.js in July, a month before we made it the default",
+          "takeaway": "Astro passed Next.js in July",
           "unit": "%",
           "leadName": "Astro",
           "compareName": "Next.js",
@@ -461,7 +453,7 @@
               "text": "Astro becomes our default"
             }
           ],
-          "_template": "takeover"
+          "_template": "crossover"
         }
       ],
       "_template": "wrappedStat"
@@ -469,12 +461,12 @@
     {
       "stat": "34%",
       "meaning": "of sites on a hosting platform’s address are on Cloudflare",
-      "detail": "That’s up from 23% in the first half of the year. Vercel still leads, but the gap has closed from 31 points to 10.",
-      "whoCounted": "Live Tina sites on an address like vercel.app or pages.dev. Sites on their own domain aren’t counted, because we can’t see where they’re hosted. The Tina team’s own sites are left out.",
+      "detail": "It was 23% in the first half of the year. Vercel still leads, and may want to check its mirrors.",
+      "whoCounted": "Live TinaCMS sites on an address like vercel.app or pages.dev. We can’t see where a site on its own domain is hosted, so those aren’t in here. We left our own sites out.",
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
-          "takeaway": "Cloudflare gained 11 points while Vercel lost 10",
+          "takeaway": "Vercel’s lead went from 31 points to 10",
           "unit": "%",
           "beforeName": "January to June",
           "afterName": "July to December",
@@ -508,9 +500,9 @@
     },
     {
       "stat": "86%",
-      "meaning": "of live Tina sites run on TinaCloud",
-      "detail": "The other 14% are self-hosted. Tina is open source, so you can do either.",
-      "whoCounted": "Live sites where someone saved a change this year. Previews and the Tina team’s own sites are left out.",
+      "meaning": "of live TinaCMS sites run on TinaCloud",
+      "detail": "The other 14% host it themselves. It’s open source, so they’re allowed, and we’re not upset.",
+      "whoCounted": "Live sites where someone saved a change this year. Previews and our own sites are left out.",
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
@@ -526,8 +518,8 @@
     {
       "stat": "5 in 6",
       "meaning": "edits happen Monday to Friday",
-      "detail": "Tuesday is the busiest day, and 2 pm is the busiest hour.",
-      "whoCounted": "People who saved a change on a live site built with Tina. The Tina team’s own sites are left out.",
+      "detail": "Tuesday is the busiest day and 2 pm is the busiest hour. To whoever saved something at 5 am on a Sunday: are you okay?",
+      "whoCounted": "People who saved a change on a live site built with TinaCMS. We left our own sites out.",
       "period": "Share of the week’s edits, in each editor’s own time zone, 9 March to 28 December 2026.",
       "scene": [
         {
@@ -577,25 +569,158 @@
     {
       "stat": "94%",
       "meaning": "of editors use a desktop",
-      "whoCounted": "People who saved a change on a live site built with Tina. The Tina team’s own sites are left out.",
+      "detail": "The rest were on a train.",
+      "whoCounted": "People who saved a change on a live site built with TinaCMS. We left our own sites out.",
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
           "desktop": 94,
           "phone": 6,
           "phoneLabel": "6% edit from a phone",
-          "scaleNote": "Drawn to scale: the phone’s screen is 6 parts for every 94 of the desktop’s.",
+          "scaleNote": "Both screens are drawn to scale.",
           "_template": "toScale"
         }
       ],
       "_template": "wrappedStat"
     },
     {
+      "title": "Five stats nobody asked for",
+      "opening": "The numbers are real, and so are the llama facts. Turn a card over to check our working.",
+      "cards": [
+        {
+          "stat": "1,276 llamas",
+          "meaning": "How long the TinaCMS codebase is, printed out and measured nose to tail.",
+          "clip": "dance",
+          "workings": [
+            {
+              "label": "Lines of code",
+              "value": "361,652"
+            },
+            {
+              "label": "Printed at 6 lines to the inch",
+              "value": "1,531 m"
+            },
+            {
+              "label": "One llama, head to tail",
+              "value": "1.2 m"
+            },
+            {
+              "label": "Llamas",
+              "value": "1,276"
+            }
+          ],
+          "sourceText": "Llama length: Animal Diversity Web",
+          "sourceUrl": "https://animaldiversity.org/accounts/Lama_glama/"
+        },
+        {
+          "stat": "62 llamas",
+          "meaning": "Shaved, to make winter coats for all 48 people who wrote TinaCMS code this year.",
+          "clip": "shorn",
+          "workings": [
+            {
+              "label": "People who wrote code",
+              "value": "48"
+            },
+            {
+              "label": "Wool in one winter coat (our guess)",
+              "value": "4.5 lb"
+            },
+            {
+              "label": "Wool on one llama",
+              "value": "3.5 lb"
+            },
+            {
+              "label": "Cold llamas",
+              "value": "62"
+            }
+          ],
+          "sourceText": "Fleece, 2 to 5 lb each: Teagasc",
+          "sourceUrl": "https://teagasc.ie/rural-economy/rural-development/diversification/llamas/"
+        },
+        {
+          "stat": "2,366 miles",
+          "meaning": "The line, if every TinaCMS download were a llama. It starts in New York and ends 139 miles past Las Vegas.",
+          "clip": "wave",
+          "workings": [
+            {
+              "label": "npm downloads in 2026",
+              "value": "3,172,709"
+            },
+            {
+              "label": "One llama, head to tail",
+              "value": "1.2 m"
+            },
+            {
+              "label": "New York to Las Vegas",
+              "value": "2,227 miles"
+            },
+            {
+              "label": "The line",
+              "value": "2,366 miles"
+            }
+          ],
+          "sourceText": "Downloads: npm",
+          "sourceUrl": "https://www.npmjs.com/package/tinacms"
+        },
+        {
+          "stat": "939 acres",
+          "meaning": "The grass you’d need to feed every llama at the top of this page. Central Park has 843.",
+          "clip": "pronk",
+          "workings": [
+            {
+              "label": "Llamas in “375,610”",
+              "value": "3,756"
+            },
+            {
+              "label": "Llamas an acre can feed",
+              "value": "4"
+            },
+            {
+              "label": "Central Park",
+              "value": "843 acres"
+            },
+            {
+              "label": "Grass",
+              "value": "939 acres"
+            }
+          ],
+          "sourceText": "Llamas per acre: Rutgers",
+          "sourceUrl": "https://extension.rutgers.edu/fs917"
+        },
+        {
+          "stat": "624 to 1",
+          "meaning": "Pull requests we merged in the time it takes a llama to make one llama.",
+          "clip": "nap",
+          "workings": [
+            {
+              "label": "A llama’s pregnancy",
+              "value": "350 days"
+            },
+            {
+              "label": "Counted from",
+              "value": "13 January"
+            },
+            {
+              "label": "Pull requests merged",
+              "value": "624"
+            },
+            {
+              "label": "Baby llamas",
+              "value": "1"
+            }
+          ],
+          "sourceText": "350 days: Rutgers",
+          "sourceUrl": "https://extension.rutgers.edu/fs917"
+        }
+      ],
+      "_template": "wrappedCards"
+    },
+    {
       "title": "How we counted",
       "notes": [
         {
           "term": "Who is in the numbers",
-          "meaning": "People using Tina on their own projects. We leave out the Tina team’s sites, our public demo and automated tests wherever we can identify them."
+          "meaning": "People using TinaCMS on their own projects. We leave out our own sites, our public demo and automated tests wherever we can identify them."
         },
         {
           "term": "What an editor is",
@@ -607,7 +732,7 @@
         },
         {
           "term": "What a live site is",
-          "meaning": "A site on a public address where someone saved a change with Tina. If it doesn’t use TinaCloud, we count it as self-hosted."
+          "meaning": "A site on a public address where someone saved a change with TinaCMS. If it doesn’t use TinaCloud, we count it as self-hosted."
         },
         {
           "term": "Where people are",
@@ -619,14 +744,14 @@
         },
         {
           "term": "What the AI number means",
-          "meaning": "It shows that Tina was opened in the built-in browser of an AI app. It doesn’t show whether AI wrote the content, and it can’t see AI tools that run in a terminal."
+          "meaning": "TinaCMS was opened in the built-in browser of an AI app. It doesn’t show whether AI wrote the content, and it can’t see AI tools that run in a terminal."
         },
         {
           "term": "Rounding",
-          "meaning": "Percentages are rounded to whole numbers."
+          "meaning": "Percentages are rounded to whole numbers. Llamas are rounded to whole llamas."
         }
       ],
-      "linkText": "How to turn off Tina’s anonymous usage statistics",
+      "linkText": "How to turn off TinaCMS’s anonymous usage statistics",
       "linkUrl": "https://tina.io/docs/reference/config",
       "_template": "wrappedMethod"
     }

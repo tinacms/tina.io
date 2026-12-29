@@ -1,7 +1,7 @@
-import type { PageBlocksWrappedStat } from 'tina/__generated__/types';
 import { tinaField } from 'tinacms/dist/react';
 import { CAPTION, LABEL } from '@/component/styles/typography';
 import { cn } from '@/lib/utils';
+import type { StatText } from '../types';
 import { NumbersTable, type Table } from './NumbersTable';
 
 /** Who the number counts and when. Every scene ends with one. */
@@ -10,7 +10,7 @@ export const SceneFootnote = ({
   table,
   className,
 }: {
-  data: PageBlocksWrappedStat;
+  data: StatText;
   table?: Table;
   className?: string;
 }) => (

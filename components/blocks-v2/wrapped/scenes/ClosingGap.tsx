@@ -8,6 +8,7 @@ import {
   ON_DARK,
   SUB_HEADING,
 } from '@/component/styles/typography';
+import { BrandLogo, hasLogo } from '@/component/ui/BrandLogo';
 import { cn } from '@/lib/utils';
 import { formatValue } from '../format';
 import { usePlayed } from '../motion/usePlayed';
@@ -59,7 +60,7 @@ export const ClosingGap = ({ stat, data }: SceneProps<ClosingGapData>) => {
           </figcaption>
           <div
             ref={ref}
-            className="relative ml-12 mr-32 h-[26rem] sm:mx-32 border-x border-white/30 lg:mx-36 lg:h-[34rem]"
+            className="relative ml-24 mr-40 h-[26rem] border-x border-white/30 md:ml-28 md:mr-52 lg:h-[34rem]"
           >
             <svg
               aria-hidden="true"
@@ -99,12 +100,12 @@ export const ClosingGap = ({ stat, data }: SceneProps<ClosingGapData>) => {
               </>
             )}
             <span
-              className={`${LABEL} absolute -bottom-9 left-0 -translate-x-1/2 whitespace-nowrap`}
+              className={`${LABEL} absolute left-0 top-full w-20 -translate-x-1/2 pt-3 text-center md:w-max`}
             >
               {data.beforeName}
             </span>
             <span
-              className={`${LABEL} absolute -bottom-9 right-0 translate-x-1/2 whitespace-nowrap`}
+              className={`${LABEL} absolute right-0 top-full w-20 translate-x-1/2 pt-3 text-center md:w-max`}
             >
               {data.afterName}
             </span>
@@ -171,23 +172,47 @@ const Ends = ({ row, y, played, unit }: LineProps & { unit?: string }) => {
   return (
     <>
       <span
-        className="absolute right-full flex -translate-y-1/2 items-baseline gap-2 whitespace-nowrap pr-4"
+        className="absolute right-full flex -translate-y-1/2 items-center gap-3 whitespace-nowrap pr-4"
         style={{ top: `${y(row.before ?? 0)}%` }}
         data-tina-field={tinaField(row as never, 'label')}
       >
-        <span className={cn(CAPTION, 'hidden sm:inline')}>{row.label}</span>
+        <Host name={row.label} kind="mark" big={Boolean(row.highlight)} />
         <span className={role}>{formatValue(row.before ?? 0, unit)}</span>
       </span>
       <motion.span
-        className="absolute left-full flex -translate-y-1/2 items-baseline gap-2 whitespace-nowrap pl-4"
+        className="absolute left-full flex -translate-y-1/2 items-center gap-3 whitespace-nowrap pl-4"
         style={{ top, opacity: shown }}
       >
         <motion.span className={role}>{figure}</motion.span>
-        <span className={CAPTION}>{row.label}</span>
+        <Host name={row.label} big={Boolean(row.highlight)} />
       </motion.span>
     </>
   );
 };
+
+/** The host's logo, or its name when it's a group like “Others”. */
+const Host = ({
+  name,
+  kind,
+  big,
+}: {
+  name?: string;
+  kind?: 'mark' | 'wordmark';
+  big: boolean;
+}) =>
+  hasLogo(name) ? (
+    <BrandLogo
+      name={name ?? ''}
+      kind={kind}
+      onDark
+      className={cn(
+        'motion-safe:animate-float',
+        kind === 'mark' ? 'h-4 md:h-6' : big ? 'h-7 md:h-12' : 'h-5 md:h-7',
+      )}
+    />
+  ) : (
+    <span className={CAPTION}>{name}</span>
+  );
 
 /** A bracket between two lines, with how far apart they are. */
 const Gap = ({
@@ -210,6 +235,9 @@ const Gap = ({
     )}
     style={{ top: `${from + 3}%`, height: `${to - from - 6}%` }}
   >
-    <span className={LABEL}>{points} points apart</span>
+    <span className={LABEL}>
+      {points}
+      <span className="sr-only sm:not-sr-only"> points apart</span>
+    </span>
   </span>
 );

@@ -2,13 +2,12 @@ import type { ComponentType } from 'react';
 import type { PageBlocksWrappedStat } from 'tina/__generated__/types';
 import { SceneFootnote } from './parts/SceneFootnote';
 import { SceneHeading } from './parts/SceneHeading';
+import { Chorus } from './scenes/Chorus';
 import { Climb } from './scenes/Climb';
 import { ClosingGap } from './scenes/ClosingGap';
-import { CommitDots } from './scenes/CommitDots';
-import { HelloWall } from './scenes/HelloWall';
+import { Crossover } from './scenes/Crossover';
 import { LiftOff } from './scenes/LiftOff';
 import { Planet } from './scenes/Planet';
-import { Takeover } from './scenes/Takeover';
 import { ToScale } from './scenes/ToScale';
 import { TwoJars } from './scenes/TwoJars';
 import { Week } from './scenes/Week';
@@ -18,12 +17,11 @@ import type { SceneProps } from './types';
 const PREFIX = 'PageBlocksWrappedStatScene';
 
 const SCENES: Record<string, ComponentType<SceneProps<any>>> = {
-  CommitDots,
   TwoJars,
   Planet,
-  HelloWall,
+  Chorus,
   Climb,
-  Takeover,
+  Crossover,
   ClosingGap,
   LiftOff,
   Week,

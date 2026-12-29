@@ -16,7 +16,7 @@ import {
 } from '@/component/styles/typography';
 import { TinaClip } from '@/component/ui/tina/TinaClip';
 import { cn } from '@/lib/utils';
-import { formatHour, formatValue, parseHours } from '../format';
+import { formatHour, formatValue, parseNumbers } from '../format';
 import { usePlayed } from '../motion/usePlayed';
 import { useReveal } from '../motion/useReveal';
 import { SceneFootnote } from '../parts/SceneFootnote';
@@ -38,7 +38,7 @@ export const Week = ({ stat, data }: SceneProps<WeekData>) => {
   const plot = useRef<HTMLDivElement>(null);
   const days = (data.days ?? []).map((day) => ({
     ...day,
-    values: parseHours(day.hours),
+    values: parseNumbers(day.hours),
     source: day,
   }));
   const total = Math.max(1, sum(days.flatMap((day) => day.values)));
