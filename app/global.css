@@ -493,3 +493,8 @@ h4 {
 #chatbase-bubble-button {
   z-index: 49 !important;
 }
+
+/* The chat prompt covers the end of a pinned chart. The chat button stays. */
+body:has(.pin-track) #chatbase-message-bubbles {
+  display: none !important;
+}
