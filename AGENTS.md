@@ -121,14 +121,22 @@ Every piece of text uses one type role. Role names live in `components/styles/ty
 - **Tokens:** components name roles, `SURFACE.*` and `ON_DARK`, never colour tokens, palette shades or hex values. Primitives → semantic tokens → roles, each layer pointing only at the one before.
 - **No role fits:** add one to `styles/tailwind.css`, `typography.ts` and `typography.guide.ts`, then use it.
 
-## Charts
+## Charts and data stories
 
-Chart pieces live in `components/blocks-v2/wrapped/visuals/`, series colours in `components/styles/data.ts` (`DATA`), their classes in `styles/tailwind.css` and tokens (`--data-*`) in `app/global.css`.
+Tina Wrapped (`/wrapped-2026`) tells each stat with its own scene. Scenes live in `components/blocks-v2/wrapped/scenes/`, their editing fields in `scenes.template.ts` and their data types in `types.ts`. Series colours are in `components/styles/data.ts` (`DATA`, `BAND`), with classes in `styles/tailwind.css` and tokens (`--data-*`, `--band-*`) in `app/global.css`.
 
 - **Colour:** `DATA.lead` (orange) is the point, `DATA.compare` (blue) is what it's compared with, `DATA.context` (slate) is everything else. Text never wears a series colour.
+- **Motion shows the data:** things move because the number does (dots sort into months, a line's end swings to its new value). Don't fade sections in for decoration.
+- **One layout per scene:** a new stat gets a composition of its own. Reuse `SceneHeading`, `SceneFootnote`, `NumbersTable`, `DotCanvas` and the hooks in `motion/`, not another scene's layout.
 - **Say the takeaway:** a chart's title is the sentence the reader should leave with, not a description of the axes.
-- **Say who is counted:** every chart names the people or sites behind it. Usage data counts people using Tina, never the Tina team's own work.
-- **Inline styles** are only for sizes and positions calculated from the data.
+- **Say who is counted:** every scene names the people or sites behind it. Usage data counts people using Tina, never the Tina team's own work.
+- **Finished without motion:** the server render and `prefers-reduced-motion` show the end of the animation. `useSceneProgress` and `useReveal` do this; check it when you add a scene.
+- **Inline styles** are only for sizes, positions and progress calculated from the data or the scroll.
+- **Next year:** copy `content/main/wrapped-2026.json`, change the numbers in Tina, and run `wrapped.test.ts`. It checks that every headline matches what its scene draws.
+
+## Animated Tina
+
+`TinaClip` (`components/ui/tina/TinaClip.tsx`) draws the flat logo Tina doing one of the actions in `TINA_CLIPS`. It loads on demand, plays only on screen and holds a pose for reduced motion. Use it instead of new llama artwork; `rig.js` and `props.js` hold the drawing code, and a new action goes in `clips.js`.
 
 ## Buttons
 

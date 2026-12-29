@@ -2,42 +2,45 @@ import { FOCUS_RING } from '@/component/styles/buttons';
 import { CAPTION, LABEL, LINK } from '@/component/styles/typography';
 import { formatValue } from '../format';
 
-export type Table = { headings: string[]; rows: (string | number)[][] };
+export type Table = {
+  name?: string;
+  unit?: string;
+  headings: string[];
+  rows: (string | number)[][];
+};
 
-/** The chart's data as a table, for screen readers and anyone checking. */
+/** The picture's data as a table, for screen readers and anyone checking. */
 export const NumbersTable = ({
-  table,
-  unit,
-  name,
+  table: { name, unit, headings, rows },
 }: {
   table: Table;
-  unit?: string;
-  name?: string;
 }) => (
-  <details>
-    <summary className={`${FOCUS_RING} w-fit cursor-pointer rounded`}>
+  <details className="w-full">
+    <summary
+      className={`${FOCUS_RING} mx-auto w-fit cursor-pointer list-none rounded`}
+    >
       <span className={`${CAPTION} ${LINK}`}>Show the numbers</span>
     </summary>
-    <div className="overflow-x-auto pt-3">
-      <table className="w-full text-left">
+    <div className="mx-auto max-h-72 w-fit max-w-full overflow-auto pt-3">
+      <table className="text-left">
         <caption className="sr-only">{name}</caption>
         <thead>
-          <tr className="border-b border-slate-200">
-            {table.headings.map((heading) => (
-              <th key={heading} scope="col" className="py-1 pr-4">
+          <tr>
+            {headings.map((heading) => (
+              <th key={heading} scope="col" className="py-1 pr-8">
                 <span className={LABEL}>{heading}</span>
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {table.rows.map(([label, ...cells]) => (
-            <tr key={label} className="border-b border-slate-100">
-              <th scope="row" className="py-1 pr-4">
+          {rows.map(([label, ...cells]) => (
+            <tr key={label}>
+              <th scope="row" className="py-1 pr-8">
                 <span className={CAPTION}>{label}</span>
               </th>
               {cells.map((cell, i) => (
-                <td key={table.headings[i + 1]} className="py-1 pr-4">
+                <td key={headings[i + 1]} className="py-1 pr-8">
                   <span className={CAPTION}>
                     {typeof cell === 'number' ? formatValue(cell, unit) : cell}
                   </span>

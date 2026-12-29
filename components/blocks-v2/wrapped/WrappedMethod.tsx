@@ -1,6 +1,6 @@
 import type { PageBlocksWrappedMethod } from 'tina/__generated__/types';
 import { tinaField } from 'tinacms/dist/react';
-import { Section } from '@/component/layout/Section';
+
 import {
   BODY_SMALL,
   SECTION_TITLE,
@@ -10,7 +10,7 @@ import { TextLink } from '@/component/ui/TextLink';
 import Container from '@/component/util/Container';
 
 export const WrappedMethod = ({ data }: { data: PageBlocksWrappedMethod }) => (
-  <Section>
+  <section className="w-full py-16 lg:py-24">
     <Container className="flex flex-col items-start gap-8">
       <h2 className={SECTION_TITLE} data-tina-field={tinaField(data, 'title')}>
         {data.title}
@@ -36,5 +36,5 @@ export const WrappedMethod = ({ data }: { data: PageBlocksWrappedMethod }) => (
         </TextLink>
       )}
     </Container>
-  </Section>
+  </section>
 );

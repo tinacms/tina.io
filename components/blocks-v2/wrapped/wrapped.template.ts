@@ -1,5 +1,5 @@
 import type { Template } from 'tinacms';
-import { visualTemplates } from './visuals/visuals.template';
+import { sceneTemplates } from './scenes.template';
 
 const required = (message: string) => (value?: string) =>
   value?.trim() ? undefined : message;
@@ -26,7 +26,19 @@ export const wrappedHeroTemplate: Template = {
       type: 'string',
       ui: { component: 'textarea' },
     },
-    { name: 'image', label: 'Image', type: 'image' },
+    {
+      name: 'dots',
+      label: 'Spelled in dots',
+      type: 'string',
+      description: 'Short, like the year.',
+    },
+    {
+      name: 'dotCount',
+      label: 'How many dots',
+      type: 'number',
+      description: 'Commits this year ÷ 100, to match the first stat.',
+    },
+    { name: 'dotNote', label: 'What a dot is', type: 'string' },
   ],
 };
 
@@ -42,7 +54,6 @@ export const wrappedStatTemplate: Template = {
       meaning: 'of live Tina sites run on TinaCloud',
       whoCounted:
         'People building and editing sites with Tina. The Tina team’s own sites are left out.',
-      band: 'white',
     },
   },
   fields: [
@@ -68,19 +79,20 @@ export const wrappedStatTemplate: Template = {
       ui: { component: 'textarea' },
     },
     {
-      name: 'visuals',
-      label: 'Charts',
+      name: 'scene',
+      label: 'Scene',
       type: 'object',
       list: true,
-      ui: { visualSelector: true, max: 2 },
-      templates: visualTemplates,
+      description: 'The picture that fills the screen. Pick one per stat.',
+      ui: { visualSelector: true, max: 1 },
+      templates: sceneTemplates,
     },
     {
       name: 'whoCounted',
       label: 'Who’s counted',
       type: 'string',
       description:
-        'Shown with the chart. Name the people or sites behind the number, so nobody takes it for the Tina team’s own activity.',
+        'Shown under the picture. Name the people or sites behind the number, so nobody takes it for the Tina team’s own activity.',
       ui: {
         component: 'textarea',
         validate: required('Say who the number counts'),
@@ -91,16 +103,6 @@ export const wrappedStatTemplate: Template = {
       label: 'Period',
       type: 'string',
       description: 'The dates the number covers.',
-    },
-    {
-      name: 'band',
-      label: 'Background',
-      type: 'string',
-      options: [
-        { value: 'white', label: 'White' },
-        { value: 'seafoam', label: 'Seafoam' },
-        { value: 'night', label: 'Dark' },
-      ],
     },
   ],
 };

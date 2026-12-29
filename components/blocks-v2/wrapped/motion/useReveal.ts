@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from './useSceneProgress';
 
 /**
- * Lets a chart draw itself when it scrolls into view. It starts revealed, so
+ * Lets a picture play once when it scrolls into view. It starts revealed, so
  * the server render, no-JS readers and reduced-motion readers all get the
- * finished chart. Only charts still below the fold are reset and animated.
+ * finished picture. Only what is still below the fold is reset and played.
  */
-export const useReveal = <T extends HTMLElement>() => {
+export const useReveal = <T extends HTMLElement>(threshold = 0.35) => {
   const ref = useRef<T>(null);
   const [revealed, setRevealed] = useState(true);
 
@@ -14,7 +15,7 @@ export const useReveal = <T extends HTMLElement>() => {
     if (
       !element ||
       !('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      prefersReducedMotion() ||
       element.getBoundingClientRect().top < window.innerHeight
     ) {
       return;
@@ -27,11 +28,11 @@ export const useReveal = <T extends HTMLElement>() => {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { threshold },
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
 
   return { ref, revealed };
 };

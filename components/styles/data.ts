@@ -12,8 +12,23 @@ export const DATA = {
   compare: 'data-compare',
   /** Everything else, including last year. Slate. Always label these marks. */
   context: 'data-context',
+  /** The lead at rest, beside a highlighted lead. */
+  leadSoft: 'data-lead-soft',
+  /** Areas big enough to hold white text. Put ON_DARK on what's inside. */
+  leadArea: 'data-lead-area',
+  compareArea: 'data-compare-area',
   /** Gridlines and baselines. */
   rule: 'data-rule',
 } as const;
 
-export type DataColour = 'lead' | 'compare' | 'context';
+/** Full-screen backgrounds. Night and blue need ON_DARK on their content. */
+export const BAND = {
+  night: 'band-night',
+  blue: 'band-blue',
+  sky: 'band-sky',
+  ground: 'band-ground',
+  dawn: 'band-dawn',
+  /** Dawn the other way up, to carry on under it. */
+  dusk: 'band-dusk',
+  daylight: 'band-daylight',
+} as const;

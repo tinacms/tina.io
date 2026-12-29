@@ -304,8 +304,23 @@
   --data-compare: var(--blue-600);
   --data-context: var(--slate-300);
   --data-rule: var(--slate-200);
-  /* A dark band across the page. Put ON_DARK on the text inside it. */
+  /* Lead at rest, beside a highlighted lead. */
+  --data-lead-soft: var(--orange-300);
+  /* Areas big enough to hold white text (4.7:1 and 4.6:1). */
+  --data-lead-area: var(--orange-600);
+  --data-compare-area: var(--blue-600);
+  /* Full-screen bands on /wrapped-*. Night and blue take ON_DARK; the rest
+     keep ink text. Daylight runs left to right, from midnight to midnight. */
   --band-night: var(--ink-900);
+  --band-blue: var(--blue-600);
+  --band-sky-from: var(--blue-300);
+  --band-sky-to: var(--blue-50);
+  --band-ground: var(--seafoam-400);
+  --band-dawn-from: var(--orange-50);
+  --band-dawn-to: var(--orange-200);
+  --daylight-night: var(--blue-900);
+  --daylight-dawn: var(--blue-200);
+  --daylight-noon: var(--blue-50);
   /* Keyboard focus on every button and control; white on dark bands. */
   --focus-ring: var(--ink-900);
 

@@ -37,50 +37,12 @@ const _cartesianToGeographic = (x, y, z, radius = 1) => {
   return [latitude, longitude];
 };
 
-/** Where the active place sits, so its llama is seen from the side, not above. */
-const FACING = { above: 20, aside: 25, maxTilt: 45 };
-
-/** A real latitude and longitude, on the earth model's surface (Y is north). */
-const placeOnEarth = (latitude, longitude, radius) => {
-  const [x, east, north] = geographicToCartesian(latitude, longitude, radius);
-  return [x, north, -east];
-};
-
-/** The rotation that puts a real place at the front with north up. */
-const rotationFacing = (latitude, longitude) => {
-  const tilt = THREE.MathUtils.clamp(
-    latitude - FACING.above,
-    -FACING.maxTilt,
-    FACING.maxTilt,
-  );
-  return new THREE.Euler(
-    THREE.MathUtils.degToRad(tilt),
-    THREE.MathUtils.degToRad(FACING.aside - 90 - longitude),
-    0,
-  );
-};
-
-/** The same angle, written so that turning to it from `from` is the short way. */
-const shortWay = (from, to) => {
-  const fullTurn = 2 * Math.PI;
-  return to - fullTurn * Math.round((to - from) / fullTurn);
-};
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 // Smooth easing function for natural animation
 const easeInOutCubic = (t) => {
   return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 };
 
-const Model = ({
-  activeGlobeId,
-  cardItems,
-  onSelect,
-  realCoordinates,
-  ...props
-}) => {
+const Model = ({ activeGlobeId, cardItems, ...props }) => {
   const groupRef = useRef<THREE.Group>(null);
   const fbx = useLoader(FBXLoader, '/lowpoly-earth.fbx');
   const chunkyLlamaFbx = useLoader(FBXLoader, '/llama-chunky.fbx');
@@ -91,13 +53,16 @@ const Model = ({
   const animationProgress = useRef(0);
   const startRotation = useRef(new THREE.Euler());
   const targetRotation = useRef(new THREE.Euler());
-  const previousActiveId = useRef(realCoordinates ? null : activeGlobeId);
+  const previousActiveId = useRef(activeGlobeId);
 
   const animationSpeed = 0.02;
 
   const markerPositions = cardItems.map((item, index) => {
-    const place = realCoordinates ? placeOnEarth : geographicToCartesian;
-    const position = place(item.markerLAT, item.markerLONG, 110);
+    const position = geographicToCartesian(
+      item.markerLAT,
+      item.markerLONG,
+      110,
+    );
     return { id: index, position, lat: item.markerLAT, lng: item.markerLONG };
   });
 
@@ -122,29 +87,6 @@ const Model = ({
     }
 
     // Check if we need to start a new animation
-    if (
-      realCoordinates &&
-      activeGlobeId !== previousActiveId.current &&
-      markerPositions[activeGlobeId]
-    ) {
-      const { lat, lng } = markerPositions[activeGlobeId];
-      const current = groupRef.current.rotation;
-      const target = rotationFacing(lat, lng);
-      target.y = shortWay(current.y, target.y);
-
-      const isFirst = previousActiveId.current === null;
-      if (isFirst || prefersReducedMotion()) {
-        current.copy(target);
-        isAnimating.current = false;
-      } else {
-        startRotation.current.copy(current);
-        targetRotation.current.copy(target);
-        animationProgress.current = 0;
-        isAnimating.current = true;
-      }
-      previousActiveId.current = activeGlobeId;
-    }
-
     if (activeGlobeId !== previousActiveId.current && activeGlobeId !== null) {
       isAnimating.current = true;
       animationProgress.current = 0;
@@ -256,7 +198,6 @@ const Model = ({
             chunkyLlamaObject={chunkyLlamaFbx}
             greyLlamaObject={greyLlamaFbx}
             hasCollisions={getMarkersAtSameLocation(marker.id).length > 0}
-            onSelect={onSelect && (() => onSelect(marker.id))}
           />
         </group>
       ))}
@@ -269,7 +210,6 @@ const Marker = ({
   chunkyLlamaObject,
   greyLlamaObject,
   hasCollisions,
-  onSelect,
 }) => {
   const ref = useRef<THREE.Group>(null);
   const center = new THREE.Vector3(0, 0, 0);
@@ -320,17 +260,7 @@ const Marker = ({
   };
 
   return (
-    <group
-      ref={ref}
-      onClick={
-        onSelect &&
-        ((event) => {
-          // Only the nearest marker, not the ones behind the globe.
-          event.stopPropagation();
-          onSelect();
-        })
-      }
-    >
+    <group ref={ref}>
       <primitive
         object={isActive ? chunkyLlamaObject.clone() : greyLlamaObject.clone()}
         scale={getMarkerScale()}
@@ -339,25 +269,7 @@ const Marker = ({
   );
 };
 
-interface GlobeProps {
-  activeGlobeId: number | null;
-  cardItems: { markerLAT?: number; markerLONG?: number }[];
-  /** Makes the markers clickable. Called with the marker's index. */
-  onSelect?: (index: number) => void;
-  /**
-   * Stands markers on their real latitude and longitude and keeps the active
-   * one at the front. Off for the Events block, whose coordinates were adjusted
-   * by eye to look right without it.
-   */
-  realCoordinates?: boolean;
-}
-
-const Globe = ({
-  activeGlobeId,
-  cardItems,
-  onSelect,
-  realCoordinates,
-}: GlobeProps) => {
+const Globe = ({ activeGlobeId, cardItems }) => {
   const containerRef = useRef(null);
   const [cameraPosition, setCameraPosition] = useState<
     [number, number, number]
@@ -420,8 +332,6 @@ const Globe = ({
           position={[0, 0, 0]}
           activeGlobeId={activeGlobeId}
           cardItems={cardItems}
-          onSelect={onSelect}
-          realCoordinates={realCoordinates}
         />
       </Canvas>
     </div>
