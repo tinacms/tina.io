@@ -5,6 +5,7 @@ import { prefersReducedMotion } from '../motion/useSceneProgress';
 import type { Box, Formation, LlamaColour } from './formations';
 import { seeded } from './formations';
 import { LLAMA_SHAPE, loadLlama, makeSprites, type Sprites } from './llama';
+import type { Pose } from './pour';
 
 export type Stage = {
   box: Box;
@@ -16,14 +17,17 @@ export type Stage = {
 export type Scene = {
   llamas: Formation;
   /** How they get here from the scene before. */
-  travel?: 'swarm' | 'drop' | 'tumble';
+  travel?: 'swarm' | 'tumble';
   /** They stand still on the page with this element as the page scrolls. */
   anchor?: HTMLElement | null;
   /** Reduced motion draws every resting scene at once, and no travelling. */
   rests?: boolean;
 };
 
-export type BuildScenes = (stage: Stage) => Scene[];
+/** Moves the llamas itself, for physics. Gets the position, and 1 is at rest. */
+export type Act = (position: number) => Pose[];
+
+export type BuildScenes = (stage: Stage) => Scene[] | Act;
 
 type HerdCanvasProps = {
   /** 0 is the first scene, 1 the second, and so on. */
@@ -57,17 +61,6 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const smooth = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
-/** Falls faster and faster, then lands with two small bounces. */
-const bounce = (t: number) => {
-  if (t < 0.6) {
-    return (t / 0.6) ** 2;
-  }
-  if (t < 0.85) {
-    return 1 - 0.09 * (1 - ((t - 0.725) / 0.125) ** 2);
-  }
-  return 1 - 0.02 * (1 - ((t - 0.925) / 0.075) ** 2);
-};
-
 /** Lets go slowly, then settles, for a long way down. */
 const settle = (t: number) => (t < 0.7 ? 1.4 * t * t : 1 - (1 - t) ** 2 * 3.5);
 
@@ -87,6 +80,7 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
     }
     const still = prefersReducedMotion();
     let scenes: (Scene & { builtAt: number })[] = [];
+    let act: Act | undefined;
     let sprites: Sprites | undefined;
     let llama: Path2D | undefined;
     let ratio = 1;
@@ -149,6 +143,9 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
       lens.power += (lens.wanted - lens.power) * (1 - Math.exp(-elapsed * 10));
 
       if (still) {
+        for (const { x, y, r, angle, colour } of act?.(1) ?? []) {
+          stamp(x, y, r, angle, colour);
+        }
         scenes.forEach(({ llamas, rests }, i) => {
           if (rests) {
             for (const { x, y, r, colour } of llamas) {
@@ -166,6 +163,9 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
       if (Math.abs(target - shown) < 0.0005) {
         shown = target;
       }
+      for (const { x, y, r, angle, colour } of act?.(shown) ?? []) {
+        stamp(x, y, r, angle, colour);
+      }
       const leg = Math.min(Math.floor(shown), last - 1);
       const from = scenes[leg];
       const to = scenes[leg + 1] ?? from;
@@ -177,12 +177,7 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
         const b = to.llamas[i];
         const local = clamp((t - b.order * (1 - FLIGHT)) / FLIGHT);
         const across = smooth(local);
-        const down =
-          travel === 'drop'
-            ? bounce(local)
-            : travel === 'tumble'
-              ? settle(local)
-              : across;
+        const down = travel === 'tumble' ? settle(local) : across;
         const startY = a.y + moved[leg];
         const endY = b.y + (moved[leg + 1] ?? 0);
         let x = a.x + (b.x - a.x) * across;
@@ -215,7 +210,7 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
     };
 
     const schedule = () => {
-      if (!frame && onScreen && !cancelled && scenes.length) {
+      if (!frame && onScreen && !cancelled && (act || scenes.length)) {
         frame = requestAnimationFrame(draw);
       }
     };
@@ -251,9 +246,11 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
         boxOf,
         fontFamily: style.fontFamily,
       });
+      act = typeof built === 'function' ? built : undefined;
+      const cast = typeof built === 'function' ? [] : built;
       // Scenes share their llamas, so only draw the ones they all have.
-      const shared = Math.min(...built.map(({ llamas }) => llamas.length));
-      scenes = built.map((scene) => ({
+      const shared = Math.min(...cast.map(({ llamas }) => llamas.length));
+      scenes = cast.map((scene) => ({
         ...scene,
         llamas: scene.llamas.slice(0, shared),
         builtAt: scene.anchor ? boxOf(scene.anchor).y : 0,

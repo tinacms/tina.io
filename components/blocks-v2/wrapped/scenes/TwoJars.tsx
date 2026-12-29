@@ -8,8 +8,9 @@ import {
 } from '@/component/styles/typography';
 import { cn } from '@/lib/utils';
 import { formatValue, percentOf } from '../format';
-import { above, packed } from '../herd/formations';
+import type { LlamaColour } from '../herd/formations';
 import { type BuildScenes, HerdCanvas } from '../herd/HerdCanvas';
+import { POUR_AND_SETTLE_SECONDS, pour } from '../herd/pour';
 import { usePlayed } from '../motion/usePlayed';
 import { useReveal } from '../motion/useReveal';
 import { SceneFootnote } from '../parts/SceneFootnote';
@@ -18,36 +19,48 @@ import type { SceneProps, TwoJarsData } from '../types';
 
 /** How full the fuller jar gets. */
 const FULL = 0.9;
-const POUR_SECONDS = 3.2;
+/** The glass's inside corners, in pixels: its rounding less its border. */
+const CORNER = 36;
 
-/** Two jars the same size, filled with the same size of llama. */
+/** Two jars the same size, and llamas poured into both at the same speed. */
 export const TwoJars = ({ stat, data }: SceneProps<TwoJarsData>) => {
   const { ref, revealed } = useReveal<HTMLDivElement>();
-  const poured = usePlayed(revealed, POUR_SECONDS);
+  const poured = usePlayed(revealed, POUR_AND_SETTLE_SECONDS);
   const beforeJar = useRef<HTMLDivElement>(null);
   const afterJar = useRef<HTMLDivElement>(null);
   const { before = 0, after = 0 } = data;
   const perLlama = data.perLlama || 100;
 
   const build = useCallback<BuildScenes>(
-    ({ box, boxOf }) => {
-      const most = Math.max(before, after) / perLlama;
-      const jar = (count: number, element: HTMLElement, colour) =>
-        packed(
-          Math.round(count / perLlama),
-          most,
-          FULL,
+    ({ boxOf }) => {
+      const jar = (
+        count: number,
+        element: HTMLElement | null,
+        colour: LlamaColour,
+        side: 1 | -1,
+      ) => {
+        const llamas = pour({
+          count: Math.round(count / perLlama),
+          fullAt: Math.max(before, after) / perLlama,
+          fill: FULL,
           colour,
-          boxOf(element),
-        );
-      const full = [
-        ...jar(before, beforeJar.current, '--data-compare'),
-        ...jar(after, afterJar.current, '--data-lead'),
+          cup: boxOf(element),
+          corner: CORNER,
+          side,
+        });
+        return (position: number) => {
+          llamas.playTo(position);
+          // The glass around the llamas rocks with them.
+          const glass = element?.nextElementSibling as HTMLElement | null;
+          glass?.style.setProperty('rotate', `${llamas.tilt()}rad`);
+          return llamas.poses();
+        };
+      };
+      const jars = [
+        jar(before, beforeJar.current, '--data-compare', -1),
+        jar(after, afterJar.current, '--data-lead', 1),
       ];
-      return [
-        { llamas: above(full, box) },
-        { llamas: full, travel: 'drop', rests: true },
-      ];
+      return (position) => jars.flatMap((play) => play(position));
     },
     [before, after, perLlama],
   );
@@ -58,7 +71,12 @@ export const TwoJars = ({ stat, data }: SceneProps<TwoJarsData>) => {
         ref={ref}
         className="relative mx-auto grid max-w-[90rem] grid-cols-2 items-end gap-x-6 gap-y-10 px-4 md:px-12 lg:grid-cols-[1fr_1.4fr_1fr]"
       >
-        <HerdCanvas position={poured} build={build} />
+        {/* Reaches above the jars, where the llamas pour from. */}
+        <HerdCanvas
+          position={poured}
+          build={build}
+          className="-top-16 h-[calc(100%+4rem)] lg:-top-24 lg:h-[calc(100%+6rem)]"
+        />
         <div className="relative col-span-2 self-center lg:col-span-1 lg:col-start-2 lg:row-start-1">
           <SceneHeading data={stat} />
           <p
@@ -124,8 +142,10 @@ const Jar = ({
   children?: ReactNode;
 }) => (
   <div className={cn('relative flex flex-col gap-4', className)}>
-    <div className="overflow-hidden rounded-b-[2.5rem] border-x-4 border-b-4 border-slate-300">
-      <div ref={jarRef} className="relative h-80 lg:h-[28rem]">
+    <div className="relative px-1 pb-1">
+      {/* The jar's inside. It stays upright, so it can be measured. */}
+      <div ref={jarRef} className="h-80 lg:h-[28rem]" />
+      <div className="absolute inset-0 origin-[50%_calc(100%-4px)] overflow-hidden rounded-b-[2.5rem] border-x-4 border-b-4 border-slate-300">
         {children}
       </div>
     </div>

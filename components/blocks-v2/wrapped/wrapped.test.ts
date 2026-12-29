@@ -3,6 +3,7 @@ import { join } from 'path';
 import { formatHour, formatValue, parseNumbers, percentOf } from './format';
 import { crowdSpots, phoneWidth, skySpots, textUnits } from './geometry';
 import { llamasIn } from './herd/formations';
+import { pour } from './herd/pour';
 
 const PAGES = join(process.cwd(), 'content/main');
 const files = readdirSync(PAGES).filter((file) =>
@@ -163,5 +164,86 @@ describe('format', () => {
     expect(parseNumbers('1, 2,3')).toEqual([1, 2, 3]);
     expect(formatHour(0)).toBe('12 am');
     expect(formatHour(14)).toBe('2 pm');
+  });
+});
+
+describe('pouring llamas into a cup', () => {
+  const FULL_AT = 294;
+  const FILL = 0.9;
+  const SIZES = [
+    { x: 0, y: 100, width: 290, height: 448 },
+    { x: 0, y: 100, width: 150, height: 320 },
+  ];
+  const pourInto = (cup, count: number, side: 1 | -1 = 1) =>
+    pour({
+      count,
+      fullAt: FULL_AT,
+      fill: FILL,
+      colour: '--data-lead',
+      cup,
+      corner: 36,
+      side,
+    });
+  /** How high the llamas reach in each of a few strips across the cup. */
+  const levels = (poses, cup, strips: number) =>
+    Array.from({ length: strips }, (_, strip) => {
+      const inStrip = poses.filter(
+        ({ x }) => Math.floor(((x - cup.x) / cup.width) * strips) === strip,
+      );
+      const top = Math.min(...inStrip.map(({ y, r }) => y - r));
+      return cup.y + cup.height - top;
+    });
+  const mean = (values: number[]) =>
+    values.reduce((a, b) => a + b, 0) / values.length;
+
+  const expectSettled = (llamas, cup, count: number) => {
+    const poses = llamas.poses();
+    const height = (count / FULL_AT) * FILL * cup.height;
+    expect(poses).toHaveLength(count);
+    expect(Math.abs(mean(levels(poses, cup, 8)) - height)).toBeLessThan(
+      poses[0].r,
+    );
+    expect(Math.abs(llamas.tilt())).toBeLessThan(0.005);
+    for (const { x } of poses) {
+      expect(x).toBeGreaterThan(cup.x);
+      expect(x).toBeLessThan(cup.x + cup.width);
+    }
+  };
+
+  it('settles as high as its count when the pour is skipped', () => {
+    for (const cup of SIZES) {
+      for (const count of [156, FULL_AT]) {
+        const llamas = pourInto(cup, count);
+        llamas.playTo(1);
+        expectSettled(llamas, cup, count);
+      }
+    }
+  });
+
+  it('sloshes from side to side, then settles as high as its count', () => {
+    const [cup] = SIZES;
+    const llamas = pourInto(cup, 156);
+    const higherSides = Array.from({ length: 40 }, (_, i) => {
+      llamas.playTo(0.1 + i * 0.01);
+      const [left, right] = levels(llamas.poses(), cup, 2);
+      return Math.abs(right - left) > 10 ? Math.sign(right - left) : 0;
+    }).filter(Boolean);
+    const swings = higherSides.filter(
+      (side, i) => i > 0 && side !== higherSides[i - 1],
+    );
+    expect(swings.length).toBeGreaterThan(1);
+    llamas.playTo(1);
+    expectSettled(llamas, cup, 156);
+  });
+
+  it('pours the same way every time it starts again', () => {
+    const [cup] = SIZES;
+    const llamas = pourInto(cup, 156);
+    llamas.playTo(0.15);
+    const first = llamas.poses();
+    llamas.playTo(0);
+    expect(llamas.poses()).toHaveLength(0);
+    llamas.playTo(0.15);
+    expect(llamas.poses()).toEqual(first);
   });
 });
