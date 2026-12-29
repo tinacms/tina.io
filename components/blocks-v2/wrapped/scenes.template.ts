@@ -184,9 +184,9 @@ const crossover: Template = {
   ],
 };
 
-const closingGap: Template = {
-  name: 'closingGap',
-  label: 'Closing gap (lines that pivot)',
+const beforeAfter: Template = {
+  name: 'beforeAfter',
+  label: 'Before and after (two bars each)',
   fields: [
     takeaway,
     unit,
@@ -194,7 +194,7 @@ const closingGap: Template = {
     text('afterName', 'After is called'),
     {
       name: 'rows',
-      label: 'Lines',
+      label: 'Rows',
       type: 'object',
       list: true,
       ui: { itemProps: (item) => ({ label: item?.label }) },
@@ -258,7 +258,6 @@ const toScale: Template = {
     number('desktop', 'Desktop'),
     number('phone', 'Phone', 'With the desktop it has to add up to 100.'),
     text('phoneLabel', 'Phone label'),
-    text('scaleNote', 'Note about the scale'),
   ],
 };
 
@@ -268,7 +267,7 @@ export const sceneTemplates: Template[] = [
   chorus,
   climb,
   crossover,
-  closingGap,
+  beforeAfter,
   liftOff,
   week,
   toScale,

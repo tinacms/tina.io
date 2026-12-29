@@ -2,9 +2,9 @@ import type { ComponentType } from 'react';
 import type { PageBlocksWrappedStat } from 'tina/__generated__/types';
 import { SceneFootnote } from './parts/SceneFootnote';
 import { SceneHeading } from './parts/SceneHeading';
+import { BeforeAfter } from './scenes/BeforeAfter';
 import { Chorus } from './scenes/Chorus';
 import { Climb } from './scenes/Climb';
-import { ClosingGap } from './scenes/ClosingGap';
 import { Crossover } from './scenes/Crossover';
 import { LiftOff } from './scenes/LiftOff';
 import { Planet } from './scenes/Planet';
@@ -22,7 +22,7 @@ const SCENES: Record<string, ComponentType<SceneProps<any>>> = {
   Chorus,
   Climb,
   Crossover,
-  ClosingGap,
+  BeforeAfter,
   LiftOff,
   Week,
   ToScale,

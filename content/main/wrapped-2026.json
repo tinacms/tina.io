@@ -91,7 +91,6 @@
       "meaning": "more commits this December than last December",
       "detail": "From 541 more projects, so it isn’t one very anxious editor.",
       "whoCounted": "People saving content to their own projects through TinaCloud. Our own commits don’t count.",
-      "period": "1 to 28 December in each year.",
       "scene": [
         {
           "takeaway": "The same 28 days, one year apart",
@@ -118,7 +117,7 @@
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
-          "takeaway": "Nearly 1 in 4 editors is in the United States. No other country has more than 7%",
+          "takeaway": "Nearly 1 in 4 editors is in the United States",
           "unit": "%",
           "places": [
             {
@@ -378,7 +377,7 @@
     {
       "stat": "73%",
       "meaning": "of new TinaCMS projects now start with Astro",
-      "detail": "It was 17% in January. We made Astro the default in August, a month after everyone else had.",
+      "detail": "Astro and Next.js have swapped places since January. We made Astro the default in August, a month after everyone else had.",
       "whoCounted": "People creating a new project with create-tina-app. Our automated tests don’t count.",
       "period": "Share of each month’s new projects, 1 January to 28 December 2026.",
       "scene": [
@@ -473,7 +472,7 @@
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
-          "takeaway": "Vercel’s lead went from 31 points to 10",
+          "takeaway": "Cloudflare is catching up with Vercel",
           "unit": "%",
           "beforeName": "March to June",
           "afterName": "July to December",
@@ -500,7 +499,7 @@
               "after": 5
             }
           ],
-          "_template": "closingGap"
+          "_template": "beforeAfter"
         }
       ],
       "_template": "wrappedStat",
@@ -509,7 +508,7 @@
     {
       "stat": "86%",
       "meaning": "of live TinaCMS sites run on TinaCloud",
-      "detail": "The other 14% host it themselves. It’s open source, so they’re allowed, and we’re not upset.",
+      "detail": "The other 14% host their own backend. TinaCMS is open source, so you can too.",
       "whoCounted": "Live sites where someone saved a change this year. Previews and our own sites don’t count.",
       "period": "9 March to 28 December 2026.",
       "scene": [
@@ -587,7 +586,6 @@
           "desktop": 94,
           "phone": 6,
           "phoneLabel": "6% edit from a phone",
-          "scaleNote": "Both screens are drawn to scale.",
           "_template": "toScale"
         }
       ],

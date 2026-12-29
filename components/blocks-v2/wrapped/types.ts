@@ -61,7 +61,7 @@ export type CrossoverData = {
   events?: { at?: string; text?: string }[];
 };
 
-export type ClosingGapData = {
+export type BeforeAfterData = {
   takeaway?: string;
   unit?: string;
   beforeName?: string;
@@ -90,7 +90,6 @@ export type ToScaleData = {
   desktop?: number;
   phone?: number;
   phoneLabel?: string;
-  scaleNote?: string;
 };
 
 export type SceneProps<T> = { stat: PageBlocksWrappedStat; data: T };

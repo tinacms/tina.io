@@ -1,12 +1,7 @@
 import { MousePointer2 } from 'lucide-react';
 import { tinaField } from 'tinacms/dist/react';
 import { BAND, DATA } from '@/component/styles/data';
-import {
-  CAPTION,
-  LABEL,
-  SUB_HEADING,
-  SURFACE,
-} from '@/component/styles/typography';
+import { LABEL, SUB_HEADING, SURFACE } from '@/component/styles/typography';
 import { cn } from '@/lib/utils';
 import { formatValue } from '../format';
 import { DESKTOP_SHAPE, PHONE_SHAPE, phoneWidth } from '../geometry';
@@ -108,12 +103,6 @@ export const ToScale = ({ stat, data }: SceneProps<ToScaleData>) => {
           <span data-tina-field={tinaField(data as never, 'phoneLabel')}>
             {data.phoneLabel}
           </span>
-        </p>
-        <p
-          className={`${CAPTION} px-4 text-center`}
-          data-tina-field={tinaField(data as never, 'scaleNote')}
-        >
-          {data.scaleNote}
         </p>
         <SceneFootnote data={stat} className="py-10" />
       </div>

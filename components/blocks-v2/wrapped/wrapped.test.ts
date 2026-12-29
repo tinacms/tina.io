@@ -30,7 +30,8 @@ describe.each(files)('%s', (file) => {
   it('says who every stat counts, and when', () => {
     for (const stat of [hero.firstStat, ...stats]) {
       expect(stat.whoCounted).toBeTruthy();
-      expect(stat.period).toBeTruthy();
+      // A comparison of two periods names them in its scene instead.
+      expect(stat.period || stat.scene?.[0].afterName).toBeTruthy();
     }
   });
 
@@ -63,7 +64,7 @@ describe.each(files)('%s', (file) => {
         chorus: scene.mainCount,
         liftOff: scene.up,
         toScale: scene.desktop,
-        closingGap: scene.rows?.find((row) => row.highlight)?.after,
+        beforeAfter: scene.rows?.find((row) => row.highlight)?.after,
         twoJars: Math.round((scene.after / scene.before - 1) * 100),
       }[scene._template];
       if (drawn !== undefined) {
