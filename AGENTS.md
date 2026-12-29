@@ -127,16 +127,17 @@ TinaCMS Wrapped (`/wrapped-2026`) tells each stat with its own scene. Scenes liv
 
 - **Colour:** `DATA.lead` (orange) is the point, `DATA.compare` (blue) is what it's compared with, `DATA.context` (slate) is everything else. Text never wears a series colour.
 - **Motion shows the data:** things move because the number does (llamas sort into months, a line's end swings to its new value). Don't fade sections in for decoration.
-- **Never make people scroll to finish an animation:** a pinned scene is a `pin-track` around a `pin-stage`, and `useSelfPlay` plays it to the end by itself. The track is taller than the stage so the finished chart stays put for a while before the page moves on. Scenes that go round a list use `useTour` with a `TourButton`, so there is always a Pause.
+- **Never make people scroll to finish an animation:** a pinned scene is a `pin-track` around a `pin-stage`, and `useSelfPlay` plays it to the end by itself. The track is taller than the stage so the finished chart stays put for a while before the page moves on; `--hold` on the track sets how much taller. Put a `NextCue` in every pinned scene, so people know there is more below and can skip the hold. If the reader might want to compare points, let them pick (see `Climb`) instead of playing through them. Scenes that go round a list use `useTour` with a `TourButton`, so there is always a Pause.
 - **The herd:** `HerdCanvas` draws thousands of tiny llamas in one sticky canvas, and `herd/formations.ts` says where they stand. A formation that starts in one section and ends in the next must be one canvas behind both, not two that hand over.
 - **Pouring:** `herd/pour.ts` is a small liquid simulation for llamas in a cup. It gives the same result every time, and `wrapped.test.ts` checks that they settle at the right level. If you tune it, change `PACKING` until that test passes.
 - **One layout per scene:** a new stat gets a composition of its own. Reuse `SceneHeading`, `SceneFootnote`, `NumbersTable`, `HerdCanvas` and the hooks in `motion/`, not another scene's layout.
 - **Say who is counted:** every scene names the people or sites behind it. Usage data counts people using TinaCMS or TinaCloud, never our own team's work.
+- **Show the maths:** every stat, card and footnote links to its own heading in the year's article (`content/blog/tinacms-wrapped-2026-the-maths.mdx`), which has the sums, sources and caveats. A test checks that every link has a heading. If you change a number on the page, change it there too.
 - **Words:** write TinaCMS or TinaCloud, never just “Tina” (a test checks). A line under a number is either a fact or a dry joke. If it only describes the chart, delete it.
 - **Other companies:** show their logo with `BrandLogo` (`components/ui/BrandLogo.tsx`), not their name in our type. Use the official file, saved in `public/svg/logos/brands/`.
 - **Finished without motion:** the server render and `prefers-reduced-motion` show the end of the animation. The hooks in `motion/` do this; check it when you add a scene.
 - **Inline styles** are only for sizes, positions and progress calculated from the data or the scroll.
-- **Next year:** copy `content/main/wrapped-2026.json`, change the numbers in the TinaCMS editor, and run `wrapped.test.ts`. It checks that every headline matches what its scene draws.
+- **Next year:** copy `content/main/wrapped-2026.json`, change the numbers in the TinaCMS editor, write a new article for the maths, and run `wrapped.test.ts`. It checks that every headline matches what its scene draws.
 
 ## Animated Tina
 

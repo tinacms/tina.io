@@ -210,8 +210,8 @@
     },
     {
       "stat": "66%",
-      "meaning": "of editors work in English",
-      "detail": "The other third work in 38 more languages. Real llamas mostly hum.",
+      "meaning": "of editors browse in English",
+      "detail": "The other third browse in 38 more languages. Real llamas mostly hum.",
       "whoCounted": "People who saved a change on a live TinaCMS site. The language is the one their browser is set to.",
       "period": "9 March to 28 December 2026.",
       "scene": [
@@ -468,14 +468,14 @@
     {
       "stat": "34%",
       "meaning": "of sites on a hosting platform’s address are on Cloudflare",
-      "detail": "It was 23% in the first half of the year. Vercel still leads, and may want to check its mirrors.",
+      "detail": "It was 23% before July. Vercel still leads, and may want to check its mirrors.",
       "whoCounted": "Live TinaCMS sites on a host’s own address, like vercel.app or pages.dev.",
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
           "takeaway": "Vercel’s lead went from 31 points to 10",
           "unit": "%",
-          "beforeName": "January to June",
+          "beforeName": "March to June",
           "afterName": "July to December",
           "rows": [
             {

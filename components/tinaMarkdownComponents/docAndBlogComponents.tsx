@@ -506,56 +506,33 @@ export const docAndBlogComponents: Components<{
       </div>
     );
   },
-  table: (props) => {
-    // Navigate through the nested structure to find the actual table content
-    // @ts-expect-error - Linter is wrong about the actual structure
-    const tableRows = props?.children?.props?.children || [];
-
-    return (
-      <div className="overflow-x-auto my-6 rounded-lg shadow-md">
-        <table className="table-auto w-full">
-          <tbody>
-            {tableRows.map((row, rowIndex) => {
-              // Each row has its own props.children array containing cells
-              const cells = row?.props?.children || [];
-              const CellComponent = rowIndex === 0 ? 'th' : 'td';
-
-              return (
-                <tr
-                  // biome-ignore lint/suspicious/noArrayIndexKey: static table parsed from markdown; rows never reorder, so positional identity is correct
-                  key={`row-${rowIndex}`}
-                  className={
-                    rowIndex % 2 === 0 ? 'bg-white/5' : 'bg-blue-500/5'
-                  }
-                >
-                  {cells.map((cell, cellIndex) => {
-                    return (
-                      <CellComponent
-                        // biome-ignore lint/suspicious/noArrayIndexKey: static table parsed from markdown; cells never reorder, so positional identity is correct
-                        key={`cell-${rowIndex}-${cellIndex}`}
-                        className={`border border-orange-100 px-4 py-2 ${
-                          rowIndex === 0
-                            ? `${EYEBROW} bg-white/50 text-left`
-                            : BODY_SMALL
-                        } ${cellIndex === 0 ? 'break-words max-w-xs' : ''}`}
-                      >
-                        {/* @ts-ignore - Linter is wrong about the actual structure */}
-                        {cell?.props?.children}
-                        <TinaMarkdown
-                          content={cell?.props?.content as any}
-                          components={docAndBlogComponents}
-                        />
-                      </CellComponent>
-                    );
-                  })}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    );
-  },
+  // TinaMarkdown builds the rows itself (thead, tbody, th, td), so these only add the styling.
+  // @ts-expect-error - Its type still says it gets the raw rows, but it gets children.
+  table: ({ children }) => (
+    <div className="overflow-x-auto my-6 rounded-lg shadow-md">
+      <table className="table-auto w-full [&_tbody_tr:nth-child(odd)]:bg-blue-500/5">
+        {children}
+      </table>
+    </div>
+  ),
+  // @ts-expect-error - TinaMarkdown uses th and td, but its types don't list them.
+  th: ({ align, children }) => (
+    <th
+      scope="col"
+      style={{ textAlign: align || 'left' }}
+      className={`${EYEBROW} border border-orange-100 bg-white/50 px-4 py-2`}
+    >
+      {children}
+    </th>
+  ),
+  td: ({ align, children }) => (
+    <td
+      style={{ textAlign: align || 'left' }}
+      className={`${BODY_SMALL} border border-orange-100 px-4 py-2 first:max-w-xs first:break-words`}
+    >
+      {children}
+    </td>
+  ),
   WebmEmbed: ({ embedSrc, width = '100%' }) => (
     <div className="video-container flex justify-center my-4">
       <video

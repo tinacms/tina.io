@@ -1,0 +1,194 @@
+---
+seo:
+  title: "TinaCMS Wrapped 2026: the maths | TinaCMS Blog"
+  description: 'Where every number in TinaCMS Wrapped 2026 comes from, who we counted, what we can''t see, and how long a llama is.'
+title: 'TinaCMS Wrapped 2026: the maths'
+date: '2026-12-30T00:00:00.000Z'
+last_edited: '2026-12-30T00:00:00.000Z'
+author: The TinaCMS Team
+prev: content/blog/2026-11-month-to-date.mdx
+next: ''
+---
+
+[TinaCMS Wrapped 2026](/wrapped-2026) has ten numbers about how people used TinaCMS this year, and five about llamas. This post shows how we got them, including the bits that make them look less impressive.
+
+## Who's in the numbers
+
+These are people using TinaCMS on their own projects. We left out our own sites, our public demo and our automated tests wherever we could spot them, because we use TinaCMS all day and would have won everything.
+
+There are two sources, and they don't all start on the same day:
+
+| Source | What it tells us | Dates |
+| --- | --- | --- |
+| TinaCloud | Commits, and the projects they went to | 1 January to 28 December 2026 |
+| TinaCMS usage statistics | New projects | 1 January to 28 December 2026 |
+| TinaCMS usage statistics | AI apps | 1 March to 28 December 2026 |
+| TinaCMS usage statistics | Editors and live sites | 9 March to 28 December 2026 |
+
+We only started recording saves in the editor on 9 March, which is why the editor numbers miss the first ten weeks of the year.
+
+A few words we use a lot:
+
+- **Commit:** TinaCloud commits to your Git repository each time someone saves a file. If you host the backend yourself, we don't see your commits.
+- **Editor:** one browser that saved a change. Someone who edits on a laptop and a phone is two editors. Someone who clears their cookies every morning is a small crowd.
+- **Live site:** a public address where someone saved a change. Previews and `localhost` don't count.
+
+Percentages are rounded to whole numbers, so some of them add up to 99 or 101.
+
+## The ten numbers
+
+### 375,610 commits
+
+That's every commit through TinaCloud between 1 January and 28 December, minus the ones we could tell were ours. Those 362 days have 31,276,800 seconds in them, which makes it one commit every 83 seconds.
+
+The bars on the page show commits per day, because February would like to be judged fairly.
+
+| Month | Commits | A day |
+| --- | --- | --- |
+| January | 22,948 | 740 |
+| February | 24,038 | 858 |
+| March | 27,753 | 895 |
+| April | 26,691 | 890 |
+| May | 28,440 | 917 |
+| June | 31,311 | 1,044 |
+| July | 36,592 | 1,180 |
+| August | 32,239 | 1,040 |
+| September | 40,025 | 1,334 |
+| October | 39,782 | 1,283 |
+| November | 36,374 | 1,212 |
+| December, to the 28th | 29,417 | 1,051 |
+
+September was the busiest month and January the quietest: 1,334 ÷ 740 = 1.8, so 80% more a day. Most of that is more projects: 934 committed something in January and 1,585 did in September.
+
+### 88% more this December
+
+| 1 to 28 December | 2025 | 2026 | Change |
+| --- | --- | --- | --- |
+| Commits | 15,621 | 29,417 | 88% more |
+| Projects that committed | 738 | 1,279 | 73% more |
+| Commits per project | 21 | 23 | 9% more |
+
+Most of the growth is more projects turning up. Each one commits only slightly more than a project did last December.
+
+### 136 countries
+
+We counted a country if at least one person there saved a change on a live site. The location is worked out from the internet connection, so an editor in Lisbon using a VPN in Dallas is a Texan as far as we know.
+
+The United States has 23% of editors. Germany and the United Kingdom have 7% each. The globe stops at the ten countries with the most editors. Each stop is a city with at least five of them, so nobody gets a pin on their house.
+
+### 66% in English
+
+This is the language each editor's browser is set to. Plenty of people run an English browser and publish in something else, so it doesn't tell you what the sites are written in.
+
+German is second with 7%, then Spanish with 5% and French with 4%. There are 39 languages altogether.
+
+### 28% in an AI app
+
+AI apps like Claude and Cursor have a browser built in, and that browser says which app it belongs to. When someone runs TinaCMS on their own computer and opens it in one of those browsers, we count them.
+
+In March that was 2% of the developers running TinaCMS locally. In December it was 28%. Claude had 95% of December's AI app users, Cursor had 4% and Antigravity had 1%. Back in March, Cursor was ahead with 60%.
+
+Some warnings about this one:
+
+- **It's probably low.** We can't see Claude Code in a terminal, or anyone who has an AI app write the code and then looks at it in Chrome.
+- **It says nothing about who wrote the content.** We know where the editor was open. We don't know who was typing.
+- **The early months are tiny.** Fewer than 50 people were using an AI app in March, so one team changing its mind would move the split.
+- **A few of us may be in it.** Everyone's local copy of TinaCMS looks the same from here, including ours.
+
+Codex had 26% of AI app users in May and 1% in June. We don't know why.
+
+### 73% Astro
+
+This is the share of new projects made with `create-tina-app` that picked an Astro starter. The table has the months where something happened, and all twelve are in the chart on the page.
+
+| Month | Astro | Next.js | Everything else |
+| --- | --- | --- | --- |
+| January | 17% | 72% | 11% |
+| June | 44% | 44% | 12% |
+| July | 48% | 44% | 8% |
+| August | 65% | 28% | 7% |
+| December | 73% | 17% | 10% |
+
+Astro drew level in June and went ahead in July. We [said in May](/blog/astro-is-becoming-the-default-tinacms-starter) that it would become our default, and it did in August, so from then on some of the share is people pressing Enter. January to July is the better evidence, because those people went and found Astro in the list.
+
+We filtered out our automated tests by the kind of machine they run on. If you happen to work from an Ubuntu server in the United States, we may have filtered you out as well. Sorry.
+
+### 34% Cloudflare
+
+Hosts give you a free address, like `vercel.app`, `netlify.app`, `pages.dev` or `workers.dev`. We counted live sites on those addresses, once for each half of the year. The first half is a short one, because live sites start on 9 March.
+
+| Host | 9 March to June | July to December |
+| --- | --- | --- |
+| Vercel | 54% | 44% |
+| Cloudflare | 23% | 34% |
+| Netlify | 18% | 17% |
+| Others | 6% | 5% |
+
+The big hole in this one is that about 6 in 10 live sites use their own domain, and we can't tell who hosts those. Free addresses are probably mostly new and small sites, so read this as where people start.
+
+### 86% TinaCloud
+
+Each live site tells us which backend it uses. We counted every site once, using its most recent answer: 86% are on TinaCloud and the other 14% host it themselves.
+
+If you're the sort of person who hosts your own backend, you may also be the sort who turns usage statistics off, so the real share could be higher than 14%.
+
+### 5 in 6 on a weekday
+
+We put every save on a live site into the editor's own time zone, then counted by day and hour.
+
+Monday to Friday gets 83% of saves, and an average weekday gets twice as many as an average weekend day. Tuesday is the busiest day and 2 pm is the busiest hour. About 6 in 10 saves happen between 9 am and 5 pm.
+
+The quietest hour of the week is 5 am on a Sunday, which got 45 saves between March and December.
+
+### 94% on a desktop
+
+Browsers say what sort of device they're on. 94% of editors were on a desktop or laptop and 6% were on a phone. An iPad usually tells websites it's a Mac, so a few of those are hiding in the 94%.
+
+TinaCMS works on a phone, and 6% of you have checked.
+
+## The llama maths
+
+Most of these have real sources. Looking up the length of a llama took longer than we'd planned.
+
+### 1,276 llamas of code
+
+The [TinaCMS repository](https://github.com/tinacms/tinacms) has 361,652 lines of JavaScript, TypeScript and CSS in its packages. Printed at six lines to the inch, that's 1,531 metres of paper.
+
+A llama is about [1.2 metres from head to tail](https://animaldiversity.org/accounts/Lama_glama/), and 1,531 ÷ 1.2 = 1,276.
+
+Llama length is contested. Other sources go up to 2 metres, and at that length the codebase is only 765 llamas long. We went with the zoologists, and also with the bigger number.
+
+### 62 shaved llamas
+
+48 people had a commit in the TinaCMS repository this year, and it seems polite to make them a coat.
+
+- A winter coat takes about 4.5 lb of wool. This is our guess, based on three yards of heavy cloth. Nobody here sews.
+- A llama gives [2 to 5 lb of fleece](https://teagasc.ie/rural-economy/rural-development/diversification/llamas/). We used 3.5 lb.
+- 48 × 4.5 ÷ 3.5 = 62 llamas.
+
+### 107 installs per llama
+
+The [`tinacms` package](https://www.npmjs.com/package/tinacms) was downloaded [3,180,842 times from npm](https://api.npmjs.org/downloads/point/2026-01-01:2026-12-28/tinacms) between 1 January and 28 December.
+
+The United States had [29,705 llamas](https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1,_Chapter_1_US/st99_1_032_034.pdf) at the last [Census of Agriculture](https://www.ers.usda.gov/data-products/charts-of-note/109977) in 2022, down from 39,599 in 2017. So every llama in the country would have to run `npm install` 107 times.
+
+Three million downloads isn't three million people. npm counts build servers too, and a build server will happily install the same package forty times before lunch.
+
+### 939 acres of lunch
+
+Each llama in the big "375,610" on the Wrapped page is 100 commits, which makes 3,756 llamas. An acre of good pasture feeds [about four of them](https://extension.rutgers.edu/fs917), so they need 939 acres. Central Park in New York is [843](https://www.centralparknyc.org/about).
+
+### 624 to 1
+
+A llama is pregnant for [about 350 days](https://extension.rutgers.edu/fs917). The 350 days ending on 28 December start on 13 January, and 624 pull requests were merged into the TinaCMS repository in that time. 35 of them were opened by a robot that updates our dependencies.
+
+In the same time, a llama makes one llama. In fairness, hers doesn't need a follow-up fix.
+
+## What we can't see
+
+- **Self-hosted commits.** They never pass through TinaCloud, so the real total is higher than 375,610.
+- **Anyone who turned usage statistics off.** Fair enough. If you'd like to join them, set `telemetry: 'disabled'` in your [TinaCMS config](/docs/reference/config). [Here's what we collect](/telemetry) if you want to read that first.
+- **What you wrote.** We count saves. Your content is between you and your Git history.
+- **The last three days of the year.** We stopped at 28 December because somebody had to draw the llamas.
+
+If a number looks wrong to you, [start a discussion on GitHub](https://github.com/tinacms/tinacms/discussions) and tell us. We'll check it, and if you're right we'll fix the page.
