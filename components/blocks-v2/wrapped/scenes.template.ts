@@ -123,9 +123,14 @@ const climb: Template = {
       type: 'object',
       list: true,
       ui: { itemProps: labelOf },
-      fields: [text('label', 'Label'), number('value', 'Value')],
+      fields: [
+        text('label', 'Label', 'Short, like Mar.'),
+        text('name', 'Full name', 'Like March.'),
+        number('value', 'Value'),
+      ],
     },
-    text('appsTitle', 'Bubbles title', 'The month is written after it.'),
+    text('pickPrompt', 'Prompt', 'Tells people they can pick a point.'),
+    text('appsTitle', 'Bubbles title'),
     {
       name: 'apps',
       label: 'Bubbles',

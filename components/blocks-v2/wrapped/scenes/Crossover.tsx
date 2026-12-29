@@ -4,7 +4,7 @@ import {
   useMotionValueEvent,
   useTransform,
 } from 'framer-motion';
-import { type PointerEvent, useId, useRef, useState } from 'react';
+import { type PointerEvent, useId, useMemo, useRef, useState } from 'react';
 import { tinaField } from 'tinacms/dist/react';
 import { DATA } from '@/component/styles/data';
 import {
@@ -18,6 +18,7 @@ import { TinaClip } from '@/component/ui/tina/TinaClip';
 import { cn } from '@/lib/utils';
 import { formatValue } from '../format';
 import { useSelfPlay } from '../motion/useSelfPlay';
+import { NextCue, type Rest } from '../parts/NextCue';
 import { SceneFootnote } from '../parts/SceneFootnote';
 import { SceneHeading } from '../parts/SceneHeading';
 import type { CrossoverData, SceneProps } from '../types';
@@ -29,10 +30,7 @@ const TICK = 20;
 /** Room above the highest point for the rocket to fly in. */
 const HEADROOM = 20;
 /** The two labels stay this far apart, in % of the plot, even when the lines cross. */
-const LABEL_GAP = 13;
-/** The cruising part of the rocket clip, and the part of it with a rocket in. */
-const CRUISING = [3.8, 5.4] as const;
-const ROCKET_VIEW = '-20 -150 250 450';
+const LABEL_GAP = 15;
 
 type Key = 'value' | 'compareValue';
 
@@ -42,6 +40,7 @@ export const Crossover = ({ stat, data }: SceneProps<CrossoverData>) => {
   const plot = useRef<HTMLDivElement>(null);
   const clipId = useId();
   const played = useSelfPlay(track, DRAW_SECONDS);
+  const rests = useMemo<Rest[]>(() => [{ from: 0, to: 1, played }], [played]);
   const points = data.points ?? [];
   const last = Math.max(1, points.length - 1);
   const [reached, setReached] = useState(last);
@@ -94,7 +93,7 @@ export const Crossover = ({ stat, data }: SceneProps<CrossoverData>) => {
   return (
     <section className="relative">
       <div ref={track} className="pin-track">
-        <div className="pin-stage flex flex-col gap-4 bg-white pb-6">
+        <div className="pin-stage flex flex-col gap-4 bg-white">
           <SceneHeading data={stat} className="relative z-10 px-4" />
           <div
             className="mx-auto flex min-h-0 w-full max-w-[90rem] flex-1 flex-col pl-14 pr-28 pt-16 md:pl-24 md:pr-72 md:pt-10"
@@ -216,9 +215,7 @@ export const Crossover = ({ stat, data }: SceneProps<CrossoverData>) => {
               >
                 <TinaClip
                   clip="rocket"
-                  between={CRUISING}
-                  crop={ROCKET_VIEW}
-                  className="absolute -left-10 bottom-1 h-32 w-20 rotate-12 md:-left-14 md:h-48 md:w-28"
+                  className="absolute bottom-3 left-0 h-28 w-28 -translate-x-[65%] md:h-48 md:w-48"
                 />
               </Tip>
 
@@ -260,6 +257,7 @@ export const Crossover = ({ stat, data }: SceneProps<CrossoverData>) => {
               ))}
             </div>
           </div>
+          <NextCue track={track} rests={rests} />
         </div>
       </div>
       <SceneFootnote

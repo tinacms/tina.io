@@ -1,5 +1,5 @@
 import { animate, useMotionValue, useTransform } from 'framer-motion';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PageBlocksWrappedHero } from 'tina/__generated__/types';
 import { tinaField } from 'tinacms/dist/react';
 import {
@@ -25,16 +25,17 @@ import {
 } from './motion/useSceneProgress';
 import { useSelfPlay } from './motion/useSelfPlay';
 import { MONTH_GAP, MonthPlot } from './parts/MonthPlot';
+import { NextCue, type Rest } from './parts/NextCue';
 import { SceneFootnote } from './parts/SceneFootnote';
 
 const ARRIVE_SECONDS = 2.4;
 /** The llamas let go, and have landed, at these shares of the first screen. */
 const LETS_GO = 0.05;
 const LANDS = 0.92;
-/** The number is held, then breaks into months. */
-const SORT_SECONDS = 4.6;
-const BREAKS = 0.26;
-const SORTED = 0.86;
+/** The number rests for this share of the hold, then breaks into months. */
+const NUMBER_RESTS = 0.45;
+const SORT_SECONDS = 3.4;
+const SORTED = 0.84;
 const DESKTOP = 768;
 
 /**
@@ -51,7 +52,11 @@ export const WrappedHero = ({ data }: { data: PageBlocksWrappedHero }) => {
   const plot = useRef<HTMLDivElement>(null);
   const arrived = useMotionValue(1);
   const leaving = useSceneProgress(opening, LEAVING, 0);
-  const sorting = useSelfPlay(track, SORT_SECONDS, true);
+  const sorting = useSelfPlay(track, SORT_SECONDS, {
+    from: NUMBER_RESTS,
+    replays: true,
+  });
+  const [moving, setMoving] = useState(false);
   const first = data.firstStat;
   const word = data.word ?? '';
   const number = first?.stat ?? '';
@@ -61,6 +66,7 @@ export const WrappedHero = ({ data }: { data: PageBlocksWrappedHero }) => {
     if (prefersReducedMotion()) {
       return;
     }
+    setMoving(true);
     arrived.set(0);
     const controls = animate(arrived, 1, {
       duration: ARRIVE_SECONDS,
@@ -70,26 +76,27 @@ export const WrappedHero = ({ data }: { data: PageBlocksWrappedHero }) => {
   }, [arrived]);
 
   const fallen = useTransform(leaving, [LETS_GO, LANDS], [0, 1]);
-  const sorted = useTransform(sorting, [BREAKS, SORTED], [0, 1]);
+  const sorted = useTransform(sorting, [0, SORTED], [0, 1]);
   const position = useTransform(
     [arrived, fallen, sorted],
     ([come, fall, sort]: number[]) => come + fall + (fall < 1 ? 0 : sort),
   );
-  const landed = useTransform(sorting, [SORTED - 0.08, SORTED + 0.04], [0, 1]);
-  // The words step aside while the herd crosses them.
-  const headingY = useTransform(sorting, [0.4, 0.5], ['29svh', '0svh']);
-  const headingShown = useTransform(
-    sorting,
-    [BREAKS, BREAKS + 0.06, 0.52, 0.62],
-    [1, 0, 0, 1],
+  const landed = useTransform(sorting, [SORTED - 0.1, SORTED + 0.06], [0, 1]);
+  const numberShown = useTransform(sorting, [0, 0.1], [1, 0]);
+  const rests = useMemo<Rest[]>(
+    () => [
+      { from: 0, to: NUMBER_RESTS },
+      { from: NUMBER_RESTS, to: 1, played: sorting },
+    ],
+    [sorting],
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `moving` pins the words, which moves the months, so measure them again.
   const build = useCallback<BuildScenes>(
     ({ box, boxOf, fontFamily }) => {
       const months: Month[] = (first?.months ?? []).map((month) => ({
         days: month.days ?? 0,
         perDay: month.perDay ?? 0,
-        highlight: month.highlight,
       }));
       const count = months.reduce(
         (sum, month) => sum + llamasIn(month, perLlama),
@@ -124,7 +131,7 @@ export const WrappedHero = ({ data }: { data: PageBlocksWrappedHero }) => {
         },
       ];
     },
-    [word, number, perLlama, first?.months],
+    [word, number, perLlama, first?.months, moving],
   );
 
   return (
@@ -170,18 +177,20 @@ export const WrappedHero = ({ data }: { data: PageBlocksWrappedHero }) => {
           )}
         </div>
         {first && (
-          <div ref={track} className="pin-track">
+          <div ref={track} className="pin-track [--hold:220svh]">
             <div
               ref={stage}
-              className="pin-stage flex flex-col gap-2 pb-4"
+              className="pin-stage flex flex-col gap-4"
               data-tina-field={tinaField(data, 'firstStat')}
             >
               <MonthPlot
                 data={first}
                 plotRef={plot}
                 landed={landed}
-                headingStyle={{ y: headingY, opacity: headingShown }}
+                moving={moving}
+                numberShown={numberShown}
               />
+              <NextCue track={track} rests={rests} />
             </div>
           </div>
         )}

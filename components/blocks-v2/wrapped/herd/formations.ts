@@ -114,7 +114,16 @@ export const lettering = (
   }).sort(byX);
 };
 
-export type Month = { days: number; perDay: number; highlight?: boolean };
+export type Month = { days: number; perDay: number };
+
+/** The months with the fewest and the most a day, by index. */
+export const extremes = (months: Month[]) => {
+  const perDay = months.map((month) => month.perDay);
+  return {
+    quietest: perDay.indexOf(Math.min(...perDay)),
+    busiest: perDay.indexOf(Math.max(...perDay)),
+  };
+};
 
 /**
  * A pile of llamas per month. A pile is as wide as its month is long and as tall
@@ -127,16 +136,23 @@ export const monthPiles = (
   box: Box,
 ): Formation => {
   const days = months.reduce((sum, month) => sum + month.days, 0);
-  const busiest = Math.max(...months.map((month) => month.perDay));
-  if (!days || !busiest) {
+  const { quietest, busiest } = extremes(months);
+  const most = months[busiest]?.perDay;
+  if (!days || !most) {
     return [];
   }
   const dayWidth = (box.width - gap * (months.length - 1)) / days;
   // The area each llama covers, so that the busiest month fills the box.
-  const area = (box.height * perLlama * dayWidth) / busiest;
+  const area = (box.height * perLlama * dayWidth) / most;
   const size = Math.sqrt(area);
   let left = box.x;
-  return months.flatMap((month) => {
+  const colourOf = (index: number): LlamaColour => {
+    if (index === busiest) {
+      return '--data-lead';
+    }
+    return index === quietest ? '--data-compare' : '--data-lead-soft';
+  };
+  return months.flatMap((month, index) => {
     const width = month.days * dayWidth;
     const across = Math.max(1, Math.round(width / size));
     const columnWidth = width / across;
@@ -150,9 +166,7 @@ export const monthPiles = (
         x,
         y: box.y + box.height - (row + 0.5) * rowHeight,
         r: size * 0.42,
-        colour: month.highlight
-          ? ('--data-lead' as const)
-          : ('--data-lead-soft' as const),
+        colour: colourOf(index),
         order:
           ((x - box.x) / box.width) * 0.6 +
           (i / llamasIn(month, perLlama)) * 0.4,

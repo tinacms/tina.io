@@ -7,6 +7,7 @@ export type StatText = {
   detail?: string | null;
   whoCounted?: string | null;
   period?: string | null;
+  articleUrl?: string | null;
 };
 
 export type TwoJarsData = {
@@ -45,7 +46,8 @@ export type ChorusData = {
 export type ClimbData = {
   takeaway?: string;
   unit?: string;
-  points?: { label?: string; value?: number }[];
+  points?: { label?: string; name?: string; value?: number }[];
+  pickPrompt?: string;
   appsTitle?: string;
   apps?: { app?: string; shares?: string }[];
 };

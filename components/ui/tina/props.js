@@ -351,13 +351,6 @@ const DRAW = {
     P(g, 'M0-12C-16-12-34-6-50 0C-34 6-16 12 0 12Z', fill('orange'), 'flame');
     P(g, 'M0-7C-10-7-20-3-30 0C-20 3-10 7 0 7Z', fill('yellow'), 'flame core');
   },
-  puff(g) {
-    el(
-      'circle',
-      { cx: 0, cy: 0, r: 10, style: fill('white'), 'data-name': 'smoke puff' },
-      g,
-    );
-  },
   star2(g) {
     // a sparkle that shows on a light background: yellow with a white core
     P(
@@ -1123,123 +1116,64 @@ clip({
   },
 });
 
-// W6. Astro: helmet on, astride the nose of the Astro logo. Countdown lights, rumble, lift-off, a cruise, a soft landing.
-const RIDE = { ground: 412, saddle: [84, 184] };
+// W6. Astro: helmet on, surfing the Astro logo. The logo lies on its side, nose first. Its long edge slopes down to
+// the nose, so she leans by the same angle and all four hooves stay planted.
+const SURF = { nose: [182, 279.5], turn: 68.2, tail: [8, 350], lean: 21.8 };
 clip({
   id: 'rocket',
   n: 'W6',
   title: 'Rocket ride',
   insight: 'Astro became the most common starter in July',
   label: 'Astro: the most common starter since July',
-  text: 'In a space helmet, astride the Astro rocket. Three lights count down, a rumble, lift-off, a cruise past falling stars, then a soft landing.',
-  vb: [-60, -190, 300, 620],
-  len: 8,
-  loop: 8,
-  still: 4.5,
-  reducedMotionStill: 4.5,
-  shot: 4.6,
-  shotTimes: [0.9, 1.9, 3.0, 4.6, 7.8],
+  text: 'In a space helmet, standing on the Astro logo as it flies along. Her tail streams out behind while stars go by.',
+  vb: [-110, -45, 340, 460],
+  len: 4.8,
+  loop: 4.8,
+  still: 0.4,
+  shot: 0.4,
   init(r) {
     r.helm = attach(r, 'helmet', 'h', { at: [161, 17] });
-    r.flames = [0, 1].map((i) =>
-      attach(r, 'flame', 'body', {
-        at: [RIDE.saddle[0] - 8 + i * 16, RIDE.saddle[1] + 168],
-        layer: 'back',
-        r: -90,
-      }),
-    );
-    r.rock = attach(r, 'rocket', 'body', { at: RIDE.saddle, layer: 'back' });
-    r.puffs = [0, 1, 2, 3, 4, 5].map(() => make(r.back, 'puff'));
-    r.lines = [0, 1, 2, 3, 4].map(() => make(r.back, 'speedLine'));
-    r.stars = [0, 1, 2, 3].map(() => make(r.back, 'star'));
-    // countdown: three lights, lit one by one, then all green for go
-    r.pips = [0, 1, 2].map((i) =>
-      el(
-        'circle',
-        { cx: 54 + i * 30, cy: -60, r: 9, 'data-name': 'countdown light' },
-        r.front,
-      ),
-    );
+    // Both hang from her root, not her body, so her hooves never leave the logo.
+    r.flame = make(r.propBack, 'flame');
+    place(make(r.propBack, 'rocket'), ...SURF.nose, SURF.turn);
+    r.lines = [0, 1, 2, 3, 4].map(() => {
+      const line = make(r.back, 'speedLine');
+      line.firstChild.setAttribute('style', fill('steel'));
+      return line;
+    });
+    r.stars = [0, 1, 2].map(() => make(r.back, 'star2'));
   },
   pose(t, r) {
-    r.pips.forEach((c, i) => {
-      const lit = t >= 0.5 + i * 0.5,
-        go = t >= 2.0,
-        col = go ? 'grass' : lit ? 'orange' : 'steel';
-      c.style.fill = `var(--tp-${col},${C[col]})`;
-      c.setAttribute(
-        'opacity',
-        t < 0.4 || t > 2.7 ? 0 : t > 2.3 ? 1 - (t - 2.3) / 0.4 : 1,
-      );
-    });
-    const rumble = win(t, 1.8, 2.5) ? Math.sin(t * 90) * 1.6 : 0;
-    const alt = k(t, [
-      [2.2, 0],
-      [3.3, -90, 'in'],
-      [3.8, -100, 'out'],
-      [6.4, -100],
-      [7.5, -6, 'io'],
-      [7.7, 0, 'out'],
-      [8, 0],
-    ]);
-    const bob = win(t, 3.4, 6.6)
-      ? 6 * Math.sin((2 * Math.PI * (t - 3.4)) / 1.6)
-      : 0;
-    const fly = k(t, [
-      [2.0, 0],
-      [2.6, 1],
-      [6.6, 1],
-      [7.3, 0],
-    ]);
-    const sway = fly * Math.sin((2 * Math.PI * (t - 3.4)) / 1.6);
-    // legs: gripping the rocket's flanks, hooves trailing out along the fins
+    const sway = Math.sin((2 * Math.PI * t) / 2.4);
+    const late = Math.sin((2 * Math.PI * t) / 2.4 - 0.9);
     const p = {
-      root: { x: rumble, y: alt + bob, r: 1.5 * sway },
-      neck: { r: 5 * fly + 2 * sway },
-      h: { r: -5 * fly - 2 * sway },
+      root: { y: 7 * sway, r: SURF.lean + 2.5 * late },
+      neck: { r: -12 + 2.5 * late },
+      h: { r: -6 - 2 * late },
       // there's no wind inside a helmet, so her ears stay up in it
-      e: { r: -5 * fly },
-      e2: { r: -9 * fly },
-      t: { r: -26 * fly + 8 * sway },
-      fl: { r: -26 - 3 * sway },
-      ffl: { r: -34 - 3 * sway },
-      flk: { r: 10 },
-      fflk: { r: 14 },
-      hl: { r: 20 - 3 * sway },
-      fhl: { r: 30 - 3 * sway },
-      hlk: { r: -8 },
-      fhlk: { r: -12 },
+      e: { r: -4 },
+      e2: { r: -8 },
+      t: { r: -30 + 9 * Math.sin((2 * Math.PI * t) / 0.8) },
     };
-    const lit = fly > 0 ? 0.6 + 0.9 * fly : win(t, 1.8, 2.2) ? 0.35 : 0;
-    r.flames.forEach((flame, i) => {
-      const flick =
-        1 + 0.18 * Math.sin(t * (41 + 6 * i)) + 0.1 * Math.sin(t * 23 + i);
-      flame.s = lit * flick;
-      flame.opacity = lit > 0 ? 1 : 0;
-    });
+    const flick = 1.5 + 0.22 * Math.sin(t * 41.9) + 0.12 * Math.sin(t * 23.6);
+    place(r.flame, ...SURF.tail, SURF.turn - 90, flick);
     sync(r, p);
-    r.puffs.forEach((g, i) => {
-      const u = ((t - 1.8 - i * 0.18) % 1.4) / 1.4,
-        on = win(t, 1.8 + i * 0.18, 3.4),
-        side = i % 2 ? 1 : -1;
-      place(
-        g,
-        RIDE.saddle[0] + side * (20 + 90 * u),
-        RIDE.ground - 14 - 16 * u,
-        0,
-        0.8 + 1.1 * u,
-        0.8 + 1.1 * u,
-        on ? 0.9 * (1 - u) ** 1.6 : 0,
-      );
-    });
-    const cruise = clamp((t - 3.2) * 3) * clamp((6.5 - t) * 3);
+    // seamless: everything passes a whole number of times per loop
     r.lines.forEach((g, i) => {
-      const u = (t * 1.9 + i * 0.37) % 1;
-      place(g, -40 + i * 64, -190 + 620 * u, 90, 1, 1, cruise * 0.8);
+      const u = ((t * 5) / 4.8 + i * 0.37) % 1;
+      place(g, 240 - 400 * u, 20 + i * 88, 0, 1, 1, Math.sin(Math.PI * u));
     });
     r.stars.forEach((g, i) => {
-      const u = (t * 0.9 + i * 0.29) % 1;
-      place(g, -50 + i * 88, -190 + 620 * u, u * 180, 1, 1, cruise);
+      const u = ((t * 2) / 4.8 + i * 0.41) % 1;
+      place(
+        g,
+        240 - 360 * u,
+        i * 150,
+        u * 180,
+        1.4,
+        1.4,
+        Math.sin(Math.PI * u),
+      );
     });
     return p;
   },

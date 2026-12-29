@@ -30,7 +30,7 @@ const TILT_DEGREES = 9;
 const TILT_SPRING = { stiffness: 260, damping: 22 };
 const DEAL_SPRING = { type: 'spring', stiffness: 120, damping: 17 } as const;
 
-/** Baseball cards. The front has the number, the back shows the working. */
+/** Baseball cards. The front has the number, the back has the maths. */
 export const WrappedCards = ({ data }: { data: PageBlocksWrappedCards }) => {
   const { ref, revealed } = useReveal<HTMLUListElement>(0.25);
   const cards = data.cards ?? [];
@@ -209,7 +209,7 @@ const TradingCard = ({
             >
               {card.meaning}
             </p>
-            {flip('Show the working')}
+            {flip('Read more')}
           </div>
         </div>
 
@@ -236,15 +236,13 @@ const TradingCard = ({
           </dl>
           {/* Above the flip button, so the link can be clicked. */}
           <p className="relative z-10 w-fit">
-            {card.sourceUrl && (
+            {card.linkUrl && (
               <a
-                href={card.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
+                href={card.linkUrl}
                 className={`${CAPTION} ${LINK}`}
-                data-tina-field={tinaField(card, 'sourceText')}
+                data-tina-field={tinaField(card, 'linkText')}
               >
-                {card.sourceText}
+                {card.linkText}
               </a>
             )}
           </p>

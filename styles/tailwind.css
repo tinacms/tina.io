@@ -338,7 +338,7 @@ pre.prism-code.language-json {
    screen. The track's extra height is the pause on the finished picture, so
    nobody scrolls past it by accident. Reduced motion gets no extra scrolling. */
 @utility pin-track {
-  height: 200svh;
+  height: calc(100svh + var(--hold, 100svh));
   @media (prefers-reduced-motion: reduce) {
     height: auto;
   }
@@ -350,7 +350,35 @@ pre.prism-code.language-json {
   min-height: 40rem;
   /* Clear of the site header, which stays on top. */
   padding-top: 6rem;
+  /* Room for NextCue. */
+  padding-bottom: 5rem;
   overflow: hidden;
+  @media (prefers-reduced-motion: reduce) {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* The arrow in NextCue: a nudge down, then a rest. */
+@utility nudge-down {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: nudge-down 1.6s ease-in-out infinite;
+  }
+}
+@keyframes nudge-down {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(0.3rem);
+  }
+  40% {
+    transform: translateY(-0.1rem);
+  }
 }
 
 /* The herd's canvas: stays on screen behind everything in its container, and

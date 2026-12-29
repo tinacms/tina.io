@@ -47,6 +47,13 @@ const whoFields: TinaField[] = [
     type: 'string',
     description: 'The dates the number covers.',
   },
+  {
+    name: 'articleUrl',
+    label: 'Where the article explains it',
+    type: 'string',
+    description:
+      'The article’s path and the heading to land on, like /blog/post#heading.',
+  },
 ];
 
 export const wrappedHeroTemplate: Template = {
@@ -90,7 +97,19 @@ export const wrappedHeroTemplate: Template = {
           name: 'takeaway',
           label: 'Takeaway',
           type: 'string',
-          description: 'The sentence the reader should leave with.',
+          description: 'Shown over the months, once the llamas have sorted.',
+        },
+        {
+          name: 'quietest',
+          label: 'Quietest month',
+          type: 'string',
+          description: 'Follows the lowest number, which comes from Months.',
+        },
+        {
+          name: 'busiest',
+          label: 'Busiest month',
+          type: 'string',
+          description: 'Follows the highest number, which comes from Months.',
         },
         {
           name: 'perLlama',
@@ -110,13 +129,6 @@ export const wrappedHeroTemplate: Template = {
             { name: 'label', label: 'Label', type: 'string' },
             { name: 'days', label: 'Days counted', type: 'number' },
             { name: 'perDay', label: 'Average per day', type: 'number' },
-            {
-              name: 'highlight',
-              label: 'Highlight',
-              type: 'boolean',
-              description:
-                'Draws the month in full orange and prints its value.',
-            },
           ],
         },
         ...whoFields,
@@ -183,7 +195,7 @@ export const wrappedCardsTemplate: Template = {
         },
         {
           name: 'workings',
-          label: 'The working, on the back',
+          label: 'The maths, on the back',
           type: 'object',
           list: true,
           ui: { itemProps: (item) => ({ label: item?.label }) },
@@ -192,8 +204,13 @@ export const wrappedCardsTemplate: Template = {
             { name: 'value', label: 'Value', type: 'string' },
           ],
         },
-        { name: 'sourceText', label: 'Source', type: 'string' },
-        { name: 'sourceUrl', label: 'Source URL', type: 'string' },
+        { name: 'linkText', label: 'Link text', type: 'string' },
+        {
+          name: 'linkUrl',
+          label: 'Link URL',
+          type: 'string',
+          description: 'Where the article shows the full maths and its source.',
+        },
       ],
     },
   ],
@@ -205,20 +222,11 @@ export const wrappedMethodTemplate: Template = {
   fields: [
     { name: 'title', label: 'Title', type: 'string' },
     {
-      name: 'notes',
-      label: 'Notes',
-      type: 'object',
-      list: true,
-      ui: { itemProps: (item) => ({ label: item?.term }) },
-      fields: [
-        { name: 'term', label: 'Term', type: 'string' },
-        {
-          name: 'meaning',
-          label: 'Meaning',
-          type: 'string',
-          ui: { component: 'textarea' },
-        },
-      ],
+      name: 'text',
+      label: 'Text',
+      type: 'string',
+      description: 'The article has the detail, so keep this short.',
+      ui: { component: 'textarea' },
     },
     { name: 'linkText', label: 'Link text', type: 'string' },
     { name: 'linkUrl', label: 'Link URL', type: 'string' },

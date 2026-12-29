@@ -1,13 +1,23 @@
 import { animate, useMotionValue, useTransform } from 'framer-motion';
 import { type RefObject, useEffect } from 'react';
+import { heldShare } from './useHold';
 import { prefersReducedMotion } from './useSceneProgress';
 
-/** Starts once the scene's top is this far up the screen. */
+/** Without a `from`, starts once the scene's top is this far up the screen. */
 const STARTS = 0.4;
-/** Scrolling can hurry a scene to its end in this share of the hold. */
+/** Scrolling can hurry a scene to its end in this share of what's left to hold. */
 const HURRY = 0.5;
+/** A scene winds back once the reader is this far above where it started. */
+const SLACK = 0.06;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+type SelfPlay = {
+  /** Waits for this share of the hold, so whatever came before has a rest too. */
+  from?: number;
+  /** Winds back when the reader scrolls up past the start. */
+  replays?: boolean;
+};
 
 /**
  * 0 to 1, by itself, once a pinned scene (`pin-track`) arrives. Nobody has to
@@ -15,12 +25,12 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
  * sooner, and always has the second half of the hold left to look at it.
  *
  * It holds 1, the finished picture, on the server, without JavaScript and for
- * reduced motion. `replays` winds it back when the reader scrolls up past it.
+ * reduced motion.
  */
 export const useSelfPlay = (
   track: RefObject<HTMLElement>,
   seconds: number,
-  replays = false,
+  { from = 0, replays = false }: SelfPlay = {},
 ) => {
   const clock = useMotionValue(1);
   const hurried = useMotionValue(0);
@@ -38,9 +48,12 @@ export const useSelfPlay = (
     clock.set(0);
 
     const check = () => {
-      const { top, height } = element.getBoundingClientRect();
+      const { top } = element.getBoundingClientRect();
       const screen = window.innerHeight;
-      if (!started && top < screen * STARTS) {
+      const held = heldShare(element);
+      const arrived = from ? held >= from : top < screen * STARTS;
+      const left = from ? held < from - SLACK : top > screen * (STARTS + SLACK);
+      if (!started && arrived) {
         started = true;
         controls?.stop();
         controls = animate(clock, 1, {
@@ -48,15 +61,15 @@ export const useSelfPlay = (
           ease: 'linear',
         });
       }
-      if (started && replays && top > screen * (STARTS + 0.1)) {
+      if (started && replays && left) {
         started = false;
         controls?.stop();
         controls = animate(clock, 0, { duration: 0.6, ease: 'easeOut' });
         hurried.set(0);
       }
       if (started) {
-        const held = clamp(-top / Math.max(1, height - screen));
-        hurried.set(Math.max(hurried.get(), clamp(held / HURRY)));
+        const through = clamp((held - from) / ((1 - from) * HURRY));
+        hurried.set(Math.max(hurried.get(), through));
       }
     };
     check();
@@ -67,7 +80,7 @@ export const useSelfPlay = (
       window.removeEventListener('scroll', check);
       window.removeEventListener('resize', check);
     };
-  }, [track, seconds, replays, clock, hurried]);
+  }, [track, seconds, from, replays, clock, hurried]);
 
   return useTransform([clock, hurried], ([time, scrolled]: number[]) =>
     Math.max(time, scrolled),

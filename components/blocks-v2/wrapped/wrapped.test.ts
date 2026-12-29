@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
+import { getDocId } from '../../../utils/getDocIds';
 import { formatHour, formatValue, parseNumbers, percentOf } from './format';
 import { crowdSpots, phoneWidth, skySpots, textUnits } from './geometry';
-import { llamasIn } from './herd/formations';
+import { extremes, llamasIn } from './herd/formations';
 import { pour } from './herd/pour';
 
 const PAGES = join(process.cwd(), 'content/main');
@@ -83,10 +84,34 @@ describe.each(files)('%s', (file) => {
     expect(JSON.stringify(page).match(/\bTina\b/)).toBeNull();
   });
 
-  it('shows the working for every llama card', () => {
-    for (const { workings, sourceUrl } of cards.cards) {
+  it('says how far apart the quietest and busiest months are', () => {
+    const { months, takeaway } = hero.firstStat;
+    const { quietest, busiest } = extremes(months);
+    const more = months[busiest].perDay / months[quietest].perDay - 1;
+    expect(takeaway).toContain(`${Math.round(more * 100)}%`);
+  });
+
+  it('sends every number to its own part of the article', () => {
+    const urls = [
+      hero.firstStat.articleUrl,
+      ...stats.map((stat) => stat.articleUrl),
+      ...cards.cards.map((card) => card.linkUrl),
+    ];
+    expect(new Set(urls).size).toBe(urls.length);
+    for (const url of urls) {
+      const [path, heading] = url.split('#');
+      const article = readFileSync(
+        join(process.cwd(), `content${path}.mdx`),
+        'utf8',
+      );
+      const headings = Array.from(article.matchAll(/^#+ (.+)$/gm));
+      expect(headings.map(([, text]) => getDocId(text))).toContain(heading);
+    }
+  });
+
+  it('shows the maths on every llama card', () => {
+    for (const { workings } of cards.cards) {
       expect(workings.length).toBeGreaterThan(2);
-      expect(sourceUrl).toMatch(/^https:/);
     }
   });
 

@@ -27,10 +27,6 @@ export type TinaClipId = (typeof TINA_CLIPS)[number];
 
 type TinaClipProps = {
   clip: TinaClipId;
-  /** Play only this part of the clip, in seconds. */
-  between?: readonly [number, number];
-  /** Show this part of the drawing instead of all of it (an SVG viewBox). */
-  crop?: string;
   className?: string;
 };
 
@@ -39,9 +35,8 @@ type TinaClipProps = {
  * from screen readers. The rig downloads when a clip nears the screen, plays
  * only while visible, and holds one pose for reduced motion.
  */
-export const TinaClip = ({ clip, between, crop, className }: TinaClipProps) => {
+export const TinaClip = ({ clip, className }: TinaClipProps) => {
   const svgRef = useRef<SVGSVGElement>(null);
-  const [from, to] = between ?? [];
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -61,9 +56,6 @@ export const TinaClip = ({ clip, between, crop, className }: TinaClipProps) => {
       }
       svg.replaceChildren();
       const rig = TinaLlama.stage(svg, { vb: move.vb, ground: false } as any);
-      if (crop) {
-        svg.setAttribute('viewBox', crop);
-      }
       move.init?.(rig);
       const pose = (seconds: number) =>
         TinaLlama.render(rig, move.pose(seconds, rig));
@@ -71,12 +63,10 @@ export const TinaClip = ({ clip, between, crop, className }: TinaClipProps) => {
         pose(move.still ?? 0);
         return;
       }
-      const begin = from ?? 0;
-      const length = (to ?? move.len) - begin;
       const started = performance.now();
       play = () => {
         const seconds = (performance.now() - started) / 1000;
-        pose(begin + (seconds % length));
+        pose(seconds % move.len);
         frame = requestAnimationFrame(play);
       };
       play();
@@ -104,7 +94,7 @@ export const TinaClip = ({ clip, between, crop, className }: TinaClipProps) => {
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [clip, crop, from, to]);
+  }, [clip]);
 
   return (
     <svg

@@ -1,5 +1,5 @@
 import { tinaField } from 'tinacms/dist/react';
-import { CAPTION, LABEL } from '@/component/styles/typography';
+import { CAPTION, LABEL, LINK } from '@/component/styles/typography';
 import { cn } from '@/lib/utils';
 import type { StatText } from '../types';
 import { NumbersTable, type Table } from './NumbersTable';
@@ -27,6 +27,15 @@ export const SceneFootnote = ({
       </span>{' '}
       {data.period && (
         <span data-tina-field={tinaField(data, 'period')}>{data.period}</span>
+      )}{' '}
+      {data.articleUrl && (
+        <a
+          href={data.articleUrl}
+          className={LINK}
+          data-tina-field={tinaField(data, 'articleUrl')}
+        >
+          How we counted<span className="sr-only"> {data.meaning}</span>
+        </a>
       )}
     </p>
     {table && <NumbersTable table={table} />}
