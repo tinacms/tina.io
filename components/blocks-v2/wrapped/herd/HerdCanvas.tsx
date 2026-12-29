@@ -4,7 +4,13 @@ import { cn } from '@/lib/utils';
 import { useMotionAllowed } from '@/utils/useMotionAllowed';
 import type { Box, Formation, LlamaColour } from './formations';
 import { seeded } from './formations';
-import { LLAMA_SHAPE, loadLlama, makeSprites, type Sprites } from './llama';
+import {
+  HEIGHT_PER_RADIUS,
+  LLAMA_SHAPE,
+  loadLlama,
+  makeSprites,
+  type Sprites,
+} from './llama';
 import type { Pose } from './pour';
 
 export type Stage = {
@@ -34,13 +40,13 @@ type HerdCanvasProps = {
   position: MotionValue<number>;
   /** Keep this stable (useCallback): a new one rebuilds every scene. */
   build: BuildScenes;
+  /** Makes the pointer a magnifying glass, so people can see they're llamas. */
+  magnify?: boolean;
   className?: string;
 };
 
 /** The share of a move that one llama spends moving. The rest is the stagger. */
 const FLIGHT = 0.45;
-/** Llamas are this much taller than the space each one gets. */
-const HEIGHT_PER_RADIUS = 2.5;
 /** How fast the herd catches up with the scroll, per second. */
 const CATCH_UP = 11;
 const MAX_FRAME_SECONDS = 0.05;
@@ -66,10 +72,14 @@ const settle = (t: number) => (t < 0.7 ? 1.4 * t * t : 1 - (1 - t) ** 2 * 3.5);
 
 /**
  * Thousands of llamas that move between scenes, small enough to pass for dots.
- * The pointer is a magnifying glass, so a closer look shows what they are.
  * Decoration: pair it with text.
  */
-export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
+export const HerdCanvas = ({
+  position,
+  build,
+  magnify = false,
+  className,
+}: HerdCanvasProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const moving = useMotionAllowed();
 
@@ -160,7 +170,8 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
       const target = Math.min(last, Math.max(0, position.get()));
       shown ??= target;
       shown += (target - shown) * (1 - Math.exp(-elapsed * CATCH_UP));
-      if (Math.abs(target - shown) < 0.0005) {
+      // Physics keeps its own time. Easing back to 0 would replay it each frame.
+      if (act || Math.abs(target - shown) < 0.0005) {
         shown = target;
       }
       for (const { x, y, r, angle, colour } of act?.(shown) ?? []) {
@@ -296,7 +307,7 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
     watching.observe(canvas);
     const stopListening = position.on('change', schedule);
     window.addEventListener('scroll', schedule, { passive: true });
-    if (moving) {
+    if (moving && magnify) {
       window.addEventListener('pointermove', look);
       window.addEventListener('pointerdown', look);
       document.documentElement.addEventListener('pointerleave', lookAway);
@@ -313,7 +324,7 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
       window.removeEventListener('pointerdown', look);
       document.documentElement.removeEventListener('pointerleave', lookAway);
     };
-  }, [position, build, moving]);
+  }, [position, build, moving, magnify]);
 
   return (
     <canvas

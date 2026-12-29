@@ -1,10 +1,11 @@
 import { tinaField } from 'tinacms/dist/react';
-import { CAPTION, LABEL, LINK } from '@/component/styles/typography';
+import { CAPTION, LABEL } from '@/component/styles/typography';
+import { TextLink } from '@/component/ui/TextLink';
 import { cn } from '@/lib/utils';
 import type { StatText } from '../types';
 import { NumbersTable, type Table } from './NumbersTable';
 
-/** Who the number counts and when. Every scene ends with one. */
+/** Who the number counts and when, and a link to the article's part on it. */
 export const SceneFootnote = ({
   data,
   table,
@@ -27,17 +28,22 @@ export const SceneFootnote = ({
       </span>{' '}
       {data.period && (
         <span data-tina-field={tinaField(data, 'period')}>{data.period}</span>
-      )}{' '}
-      {data.articleUrl && (
-        <a
-          href={data.articleUrl}
-          className={LINK}
-          data-tina-field={tinaField(data, 'articleUrl')}
-        >
-          How we counted<span className="sr-only"> {data.meaning}</span>
-        </a>
       )}
     </p>
+    {data.articleUrl && (
+      <TextLink
+        href={data.articleUrl}
+        data-tina-field={tinaField(data, 'articleUrl')}
+      >
+        <span>
+          Read more
+          <span className="sr-only">
+            {' '}
+            about {data.stat} {data.meaning}
+          </span>
+        </span>
+      </TextLink>
+    )}
     {table && <NumbersTable table={table} />}
   </div>
 );

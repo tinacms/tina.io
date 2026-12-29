@@ -177,31 +177,3 @@ export const monthPiles = (
 
 export const llamasIn = (month: Month, perLlama: number) =>
   Math.round((month.perDay * month.days) / perLlama);
-
-/** Llamas packed into a jar from the bottom, `fill` of the way up at `fullAt`. */
-export const packed = (
-  count: number,
-  fullAt: number,
-  fill: number,
-  colour: LlamaColour,
-  jar: Box,
-): Formation => {
-  if (jar.width < 1 || jar.height < 1 || !fullAt) {
-    return [];
-  }
-  // Rows nest into each other, so each is this much of a llama higher.
-  const NEST = Math.sqrt(3) / 2;
-  const ideal = Math.sqrt((jar.width * jar.height * fill) / (fullAt * NEST));
-  const across = Math.max(2, Math.round(jar.width / ideal - 0.5));
-  const size = jar.width / (across + 0.5);
-  return Array.from({ length: count }, (_, i) => {
-    const row = Math.floor(i / across);
-    return {
-      x: jar.x + ((i % across) + 0.5 + (row % 2) / 2) * size,
-      y: jar.y + jar.height - size / 2 - row * size * NEST,
-      r: size * 0.47,
-      colour,
-      order: i / count,
-    };
-  });
-};

@@ -2,9 +2,10 @@ import type { LlamaColour } from './formations';
 
 const ICON = '/svg/tina-icon.svg';
 /** The icon's viewBox. */
-const WIDTH = 49;
-const HEIGHT = 68;
-export const LLAMA_SHAPE = WIDTH / HEIGHT;
+export const LLAMA_ICON = { width: 49, height: 68 };
+export const LLAMA_SHAPE = LLAMA_ICON.width / LLAMA_ICON.height;
+/** Llamas are this much taller than the space each one gets. */
+export const HEIGHT_PER_RADIUS = 2.5;
 
 /** Pixel heights to keep ready, so a small llama isn't shrunk from a big one. */
 const SIZES = [12, 24, 48, 96, 192];
@@ -34,7 +35,7 @@ export const paintLlama = (
   colour: string,
 ) => {
   context.save();
-  context.scale(height / HEIGHT, height / HEIGHT);
+  context.scale(height / LLAMA_ICON.height, height / LLAMA_ICON.height);
   context.fillStyle = colour;
   context.fill(llama);
   context.restore();

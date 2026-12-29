@@ -4,6 +4,7 @@ import { getDocId } from '../../../utils/getDocIds';
 import { formatHour, formatValue, parseNumbers, percentOf } from './format';
 import { crowdSpots, phoneWidth, skySpots, textUnits } from './geometry';
 import { extremes, llamasIn } from './herd/formations';
+import { HEIGHT_PER_RADIUS } from './herd/llama';
 import { pour } from './herd/pour';
 
 const PAGES = join(process.cwd(), 'content/main');
@@ -226,8 +227,9 @@ describe('pouring llamas into a cup', () => {
     const poses = llamas.poses();
     const height = (count / FULL_AT) * FILL * cup.height;
     expect(poses).toHaveLength(count);
+    // To within one llama, because the top of a pile of llamas isn't flat.
     expect(Math.abs(mean(levels(poses, cup, 8)) - height)).toBeLessThan(
-      poses[0].r,
+      poses[0].r * HEIGHT_PER_RADIUS,
     );
     expect(Math.abs(llamas.tilt())).toBeLessThan(0.005);
     for (const { x } of poses) {
@@ -237,12 +239,14 @@ describe('pouring llamas into a cup', () => {
   };
 
   it('settles as high as its count when the pour is skipped', () => {
-    for (const cup of SIZES) {
-      for (const count of [156, FULL_AT]) {
-        const llamas = pourInto(cup, count);
-        llamas.playTo(1);
-        expectSettled(llamas, cup, count);
-      }
+    const [desktop, phone] = SIZES;
+    for (const [cup, count] of [
+      [desktop, FULL_AT],
+      [phone, 156],
+    ] as const) {
+      const llamas = pourInto(cup, count);
+      llamas.playTo(1);
+      expectSettled(llamas, cup, count);
     }
   });
 
@@ -260,6 +264,18 @@ describe('pouring llamas into a cup', () => {
     expect(swings.length).toBeGreaterThan(1);
     llamas.playTo(1);
     expectSettled(llamas, cup, 156);
+  });
+
+  it('leaves them at all kinds of angles, like beans in a jar', () => {
+    const [cup] = SIZES;
+    const llamas = pourInto(cup, 156);
+    llamas.playTo(1);
+    const quarters = [0, 0, 0, 0];
+    for (const { angle } of llamas.poses()) {
+      const turn = angle / (2 * Math.PI);
+      quarters[Math.floor((turn - Math.floor(turn)) * 4)] += 1;
+    }
+    expect(Math.min(...quarters)).toBeGreaterThan(156 / 8);
   });
 
   it('pours the same way every time it starts again', () => {

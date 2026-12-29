@@ -138,7 +138,7 @@ export const WrappedHero = ({ data }: { data: PageBlocksWrappedHero }) => {
       <MotionControl />
       <div className="relative">
         <div className="herd-stage">
-          <HerdCanvas position={position} build={build} />
+          <HerdCanvas position={position} build={build} magnify />
         </div>
         <div
           ref={opening}

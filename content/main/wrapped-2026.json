@@ -721,9 +721,9 @@
       "_template": "wrappedCards"
     },
     {
-      "title": "How we counted",
+      "title": "The maths",
       "text": "Who’s in the numbers, who isn’t, what we can’t see, and a citation for the length of a llama. It’s all in one article.",
-      "linkText": "Read the maths",
+      "linkText": "Read more",
       "linkUrl": "/blog/tinacms-wrapped-2026-the-maths",
       "_template": "wrappedMethod"
     }
