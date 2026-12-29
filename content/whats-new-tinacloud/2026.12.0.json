@@ -1,0 +1,121 @@
+{
+  "versionNumber": "2026.12.0",
+  "dateReleased": "2026-12-29T09:42:23Z",
+  "changesObject": [
+    {
+      "changesTitle": "✨ Features",
+      "changesList": [
+        {
+          "changesDescription": "feat(dashboard): offer the same \"Edit your live site\" button after Vercel and Cloudflare deploys",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "feat: let people change their own account email",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "fix(auth): let mapped organizations require SSO for invitations",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "fix(identity): accept DPoP proofs signed for identity.tinajs.io",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "feat: email the account holder when MFA is turned on or removed",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "feat(account): state the deletion grace period in the email and confirmation",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "feat(ses): rebuild every transactional email on one Tina-branded layout (#4480)",
+          "gitHubName": "designbyalex",
+          "gitHubLink": "https://github.com/designbyalex"
+        },
+        {
+          "changesDescription": "feat(dashboard): add the Astro Docs starter to New Project",
+          "gitHubName": "joshbermanssw",
+          "gitHubLink": "https://github.com/joshbermanssw"
+        },
+        {
+          "changesDescription": "feat(identity): seal, activate and revoke stored dashboard accounts",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "feat(dashboard): keep several accounts signed in with a sealed vault",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "feat(dashboard): switch accounts from the user menu and manage them in Settings",
+          "gitHubName": "harley-j",
+          "gitHubLink": "https://github.com/harley-j"
+        },
+        {
+          "changesDescription": "🐛 Keep the WorkOS password hint off the sign-up panel heading",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "docs: update setup guide and support steps for WorkOS",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "fix: return new sign-ups to where they started, with the terms accepted",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "feat(identity): finish moving account deletion to WorkOS",
+          "gitHubName": "KahaMason",
+          "gitHubLink": "https://github.com/KahaMason"
+        },
+        {
+          "changesDescription": "fix(identity): encode email template data with json.Marshal",
+          "gitHubName": "KahaMason",
+          "gitHubLink": "https://github.com/KahaMason"
+        },
+        {
+          "changesDescription": "docs: onboarding checklist covers signing in on your own stack",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "chore: add the Sprint 137 review and Sprint 138 forecast",
+          "gitHubName": "kulesy",
+          "gitHubLink": "https://github.com/kulesy"
+        },
+        {
+          "changesDescription": "Run the dashboard Playwright suite on PRs and drop stale sign-in specs",
+          "gitHubName": "wicksipedia",
+          "gitHubLink": "https://github.com/wicksipedia"
+        },
+        {
+          "changesDescription": "fix(identity): update last seen when people use TinaCloud on WorkOS",
+          "gitHubName": "KahaMason",
+          "gitHubLink": "https://github.com/KahaMason"
+        },
+        {
+          "changesDescription": "feat(dashboard): show deployment progress after picking a quickstart starter",
+          "gitHubName": "joshbermanssw",
+          "gitHubLink": "https://github.com/joshbermanssw"
+        },
+        {
+          "changesDescription": "fix(identity): save a new project, its tokens and its owner together",
+          "gitHubName": "joshbermanssw",
+          "gitHubLink": "https://github.com/joshbermanssw"
+        }
+      ]
+    }
+  ]
+}
