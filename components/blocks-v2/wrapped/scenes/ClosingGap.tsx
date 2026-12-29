@@ -31,6 +31,7 @@ type Row = NonNullable<ClosingGapData['rows']>[number];
 export const ClosingGap = ({ stat, data }: SceneProps<ClosingGapData>) => {
   const { ref, revealed } = useReveal<HTMLDivElement>();
   const played = usePlayed(revealed, PIVOT_SECONDS, 'easeInOut');
+  const closed = useTransform(played, [0.85, 1], [0, 1]);
   const rows = data.rows ?? [];
   const highest = Math.max(
     1,
@@ -89,7 +90,10 @@ export const ClosingGap = ({ stat, data }: SceneProps<ClosingGapData>) => {
                   to={y(chaser.before ?? 0)}
                   points={gap('before')}
                 />
-                <motion.div style={{ opacity: played }} className="contents">
+                <motion.div
+                  style={{ opacity: closed }}
+                  className="absolute inset-0"
+                >
                   <Gap
                     side="right"
                     from={y(leader.after ?? 0)}
@@ -206,7 +210,7 @@ const Host = ({
       kind={kind}
       onDark
       className={cn(
-        'motion-safe:animate-float',
+        'moving:animate-float',
         kind === 'mark' ? 'h-4 md:h-6' : big ? 'h-7 md:h-12' : 'h-5 md:h-7',
       )}
     />

@@ -2,6 +2,37 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Whether things may move: the visitor's system setting, until a page with a
+   motion control sets `data-motion` on the root (utils/useMotionAllowed.ts). */
+@custom-variant moving {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+  &:where([data-motion='on'] *) {
+    @slot;
+  }
+}
+@custom-variant still {
+  @media (prefers-reduced-motion: reduce) {
+    &:where(:root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+  &:where([data-motion='off'] *) {
+    @slot;
+  }
+}
+/* Pausing has to stop everything, including what was already on its way. */
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
 @config '../tailwind.config.js';
 
 @layer base {
@@ -336,10 +367,11 @@ pre.prism-code.language-json {
 
 /* A pinned scene plays by itself (useSelfPlay) while the stage stays on
    screen. The track's extra height is the pause on the finished picture, so
-   nobody scrolls past it by accident. Reduced motion gets no extra scrolling. */
+   nobody scrolls past it by accident. With motion off there's no extra
+   scrolling. */
 @utility pin-track {
   height: calc(100svh + var(--hold, 100svh));
-  @media (prefers-reduced-motion: reduce) {
+  @variant still {
     height: auto;
   }
 }
@@ -353,17 +385,17 @@ pre.prism-code.language-json {
   /* Room for NextCue. */
   padding-bottom: 5rem;
   overflow: hidden;
-  @media (prefers-reduced-motion: reduce) {
+  @variant still {
     position: relative;
     height: auto;
-    min-height: 100svh;
+    min-height: max(100svh, 40rem);
     padding-bottom: 1.5rem;
   }
 }
 
 /* The arrow in NextCue: a nudge down, then a rest. */
 @utility nudge-down {
-  @media (prefers-reduced-motion: no-preference) {
+  @variant moving {
     animation: nudge-down 1.6s ease-in-out infinite;
   }
 }
@@ -389,6 +421,13 @@ pre.prism-code.language-json {
   top: 0;
   height: var(--herd-height);
   margin-bottom: calc(-1 * var(--herd-height));
+  /* As tall as the page behind it, so the llamas scroll without redrawing. */
+  @variant still {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin-bottom: 0;
+  }
 }
 
 /* One llama in a crowd, the logo's shape in the current colour. Its row sets
@@ -405,7 +444,7 @@ pre.prism-code.language-json {
   }
 }
 @utility crowd-hop {
-  @media (prefers-reduced-motion: no-preference) {
+  @variant moving {
     animation: crowd-hop 0.7s ease-in-out 3 backwards;
   }
 }
@@ -432,7 +471,7 @@ pre.prism-code.language-json {
   padding: 0.125rem 0.625rem;
   white-space: nowrap;
   opacity: 0;
-  @media (prefers-reduced-motion: no-preference) {
+  @variant moving {
     animation: crowd-word 1.9s ease-out backwards;
   }
 }
@@ -477,7 +516,7 @@ pre.prism-code.language-json {
 @utility digit-reel {
   display: block;
   transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-  @media (prefers-reduced-motion: reduce) {
+  @variant still {
     transition: none;
   }
 }

@@ -98,6 +98,14 @@
 :root {
   scroll-behavior: smooth;
   scroll-padding-top: 200px;
+  &[data-motion='off'] {
+    scroll-behavior: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:not([data-motion]) {
+      scroll-behavior: auto;
+    }
+  }
 
   /* ──────────────────────────────────────────────────────────────────────
      LAYER 1 — PRIMITIVES

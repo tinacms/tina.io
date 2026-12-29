@@ -2,8 +2,8 @@ import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader';
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
 import { LLAMA_SHAPE, loadLlama, paintLlama } from '../herd/llama';
-import { prefersReducedMotion } from '../motion/useSceneProgress';
 import type { PlanetData } from '../types';
 
 /** The earth model's own radius, and how far above it the badges float. */
@@ -85,7 +85,7 @@ const Model = ({
   const earth = useLoader(FBXLoader, '/lowpoly-earth.fbx');
   const chosenBadge = useBadge(colours.lead, colours.plain);
   const restingBadge = useBadge(colours.plain, colours.lead);
-  const still = useMemo(prefersReducedMotion, []);
+  const moving = useMotionAllowed();
   const positions = useMemo(
     () => places.map((p) => placeOnEarth(p.latitude, p.longitude)),
     [places],
@@ -106,9 +106,13 @@ const Model = ({
     // The same angle, written so that turning to it is the short way round.
     const turn =
       facing - FULL_TURN * Math.round((facing - rotation.y) / FULL_TURN);
-    const step = still ? Number.POSITIVE_INFINITY : TURN_SPEED;
-    rotation.x = THREE.MathUtils.damp(rotation.x, tilt, step, delta);
-    rotation.y = THREE.MathUtils.damp(rotation.y, turn, step, delta);
+    if (!moving) {
+      rotation.x = tilt;
+      rotation.y = turn;
+      return;
+    }
+    rotation.x = THREE.MathUtils.damp(rotation.x, tilt, TURN_SPEED, delta);
+    rotation.y = THREE.MathUtils.damp(rotation.y, turn, TURN_SPEED, delta);
   });
 
   return (

@@ -18,6 +18,7 @@ import { formatValue, percentOf } from '../format';
 import { useTour } from '../motion/useTour';
 import { SceneFootnote } from '../parts/SceneFootnote';
 import { SceneHeading } from '../parts/SceneHeading';
+import { StepButtons } from '../parts/StepButtons';
 import { TourButton } from '../parts/TourButton';
 import type { PlanetData, SceneProps } from '../types';
 
@@ -34,7 +35,7 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
   const section = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
   const places = data.places ?? [];
-  const { active, playing, pick, toggle } = useTour(
+  const { active, moving, playing, pick, step, toggle } = useTour(
     section,
     places.length,
     STOP_MS,
@@ -116,25 +117,32 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
               </Suspense>
             )}
           </div>
+          {!moving && (
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex h-72 items-center justify-between lg:h-[29rem]">
+              <StepButtons what="country" onStep={step} />
+            </div>
+          )}
           {chosen && (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center gap-2">
               <TinaClip
                 clip={(chosen.clip as TinaClipId) || 'wave'}
                 className="h-32 w-40 lg:h-44 lg:w-56"
               />
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={chosen.country}
-                  aria-live={playing ? 'off' : 'polite'}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  className="flex w-44 flex-col pb-4 lg:w-56"
-                >
-                  <span className={CAPTION}>Top city, {chosen.country}</span>
-                  <span className={CARD_TITLE}>{chosen.city}</span>
-                </motion.p>
-              </AnimatePresence>
+              {/* Outside the words that swap, so screen readers hear them. */}
+              <div aria-live={playing ? 'off' : 'polite'}>
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={chosen.country}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    className="flex w-44 flex-col pb-4 lg:w-56"
+                  >
+                    <span className={CAPTION}>Top city, {chosen.country}</span>
+                    <span className={CARD_TITLE}>{chosen.city}</span>
+                  </motion.p>
+                </AnimatePresence>
+              </div>
             </div>
           )}
         </div>
@@ -148,8 +156,12 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
         >
           {data.takeaway}
         </p>
-        <p className={BODY_SMALL}>Pick a country to fly there.</p>
-        <TourButton playing={playing} onClick={toggle} />
+        <p className={BODY_SMALL}>
+          Pick a country to {moving ? 'fly there' : 'see it'}.
+        </p>
+        {moving && (
+          <TourButton playing={playing} what="tour" onClick={toggle} />
+        )}
       </div>
       <SceneFootnote data={stat} />
     </section>

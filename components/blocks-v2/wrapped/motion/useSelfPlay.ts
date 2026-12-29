@@ -1,7 +1,7 @@
 import { animate, useMotionValue, useTransform } from 'framer-motion';
 import { type RefObject, useEffect } from 'react';
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
 import { heldShare } from './useHold';
-import { prefersReducedMotion } from './useSceneProgress';
 
 /** Without a `from`, starts once the scene's top is this far up the screen. */
 const STARTS = 0.4;
@@ -24,8 +24,8 @@ type SelfPlay = {
  * keep scrolling to see the end. A reader who does scroll on gets there
  * sooner, and always has the second half of the hold left to look at it.
  *
- * It holds 1, the finished picture, on the server, without JavaScript and for
- * reduced motion.
+ * It holds 1, the finished picture, on the server, without JavaScript and with
+ * motion off.
  */
 export const useSelfPlay = (
   track: RefObject<HTMLElement>,
@@ -34,10 +34,13 @@ export const useSelfPlay = (
 ) => {
   const clock = useMotionValue(1);
   const hurried = useMotionValue(0);
+  const moving = useMotionAllowed();
 
   useEffect(() => {
     const element = track.current;
-    if (!element || prefersReducedMotion()) {
+    hurried.set(0);
+    if (!element || !moving) {
+      clock.set(1);
       return;
     }
     let started = element.getBoundingClientRect().bottom < 0;
@@ -80,7 +83,7 @@ export const useSelfPlay = (
       window.removeEventListener('scroll', check);
       window.removeEventListener('resize', check);
     };
-  }, [track, seconds, from, replays, clock, hurried]);
+  }, [track, seconds, from, replays, moving, clock, hurried]);
 
   return useTransform([clock, hurried], ([time, scrolled]: number[]) =>
     Math.max(time, scrolled),

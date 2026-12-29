@@ -1,7 +1,7 @@
 import type { MotionValue } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
-import { prefersReducedMotion } from '../motion/useSceneProgress';
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
 import type { Box, Formation, LlamaColour } from './formations';
 import { seeded } from './formations';
 import { LLAMA_SHAPE, loadLlama, makeSprites, type Sprites } from './llama';
@@ -20,7 +20,7 @@ export type Scene = {
   travel?: 'swarm' | 'tumble';
   /** They stand still on the page with this element as the page scrolls. */
   anchor?: HTMLElement | null;
-  /** Reduced motion draws every resting scene at once, and no travelling. */
+  /** With motion off, the canvas draws every resting scene at once, and no travelling. */
   rests?: boolean;
 };
 
@@ -71,6 +71,7 @@ const settle = (t: number) => (t < 0.7 ? 1.4 * t * t : 1 - (1 - t) ** 2 * 3.5);
  */
 export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const moving = useMotionAllowed();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -78,7 +79,6 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
     if (!canvas || !context) {
       return;
     }
-    const still = prefersReducedMotion();
     let scenes: (Scene & { builtAt: number })[] = [];
     let act: Act | undefined;
     let sprites: Sprites | undefined;
@@ -142,7 +142,7 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
       drawnAt = now;
       lens.power += (lens.wanted - lens.power) * (1 - Math.exp(-elapsed * 10));
 
-      if (still) {
+      if (!moving) {
         for (const { x, y, r, angle, colour } of act?.(1) ?? []) {
           stamp(x, y, r, angle, colour);
         }
@@ -296,7 +296,7 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
     watching.observe(canvas);
     const stopListening = position.on('change', schedule);
     window.addEventListener('scroll', schedule, { passive: true });
-    if (!still) {
+    if (moving) {
       window.addEventListener('pointermove', look);
       window.addEventListener('pointerdown', look);
       document.documentElement.addEventListener('pointerleave', lookAway);
@@ -313,7 +313,7 @@ export const HerdCanvas = ({ position, build, className }: HerdCanvasProps) => {
       window.removeEventListener('pointerdown', look);
       document.documentElement.removeEventListener('pointerleave', lookAway);
     };
-  }, [position, build]);
+  }, [position, build, moving]);
 
   return (
     <canvas

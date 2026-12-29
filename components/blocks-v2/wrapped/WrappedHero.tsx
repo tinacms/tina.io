@@ -1,5 +1,5 @@
 import { animate, useMotionValue, useTransform } from 'framer-motion';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { PageBlocksWrappedHero } from 'tina/__generated__/types';
 import { tinaField } from 'tinacms/dist/react';
 import {
@@ -9,6 +9,7 @@ import {
   PAGE_TITLE,
 } from '@/component/styles/typography';
 import { TinaClip } from '@/component/ui/tina/TinaClip';
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
 import {
   above,
   lettering,
@@ -18,13 +19,10 @@ import {
   monthPiles,
 } from './herd/formations';
 import { type BuildScenes, HerdCanvas } from './herd/HerdCanvas';
-import {
-  LEAVING,
-  prefersReducedMotion,
-  useSceneProgress,
-} from './motion/useSceneProgress';
+import { LEAVING, useSceneProgress } from './motion/useSceneProgress';
 import { useSelfPlay } from './motion/useSelfPlay';
 import { MONTH_GAP, MonthPlot } from './parts/MonthPlot';
+import { MotionControl } from './parts/MotionControl';
 import { NextCue, type Rest } from './parts/NextCue';
 import { SceneFootnote } from './parts/SceneFootnote';
 
@@ -56,24 +54,25 @@ export const WrappedHero = ({ data }: { data: PageBlocksWrappedHero }) => {
     from: NUMBER_RESTS,
     replays: true,
   });
-  const [moving, setMoving] = useState(false);
+  const moving = useMotionAllowed();
   const first = data.firstStat;
   const word = data.word ?? '';
   const number = first?.stat ?? '';
   const perLlama = first?.perLlama || 100;
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
+    const isAway = (opening.current?.getBoundingClientRect().bottom ?? 0) < 0;
+    if (!moving || isAway) {
+      arrived.set(1);
       return;
     }
-    setMoving(true);
     arrived.set(0);
     const controls = animate(arrived, 1, {
       duration: ARRIVE_SECONDS,
       ease: 'linear',
     });
     return () => controls.stop();
-  }, [arrived]);
+  }, [moving, arrived]);
 
   const fallen = useTransform(leaving, [LETS_GO, LANDS], [0, 1]);
   const sorted = useTransform(sorting, [0, SORTED], [0, 1]);
@@ -136,6 +135,7 @@ export const WrappedHero = ({ data }: { data: PageBlocksWrappedHero }) => {
 
   return (
     <section className="relative w-full overflow-x-clip">
+      <MotionControl />
       <div className="relative">
         <div className="herd-stage">
           <HerdCanvas position={position} build={build} />

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
 
 /** Every move the page can ask for. Each one is in this folder's clip files. */
 export const TINA_CLIPS = [
@@ -33,10 +34,11 @@ type TinaClipProps = {
 /**
  * Tina from the logo, playing one of her moves. Decoration, so it is hidden
  * from screen readers. The rig downloads when a clip nears the screen, plays
- * only while visible, and holds one pose for reduced motion.
+ * only while visible, and holds one pose when motion is off.
  */
 export const TinaClip = ({ clip, className }: TinaClipProps) => {
   const svgRef = useRef<SVGSVGElement>(null);
+  const moving = useMotionAllowed();
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -46,7 +48,6 @@ export const TinaClip = ({ clip, className }: TinaClipProps) => {
     let frame = 0;
     let cancelled = false;
     let play: () => void;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const load = async () => {
       const { TinaLlama } = await import('./clips');
@@ -59,7 +60,7 @@ export const TinaClip = ({ clip, className }: TinaClipProps) => {
       move.init?.(rig);
       const pose = (seconds: number) =>
         TinaLlama.render(rig, move.pose(seconds, rig));
-      if (still) {
+      if (!moving) {
         pose(move.still ?? 0);
         return;
       }
@@ -94,7 +95,7 @@ export const TinaClip = ({ clip, className }: TinaClipProps) => {
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [clip]);
+  }, [clip, moving]);
 
   return (
     <svg

@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import { useReveal } from '../motion/useReveal';
 
 const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
@@ -19,7 +20,7 @@ export const RollingNumber = ({ children }: { children: string }) => {
           DIGITS.includes(character) ? (
             <span key={position} className="digit-window">
               <span
-                className="digit-reel"
+                className={cn('digit-reel', !revealed && 'transition-none')}
                 style={{
                   transform: `translateY(-${(revealed ? Number(character) : 0) * 10}%)`,
                   transitionDelay: `${position * STAGGER_MS}ms`,

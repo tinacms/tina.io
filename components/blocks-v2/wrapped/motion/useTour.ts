@@ -1,28 +1,39 @@
 import { type RefObject, useEffect, useState } from 'react';
-import { prefersReducedMotion } from './useSceneProgress';
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
+
+/** The scene is on screen once it reaches this far in from the top or bottom. */
+const ON_SCREEN = '-35% 0px';
 
 /**
  * Steps through `count` stops by itself while the scene is on screen, until
- * the reader picks a stop or pauses it. Reduced motion never starts it.
+ * the reader picks a stop or pauses it. Without motion it never starts, and
+ * `step` moves on by hand.
  */
 export const useTour = (
   scene: RefObject<HTMLElement>,
   count: number,
   stopMs: number,
 ) => {
+  const moving = useMotionAllowed();
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [wanted, setWanted] = useState(true);
   const [visible, setVisible] = useState(false);
+  const playing = moving && wanted;
   const touring = playing && visible;
 
   useEffect(() => {
-    setPlaying(!prefersReducedMotion());
+    if (moving) {
+      setWanted(true);
+    }
+  }, [moving]);
+
+  useEffect(() => {
     if (!scene.current) {
       return;
     }
     const watching = new IntersectionObserver(
       ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: 0.3 },
+      { rootMargin: ON_SCREEN },
     );
     watching.observe(scene.current);
     return () => watching.disconnect();
@@ -39,13 +50,24 @@ export const useTour = (
     return () => clearInterval(timer);
   }, [touring, count, stopMs]);
 
+  const step = (by: 1 | -1) =>
+    setActive((current) => (current + by + count) % count);
+
   return {
     active,
+    moving,
     playing,
     pick: (index: number) => {
-      setPlaying(false);
+      setWanted(false);
       setActive(index);
     },
-    toggle: () => setPlaying((current) => !current),
+    step,
+    toggle: () => {
+      // Moves on at once, so the press is seen to work.
+      if (!playing) {
+        step(1);
+      }
+      setWanted(!playing);
+    },
   };
 };

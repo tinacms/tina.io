@@ -1,5 +1,6 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { type PointerEvent, useState } from 'react';
+import { type PointerEvent, type RefObject, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { PageBlocksWrappedCards } from 'tina/__generated__/types';
 import { tinaField } from 'tinacms/dist/react';
 import { FOCUS_RING } from '@/component/styles/buttons';
@@ -16,6 +17,7 @@ import {
 } from '@/component/styles/typography';
 import { TinaClip, type TinaClipId } from '@/component/ui/tina/TinaClip';
 import { cn } from '@/lib/utils';
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
 import { useReveal } from './motion/useReveal';
 
 type Card = NonNullable<PageBlocksWrappedCards['cards']>[number];
@@ -28,11 +30,15 @@ const DROP_REM = 0.9;
 const DEAL_STAGGER = 0.12;
 const TILT_DEGREES = 9;
 const TILT_SPRING = { stiffness: 260, damping: 22 };
+const DEALT = { x: 0, y: 0, rotate: 0, opacity: 1 };
+/** The same place, written differently so Framer Motion drops a deal halfway. */
+const PUT_DOWN = { x: [0], y: [0], rotate: [0], opacity: [1] };
 const DEAL_SPRING = { type: 'spring', stiffness: 120, damping: 17 } as const;
 
 /** Baseball cards. The front has the number, the back has the maths. */
 export const WrappedCards = ({ data }: { data: PageBlocksWrappedCards }) => {
   const { ref, revealed } = useReveal<HTMLUListElement>(0.25);
+  const moving = useMotionAllowed();
   const cards = data.cards ?? [];
   const middle = (cards.length - 1) / 2;
 
@@ -72,7 +78,9 @@ export const WrappedCards = ({ data }: { data: PageBlocksWrappedCards }) => {
               initial={false}
               animate={
                 revealed
-                  ? { x: 0, y: 0, rotate: 0, opacity: 1 }
+                  ? moving
+                    ? DEALT
+                    : PUT_DOWN
                   : {
                       x: `${fromMiddle * -100}%`,
                       y: 220,
@@ -80,7 +88,11 @@ export const WrappedCards = ({ data }: { data: PageBlocksWrappedCards }) => {
                       opacity: 0,
                     }
               }
-              transition={{ ...DEAL_SPRING, delay: i * DEAL_STAGGER }}
+              transition={
+                revealed
+                  ? { ...DEAL_SPRING, delay: i * DEAL_STAGGER }
+                  : { duration: 0 }
+              }
             >
               <div
                 className="xl:translate-y-(--drop) xl:rotate-(--lean)"
@@ -125,6 +137,9 @@ const TradingCard = ({
   picture: string;
 }) => {
   const [flipped, setFlipped] = useState(false);
+  const front = useRef<HTMLButtonElement>(null);
+  const back = useRef<HTMLButtonElement>(null);
+  const moving = useMotionAllowed();
   const across = useMotionValue(0.5);
   const down = useMotionValue(0.5);
   const rotateY = useSpring(
@@ -138,7 +153,7 @@ const TradingCard = ({
   const foil = useTransform(across, (value) => `${value * 100}% 50%`);
 
   const tilt = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'mouse') {
+    if (moving && event.pointerType === 'mouse') {
       const box = event.currentTarget.getBoundingClientRect();
       across.set((event.clientX - box.left) / box.width);
       down.set((event.clientY - box.top) / box.height);
@@ -149,10 +164,17 @@ const TradingCard = ({
     down.set(0.5);
   };
 
-  const flip = (label: string) => (
+  /** The side turned away can't keep the keyboard's place, so it's handed on. */
+  const turnOver = () => {
+    flushSync(() => setFlipped(!flipped));
+    (flipped ? front : back).current?.focus({ preventScroll: true });
+  };
+
+  const flip = (label: string, ref: RefObject<HTMLButtonElement>) => (
     <button
+      ref={ref}
       type="button"
-      onClick={() => setFlipped(!flipped)}
+      onClick={turnOver}
       // Covers the card, so a click anywhere on it turns it over.
       className={`${FOCUS_RING} mt-auto w-fit cursor-pointer rounded text-left after:absolute after:inset-0`}
     >
@@ -169,7 +191,7 @@ const TradingCard = ({
     >
       <motion.div
         style={{ rotateX, rotateY }}
-        className="grid [transform-style:preserve-3d] motion-reduce:!transform-none"
+        className="grid [transform-style:preserve-3d] still:!transform-none"
       >
         <div
           {...away(flipped)}
@@ -209,7 +231,7 @@ const TradingCard = ({
             >
               {card.meaning}
             </p>
-            {flip('Read more')}
+            {flip('Read more', front)}
           </div>
         </div>
 
@@ -246,7 +268,7 @@ const TradingCard = ({
               </a>
             )}
           </p>
-          {flip('Turn it back over')}
+          {flip('Turn it back over', back)}
         </div>
       </motion.div>
     </div>

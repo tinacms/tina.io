@@ -1,8 +1,6 @@
 import { scroll, useMotionValue } from 'framer-motion';
 import { type RefObject, useEffect } from 'react';
-
-export const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
 
 /** While a pinned scene is held on screen. */
 export const PINNED = ['start start', 'end end'] as const;
@@ -15,7 +13,7 @@ export const LEAVING = ['start start', 'end start'] as const;
 
 /**
  * How far the reader has scrolled through a scene, from 0 to 1. It holds `rest`
- * on the server, without JavaScript and for reduced motion, so `rest` has to be
+ * on the server, without JavaScript and with motion off, so `rest` has to be
  * the value that draws the finished picture.
  *
  * `isReading` is for a figure that describes the spot being read, not a
@@ -28,16 +26,21 @@ export const useSceneProgress = (
   isReading = false,
 ) => {
   const progress = useMotionValue(rest);
+  const follows = useMotionAllowed() || isReading;
 
   useEffect(() => {
-    if (!ref.current || (prefersReducedMotion() && !isReading)) {
+    if (!ref.current) {
+      return;
+    }
+    if (!follows) {
+      progress.set(rest);
       return;
     }
     return scroll((value: number) => progress.set(value), {
       target: ref.current,
       offset: [...offset] as any,
     });
-  }, [ref, offset, progress, isReading]);
+  }, [ref, offset, progress, rest, follows]);
 
   return progress;
 };

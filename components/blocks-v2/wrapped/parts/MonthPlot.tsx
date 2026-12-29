@@ -109,10 +109,13 @@ export const MonthPlot = ({
           />
         </dl>
         {/* Room above the busiest month for its value. */}
-        <div className="min-h-64 flex-1 pt-8">
+        <div className="relative min-h-64 flex-1 still:min-h-96">
           <div
             ref={plotRef}
-            className={cn('relative flex h-full items-end', GAP)}
+            className={cn(
+              'absolute inset-x-0 bottom-0 top-8 flex items-end',
+              GAP,
+            )}
           >
             {months.map((month, i) => (
               <div

@@ -17,6 +17,7 @@ import { seeded } from '../herd/formations';
 import { useTour } from '../motion/useTour';
 import { SceneFootnote } from '../parts/SceneFootnote';
 import { SceneHeading } from '../parts/SceneHeading';
+import { StepButtons } from '../parts/StepButtons';
 import { TourButton } from '../parts/TourButton';
 import type { ChorusData, SceneProps } from '../types';
 
@@ -57,7 +58,7 @@ export const Chorus = ({ stat, data }: SceneProps<ChorusData>) => {
     ],
     [data],
   );
-  const { active, playing, pick, toggle } = useTour(
+  const { active, moving, playing, pick, step, toggle } = useTour(
     section,
     languages.length,
     STOP_MS,
@@ -107,7 +108,7 @@ export const Chorus = ({ stat, data }: SceneProps<ChorusData>) => {
         className={`${SUB_HEADING} relative z-10 px-4 pt-5 text-center`}
         aria-live={playing ? 'off' : 'polite'}
       >
-        {now.count} in 100 {now.count === 1 ? 'works' : 'work'} in{' '}
+        {now.count} in 100 {now.count === 1 ? 'browses' : 'browse'} in{' '}
         {/^\d/.test(now.language ?? '')
           ? `${now.language} languages`
           : now.language}
@@ -120,7 +121,7 @@ export const Chorus = ({ stat, data }: SceneProps<ChorusData>) => {
           data-tina-field={now.field}
         >
           <AnimatePresence mode="wait" initial={false}>
-            <Shout key={now.language} words={now.words} />
+            <Shout key={`${now.language}-${moving}`} words={now.words} />
           </AnimatePresence>
         </div>
 
@@ -181,7 +182,11 @@ export const Chorus = ({ stat, data }: SceneProps<ChorusData>) => {
           </li>
         ))}
         <li>
-          <TourButton playing={playing} onClick={toggle} />
+          {moving ? (
+            <TourButton playing={playing} what="tour" onClick={toggle} />
+          ) : (
+            <StepButtons what="language" onStep={step} />
+          )}
         </li>
       </ul>
       <SceneFootnote data={stat} className="py-10" />

@@ -841,7 +841,9 @@ clip({
       [6.1, 1],
       [6.8, 0, 'back'],
     ]);
-    r.pzBites.forEach((c, i) => c.setAttribute('r', (i ? 6 : 10) * bitten));
+    r.pzBites.forEach((c, i) =>
+      c.setAttribute('r', Math.max(0, (i ? 6 : 10) * bitten)),
+    );
     r.bit.opacity = win(t, BITE, 4.2) ? 1 : 0;
     r.bit.s =
       1.6 *
@@ -953,7 +955,9 @@ clip({
       [7.0, 1],
       [7.8, 0, 'back'],
     ]);
-    r.bagBites.forEach((c, i) => c.setAttribute('r', (i ? 8 : 13) * bitten));
+    r.bagBites.forEach((c, i) =>
+      c.setAttribute('r', Math.max(0, (i ? 8 : 13) * bitten)),
+    );
     crumbs(r.cr, world(W, p, 'j', 232, 40), t - 3.98, 10);
     return p;
   },

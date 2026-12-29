@@ -56,7 +56,7 @@ export const Climb = ({ stat, data }: SceneProps<ClimbData>) => {
     <section
       className={cn(
         BAND.dawn,
-        'relative w-full overflow-hidden pt-16 lg:pt-24',
+        'relative w-full overflow-hidden pt-16 lg:pt-20',
       )}
     >
       <div className="mx-auto grid max-w-[90rem] gap-x-16 gap-y-10 px-4 md:px-12 xl:grid-cols-[34rem_minmax(0,1fr)]">
@@ -79,7 +79,7 @@ export const Climb = ({ stat, data }: SceneProps<ClimbData>) => {
           </p>
           <ul
             aria-hidden="true"
-            className="flex h-36 items-center gap-4 [--bubble:0.6] md:gap-6 lg:h-52 lg:[--bubble:1]"
+            className="flex h-36 items-center gap-4 [--bubble:0.6] md:gap-6 lg:h-40 lg:[--bubble:0.7] lg:[@media(min-height:54rem)]:h-52 lg:[@media(min-height:54rem)]:[--bubble:1]"
           >
             {apps.map((app, i) => (
               <AppBubble
@@ -94,11 +94,12 @@ export const Climb = ({ stat, data }: SceneProps<ClimbData>) => {
         </div>
       </div>
 
-      <fieldset className="relative mx-auto mt-6 w-full max-w-[90rem] px-2 md:px-12">
+      <fieldset className="relative mx-auto mt-4 w-full max-w-[90rem] px-2 md:px-12">
         <legend className={`${LABEL} w-full pb-4 text-center`}>
           {data.pickPrompt}
         </legend>
-        <div className="relative flex h-80 lg:h-[26rem]">
+        {/* Short enough that the apps stay on screen while you pick a month. */}
+        <div className="relative flex h-80 lg:h-[clamp(15rem,38svh,26rem)]">
           {/* A whole column is the button, so it's easy to hit. */}
           {points.map((point, i) => (
             <label
@@ -254,7 +255,7 @@ const AppBubble = ({
       )}
     >
       <span
-        className="flex items-center justify-center rounded-full bg-white shadow-lg transition-all duration-500 motion-safe:animate-float"
+        className="flex items-center justify-center rounded-full bg-white shadow-lg transition-all duration-500 moving:animate-float"
         style={{
           width: across,
           height: across,

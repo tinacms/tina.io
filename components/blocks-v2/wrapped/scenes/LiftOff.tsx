@@ -43,12 +43,12 @@ export const LiftOff = ({ stat, data }: SceneProps<LiftOffData>) => {
                 <span
                   className={cn(
                     'block transition-transform duration-[1800ms] ease-out',
-                    !revealed && 'translate-y-[56rem]',
+                    !revealed && 'translate-y-[56rem] transition-none',
                   )}
                   style={{ transitionDelay: `${i * LIFT_STAGGER_MS}ms` }}
                 >
                   <span
-                    className="block motion-safe:animate-float"
+                    className="block moving:animate-float"
                     style={{
                       animationDelay: `-${(seeded(i, 13) * 10).toFixed(1)}s`,
                     }}

@@ -135,7 +135,7 @@ TinaCMS Wrapped (`/wrapped-2026`) tells each stat with its own scene. Scenes liv
 - **Show the maths:** every stat, card and footnote links to its own heading in the year's article (`content/blog/tinacms-wrapped-2026-the-maths.mdx`), which has the sums, sources and caveats. A test checks that every link has a heading. If you change a number on the page, change it there too.
 - **Words:** write TinaCMS or TinaCloud, never just “Tina” (a test checks). A line under a number is either a fact or a dry joke. If it only describes the chart, delete it.
 - **Other companies:** show their logo with `BrandLogo` (`components/ui/BrandLogo.tsx`), not their name in our type. Use the official file, saved in `public/svg/logos/brands/`.
-- **Finished without motion:** the server render and `prefers-reduced-motion` show the end of the animation. The hooks in `motion/` do this; check it when you add a scene.
+- **Finished without motion:** the server render and `prefers-reduced-motion` show the end of the animation. Read `useMotionAllowed` (`utils/useMotionAllowed.ts`), never the media query: it follows the system setting and the page's Pause animations button (`MotionControl`). In CSS use `moving:` and `still:`, not `motion-safe:` and `motion-reduce:`. Anything a tour shows by moving needs `StepButtons` or a list as well, so nobody misses it.
 - **Inline styles** are only for sizes, positions and progress calculated from the data or the scroll.
 - **Next year:** copy `content/main/wrapped-2026.json`, change the numbers in the TinaCMS editor, write a new article for the maths, and run `wrapped.test.ts`. It checks that every headline matches what its scene draws.
 

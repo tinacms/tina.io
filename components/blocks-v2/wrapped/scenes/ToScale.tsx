@@ -35,7 +35,7 @@ export const ToScale = ({ stat, data }: SceneProps<ToScaleData>) => {
           <div
             className={cn(
               'relative w-full transition duration-1000 ease-out',
-              !revealed && 'translate-y-24 scale-90 opacity-0',
+              !revealed && 'translate-y-24 scale-90 opacity-0 transition-none',
             )}
             style={{ aspectRatio: DESKTOP_SHAPE }}
           >
@@ -53,7 +53,9 @@ export const ToScale = ({ stat, data }: SceneProps<ToScaleData>) => {
                   aria-hidden="true"
                   className={cn(
                     'relative rounded-md px-3 py-0.5 transition-colors delay-[2600ms] duration-300 md:px-5 md:py-1.5',
-                    revealed ? SURFACE.success : SURFACE.brandSolid,
+                    revealed
+                      ? SURFACE.success
+                      : `${SURFACE.brandSolid} transition-none`,
                   )}
                 >
                   <span className={LABEL}>{revealed ? 'Saved' : 'Save'}</span>
@@ -67,14 +69,16 @@ export const ToScale = ({ stat, data }: SceneProps<ToScaleData>) => {
               aria-hidden="true"
               className={cn(
                 'absolute size-6 fill-slate-900 stroke-white transition-all delay-1000 duration-[1500ms] ease-in-out md:size-10',
-                revealed ? 'right-[4%] top-[8%]' : 'right-1/2 top-3/4',
+                revealed
+                  ? 'right-[4%] top-[8%]'
+                  : 'right-1/2 top-3/4 transition-none',
               )}
             />
           </div>
           <div
             className={cn(
               'absolute bottom-0 left-full ml-2 transition duration-1000 ease-out [transition-delay:900ms] md:ml-6',
-              !revealed && 'translate-x-40',
+              !revealed && 'translate-x-40 transition-none',
             )}
             style={{ width: `${phoneWidth(desktop, phone)}%` }}
           >

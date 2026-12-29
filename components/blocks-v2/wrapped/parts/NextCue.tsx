@@ -11,7 +11,6 @@ import { DATA } from '@/component/styles/data';
 import { LABEL } from '@/component/styles/typography';
 import { cn } from '@/lib/utils';
 import { holdLength, useHold } from '../motion/useHold';
-import { prefersReducedMotion } from '../motion/useSceneProgress';
 
 /** A stretch of a pinned scene's hold where the picture is at rest. */
 export type Rest = {
@@ -41,7 +40,8 @@ const nextSection = (track: HTMLElement) => {
 
 /**
  * Shows up while a pinned scene rests. The page looks stuck there, so the ring
- * fills as the reader scrolls through the pause, and a press skips it.
+ * fills as the reader scrolls through the pause, and a press skips it. Nothing
+ * is pinned with motion off, so it isn't needed.
  */
 export const NextCue = ({ track, rests }: NextCueProps) => {
   const held = useHold(track);
@@ -80,16 +80,13 @@ export const NextCue = ({ track, rests }: NextCueProps) => {
           (rest.to + PAST) * holdLength(element)
         : (nextSection(element)?.getBoundingClientRect().top ??
           element.getBoundingClientRect().bottom);
-    window.scrollTo({
-      top: window.scrollY + target,
-      behavior: prefersReducedMotion() ? 'instant' : 'smooth',
-    });
+    window.scrollTo({ top: window.scrollY + target, behavior: 'smooth' });
   };
 
   return (
     <div
       className={cn(
-        'absolute inset-x-0 bottom-4 z-20 flex justify-center transition-[opacity,translate,visibility] duration-500 motion-reduce:hidden',
+        'absolute inset-x-0 bottom-4 z-20 flex justify-center transition-[opacity,translate,visibility] duration-500 still:hidden',
         resting < 0 && 'invisible translate-y-6 opacity-0',
       )}
     >
