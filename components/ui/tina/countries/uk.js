@@ -1,8 +1,7 @@
-// United Kingdom: in a trench coat and a checked scarf, she sips her tea. The cup stays on its saucer.
+// United Kingdom: in a checked scarf, she sips her tea. The cup stays on its saucer.
 import {
   add,
   attach,
-  bodice,
   bump,
   chewing,
   DRAW,
@@ -25,35 +24,6 @@ import {
   uniqueId,
   worlds,
 } from './shared';
-
-DRAW.trenchCoat = (g) => {
-  shape(g, bodice(9), INK.camel, 'trench coat');
-  const seam = '#b58d58';
-  shape(
-    g,
-    'M33 157C62 161 104 160 133 156L133 166C104 170 62 171 33 167Z',
-    seam,
-    'belt',
-  );
-  line(g, 'M87 124C85 146 85 172 88 199', seam, 2, 'coat opening');
-  for (const [x, y] of [
-    [76, 137],
-    [98, 135],
-    [76, 150],
-    [98, 149],
-    [77, 180],
-    [99, 180],
-  ]) {
-    oval(g, x, y, 2.7, 2.7, INK.dark, 'button');
-  }
-  line(g, 'M80 157L94 157L94 169L80 169Z', INK.dark, 2.6, 'buckle');
-  shape(
-    g,
-    'M116 108C125 124 131 140 132 154L118 142C112 130 108 121 105 116Z',
-    '#c89e66',
-    'collar',
-  );
-};
 
 /** A camel check, as a pattern the scarf is cut from. */
 function check(svg) {
@@ -157,8 +127,8 @@ const SIPS = [
 
 scene({
   id: 'teacup',
-  title: 'Tea in a trench coat',
-  text: 'In a trench coat and a checked scarf, she dips her lips into a cup of tea, sips, sighs, and goes back for more.',
+  title: 'Tea in a checked scarf',
+  text: 'In a checked scarf, she dips her lips into a cup of tea, sips, sighs, and goes back for more.',
   len: 8,
   still: 2,
   init(r) {
@@ -173,7 +143,6 @@ scene({
     place(make(r.front, 'cupFront'), ...rim);
     r.rim = rim;
     r.steam = [0, 1, 2].map(() => make(r.back, 'steam'));
-    attach(r, 'trenchCoat', 'body');
     const cloth = check(r.svg);
     r.end = attach(r, 'scarfEnd', 'neck', {
       at: [141, 106],

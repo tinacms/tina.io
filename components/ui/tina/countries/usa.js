@@ -9,6 +9,7 @@ import {
   DRAW,
   edible,
   INK,
+  INSIDE,
   k,
   lean,
   lerp,
@@ -69,7 +70,7 @@ DRAW.pizzaBox = (g) => {
 
 const GRAB = 1.35;
 const EAT = { from: 2.5, every: 0.95, count: 5 };
-const LENGTH = 66;
+const LENGTH = 66 + INSIDE;
 /** Tilt of the slice in the air: flat in the box, drooping when she holds it. */
 const tilt = (t) =>
   k(t, [
@@ -114,7 +115,7 @@ scene({
   len: 8.6,
   still: 3.1,
   init(r) {
-    r.slice = attach(r, 'pizzaSlice', 'h', { at: [178, 37.5] });
+    r.slice = attach(r, 'pizzaSlice', 'h', { at: [178, 37.5], layer: 'mid' });
     r.eat = edible(r, r.slice.g);
     const pose = body(GRAB);
     r.slice.r = -turnOf(worlds(pose), 'h');

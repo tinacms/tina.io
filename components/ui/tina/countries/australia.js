@@ -170,7 +170,7 @@ scene({
   still: 2.9,
   init(r) {
     // The two sprigs wait where her mouth and the koala's paw will reach.
-    r.mine = attach(r, 'gumSprig', 'h', { at: [178, 38] });
+    r.mine = attach(r, 'gumSprig', 'h', { at: [178, 38], layer: 'mid' });
     const pose = body(BITE);
     r.mine.r = 62 - turnOf(worlds(pose), 'h');
     const low = mouthAt(worlds(pose), pose);

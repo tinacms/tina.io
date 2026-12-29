@@ -100,7 +100,7 @@ scene({
   init(r) {
     attach(r, 'guitarStrap', 'body');
     r.guitar = attach(r, 'guitar', 'body', { at: [73, 154], r: -21, s: 1.02 });
-    attach(r, 'rose', 'j', { at: [178, 38], s: 1.1 });
+    attach(r, 'rose', 'j', { at: [178, 38], s: 1.1, layer: 'mid' });
     r.notes = [0, 1, 2, 3].map((i) => make(r.back, 'note', i % 2 === 0));
     r.puffs = [0, 1].map(() => line(r.front, 'M0 0', INK.shade, 3, 'stamp'));
   },

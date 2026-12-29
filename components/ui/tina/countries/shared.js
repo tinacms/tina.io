@@ -205,10 +205,12 @@ export function shoes(r, name) {
 }
 
 // ---------- food ----------
+/** How far behind her lips the bitten end is, so no gap shows at her mouth. */
+export const INSIDE = 7;
 /**
  * Makes a prop edible. The food lies along +x with her lips at x 0, and
- * `eat(n)` moves it in by n units: what is past her lips is gone, and the cut
- * end shows bite marks.
+ * `eat(n)` moves it in by n units: what is past her teeth is gone. Attach it
+ * on the `mid` layer, and eat its length plus `INSIDE` to finish it.
  */
 export function edible(r, g) {
   const id = uniqueId('bite');
@@ -234,14 +236,16 @@ export function edible(r, g) {
     [1, -4.5],
     [0, 4.5],
     [-1, 13],
-  ].map(([x, y]) => el('circle', { cx: x, cy: y, r: 0, fill: '#000' }, mask));
+  ].map(([x, y]) =>
+    el('circle', { cx: x - INSIDE, cy: y, r: 0, fill: '#000' }, mask),
+  );
   const food = el('g', {});
   food.append(...g.childNodes);
   const cut = el('g', { mask: `url(#${id})` }, g);
   cut.append(food);
   return (eaten) => {
     const bitten = eaten > 0.5;
-    left.setAttribute('x', bitten ? 0 : -300);
+    left.setAttribute('x', bitten ? -INSIDE : -300);
     for (const c of bites) {
       c.setAttribute('r', bitten ? 5.4 : 0);
     }

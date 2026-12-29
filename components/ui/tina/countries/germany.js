@@ -104,6 +104,7 @@ scene({
       at: [180, 38],
       args: ['pretzel'],
       s: 1.6,
+      layer: 'mid',
     });
     r.crumbs = [0, 1, 2, 3, 4].map(() => make(r.front, 'crumb', 'crumbTan'));
     r.bitePos = [m[0] - 4, m[1] + 2];

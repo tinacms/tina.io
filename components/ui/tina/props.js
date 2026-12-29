@@ -305,8 +305,9 @@ function layers(r) {
   if (!r.propBack) {
     r.propBack = el('g', { 'data-name': 'props behind' });
     r.g.prepend(r.propBack);
-    // between the far legs and the body: what the far feet wear
-    r.propMid = el('g', { 'data-name': 'props on the far legs' });
+    // between the far legs and the body: what the far feet wear, and what she
+    // holds in her mouth, so her near lip and cheek cover the end she grips
+    r.propMid = el('g', { 'data-name': 'props in the middle' });
     r.e2.before(r.propMid);
     r.propFront = el('g', { 'data-name': 'props in front' }, r.g);
     r.props = [];
@@ -329,7 +330,7 @@ function place(g, x, y, r = 0, sx = 1, sy = sx, opacity = 1) {
   g.style.display = opacity <= 0 ? 'none' : '';
 }
 // attach: a prop that follows a bone. o.at is the attach point in rest (logo) coordinates; o.r, o.s, o.x, o.y adjust it
-// each frame (set them on the returned handle). layer "front" (default), "mid" (over the far legs) or "back".
+// each frame (set them on the returned handle). layer "front" (default), "mid" (over the far legs, behind her face: for anything in her mouth) or "back".
 function attach(r, name, bone, o = {}) {
   layers(r);
   const g = make(
@@ -691,9 +692,17 @@ clip({
   shot: 2.2,
   init(r) {
     r.hat = attach(r, 'partyHat', 'h', { at: [152, 14], r: -14 });
-    r.blow = attach(r, 'blower', 'j', { at: [181, 38], r: 10 });
-    r.tube = attach(r, 'blowerTube', 'j', { at: [189, 38], r: 10 });
-    r.curl = attach(r, 'blowerCurl', 'j', { at: [189, 38], r: 10 });
+    r.blow = attach(r, 'blower', 'j', { at: [181, 38], r: 10, layer: 'mid' });
+    r.tube = attach(r, 'blowerTube', 'j', {
+      at: [189, 38],
+      r: 10,
+      layer: 'mid',
+    });
+    r.curl = attach(r, 'blowerCurl', 'j', {
+      at: [189, 38],
+      r: 10,
+      layer: 'mid',
+    });
     r.conf = Array.from({ length: 34 }, (_, i) =>
       make(i % 3 ? r.front : r.back, 'confetti', i),
     );

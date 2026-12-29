@@ -92,11 +92,10 @@ DRAW.skate = (g) => {
   line(g, 'M2-14L8-11M6-16L12-10', INK.white, 1.8, 'laces');
 };
 /** The stick: her teeth hold it GRIP units from the top, REACH from the heel of the blade. */
-const GRIP = 17;
+const GRIP = 4;
 const REACH = 150;
 DRAW.stick = (g) => {
   line(g, `M${-GRIP} 0L${REACH} 0`, INK.wood, 6.5, 'shaft');
-  line(g, `M${-GRIP} 0L${-GRIP + 12} 0`, INK.white, 7.5, 'tape');
   // the blade turns forward from the heel
   shape(
     g,
@@ -128,12 +127,12 @@ const stickAngle = (t) =>
   k(t, [
     [0, CONTACT + 1],
     [1.25, CONTACT + 1],
-    [2.02, 164],
-    [2.14, 165],
+    [2.02, 190],
+    [2.14, 191],
     [SHOT, CONTACT, 'in'],
     [2.6, 10, 'out'],
-    [2.9, -20, 'out'],
-    [4.5, -20],
+    [2.9, -10, 'out'],
+    [4.5, -10],
     [5.5, CONTACT + 1],
   ]);
 
@@ -200,7 +199,9 @@ scene({
       ),
     );
 
-    // the net: a red frame open to the left, seen from the side
+    // the net: a red frame open to the left, seen from the side. The puck is
+    // drawn first, so it ends up inside the mesh.
+    r.puck = make(r.back, 'puck');
     r.net = line(r.back, 'M0 0', INK.snow, 1.8, 'net');
     line(
       r.back,
@@ -221,15 +222,14 @@ scene({
     );
     box(r.back, 330, 90, 35, 7, 2, INK.snow, 'light base');
 
-    r.puck = make(r.front, 'puck');
     r.trail = [0, 1, 2].map(() => line(r.back, 'M0 0', INK.water, 3, 'speed'));
-    r.swoosh = line(r.front, 'M0 0', INK.water, 10, 'swing');
+    r.swoosh = line(r.back, 'M0 0', INK.water, 10, 'swing');
     r.spray = Array.from({ length: 8 }, () =>
       oval(r.front, 0, 0, 3.4, 3.4, INK.white, 'ice spray'),
     );
     attach(r, 'jersey', 'body');
     r.level = shoes(r, 'skate');
-    r.stick = attach(r, 'stick', 'h', { at: [178, 38] });
+    r.stick = attach(r, 'stick', 'h', { at: [178, 38], layer: 'mid' });
     attach(r, 'hockeyHelmet', 'h', { at: [152, 22], r: -4 });
     r.ears = hatEars(
       r,

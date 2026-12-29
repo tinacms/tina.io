@@ -163,11 +163,11 @@ scene({
     r.plate = make(r.back, 'spaghetti');
     place(r.plate, ...plate);
     r.from = [plate[0] - 24, plate[1] - 17];
-    r.edge = line(r.front, 'M0 0', PASTA_DARK, 7, 'noodle edge');
-    r.noodle = line(r.front, 'M0 0', PASTA, 4.6, 'noodle');
+    r.edge = line(r.back, 'M0 0', PASTA_DARK, 7, 'noodle edge');
+    r.noodle = line(r.back, 'M0 0', PASTA, 4.6, 'noodle');
     r.specks = Array.from({ length: 5 }, (_, i) =>
       oval(
-        r.front,
+        r.back,
         0,
         0,
         2.8 + (i % 3) * 0.7,
@@ -186,7 +186,7 @@ scene({
     // Sauce on her nose from the last whip, until she licks it off.
     r.dot.opacity = t > GONE + 0.02 && t < 7.7 ? 1 : 0;
     const W = sync(r, p);
-    const lips = world(W, p, 'h', 180, 37);
+    const lips = world(W, p, 'h', 177, 37);
     const seen = t >= GRAB && t < GONE;
     // It hangs almost to the floor, and gets shorter as she reels it in. Then
     // the loose end leaves the plate and whips up to her mouth.

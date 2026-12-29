@@ -25,6 +25,7 @@ import {
   shoes,
   sync,
   trace,
+  uniqueId,
   worlds,
 } from './shared';
 
@@ -96,6 +97,8 @@ const AT = (() => {
   };
 })();
 const LEAN = 1.2;
+/** The hole her nose goes into. */
+const HOLE = { rx: 6.5, ry: 9 };
 
 function body(t) {
   const returning = t >= AT.turn + 0.17;
@@ -161,17 +164,18 @@ scene({
     r.mill = make(r.back, 'windmill');
     place(r.mill, slope(top) + 17, top - 5, 0, 0.82);
     const wall = `M${slope(262)} 262L${slope(top)} ${top}L${slope(top) + 30} ${top}L${slope(top) + 44} 262Z`;
-    shape(r.back, wall, '#a9764a', 'dyke');
+    const bricks = el('g', { 'data-name': 'dyke' }, r.back);
+    shape(bricks, wall, '#a9764a', 'dyke');
     for (const [i, y] of [112, 134, 156, 178, 200, 222, 244].entries()) {
       line(
-        r.back,
+        bricks,
         `M${slope(y) + 1} ${y}L${slope(top) + 30 + (y - top) * 0.08} ${y}`,
         '#8a5c36',
         2.4,
         'course',
       );
       line(
-        r.back,
+        bricks,
         `M${slope(y) + (i % 2 ? 13 : 24)} ${y - 20}L${slope(y) + (i % 2 ? 13 : 24)} ${y - 2}`,
         '#8a5c36',
         2.4,
@@ -201,20 +205,34 @@ scene({
     r.sea = [slope(top) + 46, right - 5, top + 24];
     box(r.back, -68, GROUND - 1, slope(255) + 70, 8, 4, INK.green, 'grass');
     r.puddle = oval(r.back, 0, GROUND + 1, 40, 5, INK.water, 'puddle');
-    oval(r.back, ...r.hole, 5, 6.5, INK.dark, 'hole');
+    oval(r.back, ...r.hole, HOLE.rx, HOLE.ry, INK.dark, 'hole');
     line(
       r.back,
-      `M${r.hole[0] + 2} ${hy - 6}L${r.hole[0] + 7} ${hy - 17}L${r.hole[0] + 4} ${hy - 25}`,
+      `M${r.hole[0] + 2} ${hy - 9}L${r.hole[0] + 7} ${hy - 17}L${r.hole[0] + 4} ${hy - 25}`,
       INK.dark,
       2,
       'crack',
     );
     line(
       r.back,
-      `M${r.hole[0]} ${hy + 6}L${r.hole[0] + 4} ${hy + 17}`,
+      `M${r.hole[0]} ${hy + 9}L${r.hole[0] + 4} ${hy + 17}`,
       INK.dark,
       2,
       'crack',
+    );
+    // The wall beyond the hole is drawn again in front, so her nose goes in.
+    const id = uniqueId('hole');
+    const [ox, oy] = r.hole;
+    const { rx, ry } = HOLE;
+    el(
+      'path',
+      {
+        d: `M${ox} ${oy - 18}h26v36h-26v${ry - 18}a${rx} ${ry} 0 0 0 0 ${-2 * ry}Z`,
+      },
+      el('clipPath', { id }, el('defs', {}, r.svg)),
+    );
+    el('g', { 'clip-path': `url(#${id})` }, r.front).append(
+      bricks.cloneNode(true),
     );
     r.jet = line(r.back, 'M0 0', INK.water, 9, 'leak');
     r.jetLight = line(r.back, 'M0 0', INK.waterLight, 3, 'leak shine');

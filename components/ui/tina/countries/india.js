@@ -27,9 +27,9 @@ import {
 } from './shared';
 
 DRAW.cricketBat = (g) => {
-  // gripped at 0,0 with the handle's end behind her teeth; the blade runs along +x
-  box(g, -20, -3.4, 48, 6.8, 3.4, INK.blue, 'handle');
-  for (const x of [-12, -4, 4, 12]) {
+  // she grips the very end of the handle at 0,0, so nothing pokes out past her nose; the blade runs along +x
+  box(g, -5, -3.4, 33, 6.8, 3.4, INK.blue, 'handle');
+  for (const x of [4, 11, 18]) {
     line(g, `M${x}-3L${x + 3} 3`, INK.blueDark, 1.6, 'grip');
   }
   shape(
@@ -132,8 +132,8 @@ scene({
     box(r.back, -66, GROUND - 1, 432, 8, 4, '#c9a26a', 'pitch');
     box(r.back, 236, GROUND - 1, 5, 8, 0, INK.white, 'crease');
     place(make(r.back, 'wicket'), -38, GROUND);
-    r.swoosh = line(r.front, 'M0 0', INK.water, 12, 'swing');
-    r.bat = attach(r, 'cricketBat', 'h', { at: [178, 38] });
+    r.swoosh = line(r.back, 'M0 0', INK.water, 12, 'swing');
+    r.bat = attach(r, 'cricketBat', 'h', { at: [178, 38], layer: 'mid' });
     r.trail = [0, 1, 2].map(() => make(r.front, 'redBall'));
     r.ball = make(r.front, 'redBall');
     r.dust = [0, 1, 2].map(() => oval(r.front, 0, 0, 6, 4, '#e3c597', 'dust'));

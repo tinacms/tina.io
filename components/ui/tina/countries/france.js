@@ -9,8 +9,8 @@ import {
   EARS_IN,
   edible,
   GROUND,
-  hatEars,
   INK,
+  INSIDE,
   k,
   lean,
   line,
@@ -31,21 +31,21 @@ import {
 } from './shared';
 
 DRAW.frenchBeret = (g) => {
-  // origin at the middle of the band
+  // origin at the middle of the band; it takes the place of her ears
   shape(
     g,
-    'M-17-1C-36-5-34-23-13-25C4-29 27-23 26-11C26-4 18-1 14 0Z',
+    'M16 1C23-7 18-19 3-22C-14-25-36-17-36-3C-36 6-25 8-15 6Z',
     INK.blue,
     'beret',
   );
   shape(
     g,
-    'M-17-1C-27-3-32-9-30-14C-17-5 12-3 26-11C26-4 18-1 14 0Z',
+    'M16 1C19-3 19.6-7 18.4-11C8-4-12-1-35.6-7C-37 6-25 8-15 6Z',
     INK.blueDark,
     'beret shade',
   );
-  box(g, -17, -3, 32, 6, 3, INK.blueDark, 'beret band');
-  line(g, 'M-1-25L0-31', INK.blue, 3, 'beret stalk');
+  line(g, 'M-13 5C-4 4 5 2 12.500 .4', INK.blueDark, 5, 'beret band');
+  line(g, 'M-7-22L-9-28', INK.blue, 3.4, 'beret stalk');
 };
 DRAW.loaf = (g) => {
   // a baguette along +x, one end in her mouth
@@ -124,7 +124,7 @@ DRAW.bretonEnd = (g) => {
 
 const GRAB = 1.5;
 const EAT = { from: 3.1, every: 0.82, count: 7 };
-const LENGTH = 106;
+const LENGTH = 106 + INSIDE;
 const LEAN = 1.12;
 
 function body(t) {
@@ -168,7 +168,7 @@ scene({
   len: 10,
   still: 4,
   init(r) {
-    r.loaf = attach(r, 'loaf', 'h', { at: [178, 37.5] });
+    r.loaf = attach(r, 'loaf', 'h', { at: [178, 37.5], layer: 'mid' });
     r.eat = edible(r, r.loaf.g);
     const pose = body(GRAB);
     r.loaf.r = tilt(GRAB) - turnOf(worlds(pose), 'h');
@@ -204,11 +204,7 @@ scene({
     place(make(r.back, 'basket', 62, 28), ...third);
     r.end = attach(r, 'bretonEnd', 'neck', { at: [158, 102] });
     attach(r, 'breton', 'neck', { at: [147, 88], r: 4 });
-    attach(r, 'frenchBeret', 'h', { at: [152, 20], r: -4 });
-    r.ears = hatEars(r, [
-      [141, 2, -16],
-      [160, 1, 8],
-    ]);
+    attach(r, 'frenchBeret', 'h', { at: [152, 19], r: -4 });
     r.crumbs = [0, 1, 2, 3].map(() => make(r.front, 'crumb', 'crust'));
   },
   pose(t, r) {
@@ -220,12 +216,6 @@ scene({
     r.loaf.r = tilt(t) - turnOf(W, 'h');
     r.eat(bite.eaten * LENGTH);
     r.end.r = -turnOf(W, 'neck') - 4 + 6 * Math.sin((2 * Math.PI * t) / 2.5);
-    r.ears.forEach((ear, i) => {
-      ear.r =
-        ear.rest -
-        14 * bump(t, GRAB + 0.1 * i, GRAB + 0.4 + 0.1 * i) -
-        12 * bump(t, 8.9, 9.6);
-    });
     sync(r, p);
     const back = held ? pop((t - 9.3) / 0.45) : 1;
     r.waiting.setAttribute(
