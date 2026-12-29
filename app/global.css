@@ -296,6 +296,16 @@
      underline on the selected tab and a faint divider under the row. */
   --tab-indicator: var(--orange-500);
   --tab-divider: color-mix(in srgb, var(--white) 12%, transparent);
+  /* Charts (DATA in components/styles/data.ts). Orange is the point, blue is
+     what it's compared with; the pair passes for colour-blind readers and is
+     3:1 or more on white. Context is 1.5:1, so those marks always carry a
+     label. */
+  --data-lead: var(--orange-500);
+  --data-compare: var(--blue-600);
+  --data-context: var(--slate-300);
+  --data-rule: var(--slate-200);
+  /* A dark band across the page. Put ON_DARK on the text inside it. */
+  --band-night: var(--ink-900);
   /* Keyboard focus on every button and control; white on dark bands. */
   --focus-ring: var(--ink-900);
 

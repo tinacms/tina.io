@@ -121,6 +121,15 @@ Every piece of text uses one type role. Role names live in `components/styles/ty
 - **Tokens:** components name roles, `SURFACE.*` and `ON_DARK`, never colour tokens, palette shades or hex values. Primitives → semantic tokens → roles, each layer pointing only at the one before.
 - **No role fits:** add one to `styles/tailwind.css`, `typography.ts` and `typography.guide.ts`, then use it.
 
+## Charts
+
+Chart pieces live in `components/blocks-v2/wrapped/visuals/`, series colours in `components/styles/data.ts` (`DATA`), their classes in `styles/tailwind.css` and tokens (`--data-*`) in `app/global.css`.
+
+- **Colour:** `DATA.lead` (orange) is the point, `DATA.compare` (blue) is what it's compared with, `DATA.context` (slate) is everything else. Text never wears a series colour.
+- **Say the takeaway:** a chart's title is the sentence the reader should leave with, not a description of the axes.
+- **Say who is counted:** every chart names the people or sites behind it. Usage data counts people using Tina, never the Tina team's own work.
+- **Inline styles** are only for sizes and positions calculated from the data.
+
 ## Buttons
 
 Every button is one of three levels, all one size (#4964). Level names live in `components/styles/buttons.ts`, their specs (`btn`, `btn-primary`, `btn-secondary`, `btn-tertiary`, `icon-btn`) in `styles/tailwind.css`, colour tokens (`--button-*`) in `app/global.css`. Guidance and agreed exceptions are in `components/styles/buttons.guide.ts`, rendered at `/design`.

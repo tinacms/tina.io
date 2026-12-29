@@ -264,6 +264,24 @@ pre.prism-code.language-json {
   color: var(--on-surface-brand-solid);
 }
 
+/* Chart series (DATA in components/styles/data.ts). They set `color`, so a
+   mark paints itself with bg-current, fill-current or stroke-current. */
+@utility data-lead {
+  color: var(--data-lead);
+}
+@utility data-compare {
+  color: var(--data-compare);
+}
+@utility data-context {
+  color: var(--data-context);
+}
+@utility data-rule {
+  color: var(--data-rule);
+}
+@utility band-night {
+  background-color: var(--band-night);
+}
+
 /* ──────────────────────────────────────────────────────────────────────────
    ROLES — every text style on the site, defined once. Components use the
    constants in components/styles/typography.ts (PAGE_TITLE -> role-page-title)
@@ -294,6 +312,11 @@ pre.prism-code.language-json {
   /* @apply reorders utilities, so CARD_TITLE's ink can land after the
      gradient's transparent colour; the fill colour settles it. */
   -webkit-text-fill-color: transparent;
+}
+/* A single huge figure that is the point of a section, like “375,610” on the
+   Wrapped page. Ink, not orange: the chart beside it holds the colour. */
+@utility role-stat {
+  @apply font-ibm-plex font-semibold text-5xl sm:text-6xl xl:text-7xl leading-none tracking-tight text-strong;
 }
 /* 18px on phones so it stays a step below CARD_TITLE (20px there). */
 @utility role-sub-heading {

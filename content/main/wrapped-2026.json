@@ -1,0 +1,621 @@
+{
+  "seo": {
+    "title": "Tina Wrapped 2026: how people built with Tina this year",
+    "description": "Ten numbers from 2026 on how people build and edit websites with Tina: commits, countries, Astro, AI apps, hosting and more."
+  },
+  "blocks": [
+    {
+      "title": "Tina Wrapped 2026",
+      "opening": "Ten numbers that show how people built and edited websites with Tina this year.",
+      "whoCounted": "People using Tina: the developers and editors behind thousands of websites. These aren’t numbers about the Tina team, and our own sites are left out wherever we can identify them.",
+      "image": "/ai-llamas/Relax-Llama.png",
+      "_template": "wrappedHero"
+    },
+    {
+      "stat": "375,610",
+      "meaning": "content commits made with Tina in 2026",
+      "detail": "That’s one every 83 seconds, all year. A commit is one saved file, stored in the project’s own Git history.",
+      "visuals": [
+        {
+          "takeaway": "A normal day went from 740 commits in January to 1,334 in September",
+          "unit": "",
+          "columns": [
+            {
+              "label": "Jan",
+              "value": 740,
+              "highlight": true
+            },
+            {
+              "label": "Feb",
+              "value": 858,
+              "highlight": false
+            },
+            {
+              "label": "Mar",
+              "value": 895,
+              "highlight": false
+            },
+            {
+              "label": "Apr",
+              "value": 890,
+              "highlight": false
+            },
+            {
+              "label": "May",
+              "value": 917,
+              "highlight": false
+            },
+            {
+              "label": "Jun",
+              "value": 1044,
+              "highlight": false
+            },
+            {
+              "label": "Jul",
+              "value": 1180,
+              "highlight": false
+            },
+            {
+              "label": "Aug",
+              "value": 1040,
+              "highlight": false
+            },
+            {
+              "label": "Sep",
+              "value": 1334,
+              "highlight": true
+            },
+            {
+              "label": "Oct",
+              "value": 1283,
+              "highlight": false
+            },
+            {
+              "label": "Nov",
+              "value": 1212,
+              "highlight": false
+            },
+            {
+              "label": "Dec",
+              "value": 1051,
+              "highlight": false
+            }
+          ],
+          "_template": "columns"
+        }
+      ],
+      "whoCounted": "People saving content to their own projects through TinaCloud. These are not commits to Tina’s own code, and the Tina team’s projects are left out.",
+      "period": "Average commits per day in each month, 1 January to 28 December 2026.",
+      "band": "white",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "88%",
+      "meaning": "more commits this December than last December",
+      "detail": "More projects are active too, so this isn’t a few busy teams.",
+      "visuals": [
+        {
+          "takeaway": "The same 28 days, one year apart",
+          "unit": "",
+          "beforeName": "December 2025",
+          "afterName": "December 2026",
+          "separateScales": true,
+          "rows": [
+            {
+              "label": "Commits",
+              "before": 15621,
+              "after": 29417,
+              "highlight": true
+            },
+            {
+              "label": "Projects that committed",
+              "before": 738,
+              "after": 1279,
+              "highlight": true
+            }
+          ],
+          "_template": "beforeAfter"
+        }
+      ],
+      "whoCounted": "People saving content to their own projects through TinaCloud. These are not commits to Tina’s own code, and the Tina team’s projects are left out.",
+      "period": "1 to 28 December in each year.",
+      "band": "seafoam",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "136",
+      "meaning": "countries where someone edited a live Tina site",
+      "detail": "From New York to Berlin to Bengaluru, people changed their own websites all over the world.",
+      "visuals": [
+        {
+          "takeaway": "Nearly 1 in 4 editors is in the United States. No other country has more than 7%",
+          "unit": "%",
+          "places": [
+            {
+              "country": "United States",
+              "city": "New York",
+              "value": 23,
+              "latitude": 40.71,
+              "longitude": -74.01
+            },
+            {
+              "country": "Germany",
+              "city": "Berlin",
+              "value": 7,
+              "latitude": 52.52,
+              "longitude": 13.4
+            },
+            {
+              "country": "United Kingdom",
+              "city": "London",
+              "value": 7,
+              "latitude": 51.51,
+              "longitude": -0.13
+            },
+            {
+              "country": "France",
+              "city": "Paris",
+              "value": 5,
+              "latitude": 48.86,
+              "longitude": 2.35
+            },
+            {
+              "country": "India",
+              "city": "Bengaluru",
+              "value": 4,
+              "latitude": 12.97,
+              "longitude": 77.59
+            },
+            {
+              "country": "Spain",
+              "city": "Madrid",
+              "value": 4,
+              "latitude": 40.42,
+              "longitude": -3.7
+            },
+            {
+              "country": "Netherlands",
+              "city": "Amsterdam",
+              "value": 3,
+              "latitude": 52.37,
+              "longitude": 4.9
+            },
+            {
+              "country": "Australia",
+              "city": "Melbourne",
+              "value": 3,
+              "latitude": -37.81,
+              "longitude": 144.96
+            },
+            {
+              "country": "Canada",
+              "city": "Toronto",
+              "value": 3,
+              "latitude": 43.65,
+              "longitude": -79.38
+            },
+            {
+              "country": "Italy",
+              "city": "Milan",
+              "value": 2,
+              "latitude": 45.46,
+              "longitude": 9.19
+            }
+          ],
+          "_template": "globe"
+        }
+      ],
+      "whoCounted": "People who saved a change on a live site built with Tina. The Tina team’s own sites are left out. The list shows the ten countries with the most editors.",
+      "period": "9 March to 28 December 2026.",
+      "band": "night",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "66%",
+      "meaning": "of editors work in English",
+      "detail": "The other third work in 38 more languages, led by German, Spanish and French.",
+      "visuals": [
+        {
+          "takeaway": "Out of every 100 editors",
+          "groups": [
+            {
+              "label": "work in English",
+              "value": 66,
+              "colour": "compare",
+              "icon": "dot"
+            },
+            {
+              "label": "work in another language",
+              "value": 34,
+              "colour": "lead",
+              "icon": "dot"
+            }
+          ],
+          "_template": "outOfHundred"
+        },
+        {
+          "takeaway": "The biggest languages after English, as a share of all editors",
+          "unit": "%",
+          "ranks": [
+            {
+              "label": "German",
+              "value": 7
+            },
+            {
+              "label": "Spanish",
+              "value": 5
+            },
+            {
+              "label": "French",
+              "value": 4
+            },
+            {
+              "label": "Chinese",
+              "value": 2
+            },
+            {
+              "label": "Dutch",
+              "value": 2
+            },
+            {
+              "label": "Portuguese",
+              "value": 2
+            }
+          ],
+          "_template": "ranking"
+        }
+      ],
+      "whoCounted": "People who saved a change on a live site built with Tina. The Tina team’s own sites are left out. Language is the one their browser is set to.",
+      "period": "9 March to 28 December 2026.",
+      "band": "white",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "28%",
+      "meaning": "of developers running Tina locally now open it in an AI app",
+      "detail": "In March it was 2%. The apps are Antigravity, Claude, Codex, Cursor and Windsurf.",
+      "visuals": [
+        {
+          "takeaway": "From 2% of developers to 28% in nine months",
+          "unit": "%",
+          "leadName": "Opened in an AI app",
+          "points": [
+            {
+              "label": "Mar",
+              "value": 2
+            },
+            {
+              "label": "Apr",
+              "value": 3
+            },
+            {
+              "label": "May",
+              "value": 6
+            },
+            {
+              "label": "Jun",
+              "value": 5
+            },
+            {
+              "label": "Jul",
+              "value": 11
+            },
+            {
+              "label": "Aug",
+              "value": 12
+            },
+            {
+              "label": "Sep",
+              "value": 18
+            },
+            {
+              "label": "Oct",
+              "value": 23
+            },
+            {
+              "label": "Nov",
+              "value": 24
+            },
+            {
+              "label": "Dec",
+              "value": 28
+            }
+          ],
+          "_template": "trend"
+        }
+      ],
+      "whoCounted": "Everyone who opened Tina on their own computer. We can’t separate out the Tina team here, so a few of our own developers may be included.",
+      "period": "March to 28 December 2026.",
+      "band": "seafoam",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "73%",
+      "meaning": "of new Tina projects now start with Astro",
+      "detail": "In January it was 17%. Astro is a framework for building fast, content-heavy websites.",
+      "visuals": [
+        {
+          "takeaway": "Astro passed Next.js in July, a month before we made it the default",
+          "unit": "%",
+          "leadName": "Astro",
+          "compareName": "Next.js",
+          "points": [
+            {
+              "label": "Jan",
+              "value": 17,
+              "compareValue": 72
+            },
+            {
+              "label": "Feb",
+              "value": 24,
+              "compareValue": 60
+            },
+            {
+              "label": "Mar",
+              "value": 26,
+              "compareValue": 61
+            },
+            {
+              "label": "Apr",
+              "value": 26,
+              "compareValue": 61
+            },
+            {
+              "label": "May",
+              "value": 28,
+              "compareValue": 57
+            },
+            {
+              "label": "Jun",
+              "value": 44,
+              "compareValue": 44
+            },
+            {
+              "label": "Jul",
+              "value": 48,
+              "compareValue": 44
+            },
+            {
+              "label": "Aug",
+              "value": 65,
+              "compareValue": 28
+            },
+            {
+              "label": "Sep",
+              "value": 64,
+              "compareValue": 24
+            },
+            {
+              "label": "Oct",
+              "value": 67,
+              "compareValue": 19
+            },
+            {
+              "label": "Nov",
+              "value": 66,
+              "compareValue": 26
+            },
+            {
+              "label": "Dec",
+              "value": 73,
+              "compareValue": 17
+            }
+          ],
+          "events": [
+            {
+              "at": "Jul",
+              "text": "Astro passes Next.js"
+            },
+            {
+              "at": "Aug",
+              "text": "Astro becomes our default"
+            }
+          ],
+          "_template": "trend"
+        }
+      ],
+      "whoCounted": "People creating a new project with create-tina-app. Our automated test runs are left out.",
+      "period": "Share of each month’s new projects, 1 January to 28 December 2026.",
+      "band": "white",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "34%",
+      "meaning": "of sites on a hosting platform’s address are on Cloudflare",
+      "detail": "That’s up from 23% in the first half of the year. Vercel still leads, but the gap has closed from 31 points to 10.",
+      "visuals": [
+        {
+          "takeaway": "Cloudflare gained 11 points while Vercel lost 10",
+          "unit": "%",
+          "beforeName": "January to June",
+          "afterName": "July to December",
+          "rows": [
+            {
+              "label": "Vercel",
+              "before": 54,
+              "after": 44
+            },
+            {
+              "label": "Cloudflare",
+              "before": 23,
+              "after": 34,
+              "highlight": true
+            },
+            {
+              "label": "Netlify",
+              "before": 18,
+              "after": 17
+            },
+            {
+              "label": "Others",
+              "before": 6,
+              "after": 5
+            }
+          ],
+          "_template": "beforeAfter"
+        }
+      ],
+      "whoCounted": "Live Tina sites on an address like vercel.app or pages.dev. Sites on their own domain aren’t counted, because we can’t see where they’re hosted. The Tina team’s own sites are left out.",
+      "period": "9 March to 28 December 2026.",
+      "band": "night",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "86%",
+      "meaning": "of live Tina sites run on TinaCloud",
+      "detail": "Another 12% host the backend themselves. Tina is open source, so you can do either.",
+      "visuals": [
+        {
+          "takeaway": "Out of every 100 live sites",
+          "groups": [
+            {
+              "label": "run on TinaCloud",
+              "value": 86,
+              "colour": "lead",
+              "icon": "dot"
+            },
+            {
+              "label": "host it themselves",
+              "value": 12,
+              "colour": "compare",
+              "icon": "dot"
+            },
+            {
+              "label": "use another setup",
+              "value": 2,
+              "colour": "context",
+              "icon": "dot"
+            }
+          ],
+          "_template": "outOfHundred"
+        }
+      ],
+      "whoCounted": "Live sites where someone saved a change this year. Previews and the Tina team’s own sites are left out.",
+      "period": "9 March to 28 December 2026.",
+      "band": "white",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "5 in 6",
+      "meaning": "edits happen Monday to Friday",
+      "detail": "Tuesday is the busiest day, and 2 pm is the busiest hour.",
+      "visuals": [
+        {
+          "takeaway": "A weekday gets about twice as many edits as a weekend day",
+          "unit": "%",
+          "columns": [
+            {
+              "label": "Mon",
+              "value": 16,
+              "highlight": true
+            },
+            {
+              "label": "Tue",
+              "value": 18,
+              "highlight": true
+            },
+            {
+              "label": "Wed",
+              "value": 17,
+              "highlight": true
+            },
+            {
+              "label": "Thu",
+              "value": 17,
+              "highlight": true
+            },
+            {
+              "label": "Fri",
+              "value": 15,
+              "highlight": true
+            },
+            {
+              "label": "Sat",
+              "value": 8,
+              "highlight": false
+            },
+            {
+              "label": "Sun",
+              "value": 9,
+              "highlight": false
+            }
+          ],
+          "_template": "columns"
+        }
+      ],
+      "whoCounted": "People who saved a change on a live site built with Tina. The Tina team’s own sites are left out.",
+      "period": "Share of the week’s edits, in each editor’s own time zone, 9 March to 28 December 2026.",
+      "band": "seafoam",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "94%",
+      "meaning": "of editors use a desktop",
+      "detail": "Only 6% edit from a phone.",
+      "visuals": [
+        {
+          "takeaway": "Out of every 100 editors",
+          "groups": [
+            {
+              "label": "on a desktop",
+              "value": 94,
+              "colour": "compare",
+              "icon": "desktop"
+            },
+            {
+              "label": "on a phone",
+              "value": 6,
+              "colour": "lead",
+              "icon": "phone"
+            }
+          ],
+          "_template": "outOfHundred"
+        }
+      ],
+      "whoCounted": "People who saved a change on a live site built with Tina. The Tina team’s own sites are left out.",
+      "period": "9 March to 28 December 2026.",
+      "band": "white",
+      "_template": "wrappedStat"
+    },
+    {
+      "title": "How we counted",
+      "notes": [
+        {
+          "term": "Who is in the numbers",
+          "meaning": "People using Tina on their own projects. We leave out the Tina team’s sites, our public demo and automated tests wherever we can identify them."
+        },
+        {
+          "term": "What an editor is",
+          "meaning": "One browser that saved a change. Someone who uses two browsers counts twice."
+        },
+        {
+          "term": "What a commit is",
+          "meaning": "One file saved through TinaCloud. Projects that host their own backend aren’t in the commit numbers."
+        },
+        {
+          "term": "What a live site is",
+          "meaning": "A site on a public address where someone saved a change with Tina."
+        },
+        {
+          "term": "Where people are",
+          "meaning": "Country and city come from an estimate based on the internet connection."
+        },
+        {
+          "term": "When it starts",
+          "meaning": "Commits cover the whole year. Editor numbers start on 9 March 2026, when we began recording them."
+        },
+        {
+          "term": "What the AI number means",
+          "meaning": "It shows that Tina was opened inside an AI app. It doesn’t show whether AI wrote the content."
+        },
+        {
+          "term": "Rounding",
+          "meaning": "Percentages are rounded to whole numbers."
+        }
+      ],
+      "linkText": "How to turn off Tina’s anonymous usage statistics",
+      "linkUrl": "https://tina.io/docs/reference/config",
+      "_template": "wrappedMethod"
+    }
+  ]
+}

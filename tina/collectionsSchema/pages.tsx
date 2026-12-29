@@ -40,6 +40,7 @@ import { textAndMediaColumnsComponentTemplate } from '../../components/blocks/Te
 import { tinaBannerTemplate } from '../../components/blocks/TinaBanner/TinaBanner.template';
 import { tripleBoxTemplate } from '../../components/blocks/TripleBox/TripleBox.template';
 import { versionsTemplate } from '../../components/blocks/Versions/Versions.template';
+import { wrappedTemplates } from '../../components/blocks-v2/wrapped/wrapped.template';
 import { DocsEditLinks } from '../customTinaFormFields/docsEditLinks';
 import { blockSettings } from './sharedFields/blockSettings';
 import { seoInformation } from './sharedFields/seoInformation';
@@ -99,6 +100,7 @@ const templates = [
   tripleBoxTemplate as Template,
   professionalServicesTemplate as Template,
   versionsTemplate as Template,
+  ...wrappedTemplates,
 ].map((template) => {
   const updatedTemplate = template;
   if (updatedTemplate.fields) {
