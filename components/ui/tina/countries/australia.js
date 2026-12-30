@@ -8,7 +8,7 @@ import {
   DRAW,
   EARS_IN,
   el,
-  hatEars,
+  hatEar,
   INK,
   k,
   lean,
@@ -110,19 +110,12 @@ DRAW.koalaHead = (g) => {
   );
   shape(
     g,
-    'M-6 2C-4-4 13-5 18-1C14 4 8 5 2 5C-1 5-4 4-6 2Z',
-    FUR_LIGHT,
-    'koala chin',
-  );
-  shape(
-    g,
     'M4-21C9-23 14-20 14-13C14-6 11-4 8.5-4C5-4 3-8 3-13C3-17 3-20 4-21Z',
     INK.black,
     'koala nose',
   );
   oval(g, -4, -17, 2.5, 2.9, INK.black, 'koala eye');
   oval(g, 18, -18, 2.1, 2.7, INK.black, 'koala eye');
-  g.jaw = line(g, 'M4 0C7 2 10 2 13 0', INK.black, 1.8, 'koala mouth');
 };
 
 const BITE = 1.6;
@@ -235,15 +228,9 @@ scene({
     r.lunch = make(r.arms, 'gumSprig');
     r.arm = line(r.arms, 'M0 0', FUR, 11, 'koala arm');
     r.paw = oval(r.arms, 0, 0, 6.6, 6, FUR_DARK, 'koala paw');
+    const far = hatEar(r, [160, 6, 14], 0.95);
     attach(r, 'bushHat', 'h', { at: [152, 14], r: -5 });
-    r.ears = hatEars(
-      r,
-      [
-        [133, 6, -30],
-        [172, 3, 28],
-      ],
-      0.95,
-    );
+    r.ears = [hatEar(r, [139, 11, -12], 0.95), far];
   },
   pose(t, r) {
     const p = body(t);
@@ -275,10 +262,6 @@ scene({
         [7.4, 4],
       ]) +
       4 * bite;
-    r.head.g.jaw.setAttribute(
-      'd',
-      `M4 0C7 ${2 + 4 * bite} 10 ${2 + 4 * bite} 13 0`,
-    );
     sync(r, p);
 
     // Its arm and leg wrap round the front of her neck, so they're drawn from pose to pose.

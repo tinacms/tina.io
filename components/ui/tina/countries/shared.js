@@ -145,16 +145,16 @@ export function transformAt(pose, handle) {
 }
 
 // ---------- what she wears ----------
-/** Folds her own ears flat, so a hat fits. Pair it with `hatEars`. */
+/** Folds her own ears flat, so a hat fits. Pair it with `hatEar`. */
 export const EARS_IN = { e: { sx: 0.4, sy: 0.1, ox: 150, oy: 21 } };
-/** Two ears that stand up through a hat. Each has its own turn, `r`. */
-export function hatEars(r, spots, size = 1) {
-  return spots.map(([x, y, turn], i) => {
-    const ear = attach(r, 'hatEar', 'h', { at: [x, y], r: turn, s: size });
-    ear.rest = turn;
-    ear.first = i === 0;
-    return ear;
-  });
+/**
+ * An ear that stands up through a hat, at `[x, y, turn]`. Her far ear is
+ * attached before the hat, so the crown hides most of it, and her near ear after.
+ */
+export function hatEar(r, [x, y, turn], size = 1) {
+  const ear = attach(r, 'hatEar', 'h', { at: [x, y], r: turn, s: size });
+  ear.rest = turn;
+  return ear;
 }
 DRAW.hatEar = (g) => {
   oval(g, 0, 0, 7, 2.6, INK.black, 'slit in the hat');

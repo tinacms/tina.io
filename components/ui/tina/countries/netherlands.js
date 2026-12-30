@@ -93,10 +93,13 @@ const AT = (() => {
     turn,
     back: turn + 0.35,
     home,
-    end: home + 0.7,
+    end: home + 1.2,
   };
 })();
 const LEAN = 1.2;
+/** Her nose shuts the hole just as it goes in. Water takes FALL seconds to reach the ground. */
+const CUT = AT.plug - 0.07;
+const FALL = 0.5;
 /** The hole her nose goes into. */
 const HOLE = { rx: 6.5, ry: 9 };
 
@@ -144,7 +147,7 @@ function body(t) {
 scene({
   id: 'dyke',
   title: 'Nose in the dyke',
-  text: 'In painted clogs, she spots a leak in the dyke, walks over and plugs it with her nose. The water stops, so she pulls her nose out and walks home.',
+  text: 'In painted clogs, she spots a leak in the dyke, walks over and plugs it with her nose. The last of the water falls to the ground and soaks in, so she pulls her nose out and walks home.',
   len: AT.end,
   still: AT.plug + 1,
   init(r) {
@@ -265,59 +268,62 @@ scene({
       );
     });
 
-    // The leak: running at the start, cut off by her nose, dry when she takes it out, back once she's home.
-    const force =
-      t < AT.plug
-        ? 1
-        : k(t, [
-            [AT.plug, 1],
-            [AT.plug + 0.12, 0],
-            [AT.home + 0.1, 0],
-            [AT.end, 1, 'out'],
-          ]);
+    // Water that has left the hole keeps falling. Her nose cuts it off at the
+    // source, so the end of the stream drops to the ground after the rest.
+    // Once she's home it breaks out again, and its front falls the same way.
     const [hx, hy] = r.hole;
-    const reach = 58 * force;
-    const arc = (u) => [hx - 2 - reach * u, hy + (GROUND - hy) * u * u];
-    // It splashes off her face just before she seals it.
-    const face = t < AT.home ? clamp((t - (AT.plug - 0.3)) / 0.3) : 0;
-    const seen = lerp(1, 0.12, face);
+    const again = AT.home + 0.25;
+    const tail = t < again ? clamp((t - CUT) / FALL) : 0;
+    const tip = t < again ? 1 : clamp((t - again) / FALL);
+    const running = tail < 1 && tip > 0;
+    const arc = (u) => [hx - 2 - 58 * u, hy + (GROUND - hy) * u * u];
     const pulse = 1 + 0.12 * Math.sin((2 * Math.PI * 30 * t) / AT.end);
     r.jet.setAttribute(
       'd',
-      trace((u) => arc(u * seen)),
+      trace((u) => arc(lerp(tail, tip, u))),
     );
     r.jetLight.setAttribute(
       'd',
       trace((u) => {
-        const [x, y] = arc(u * seen * 0.96);
+        const [x, y] = arc(lerp(tail, tip, 0.03 + u * 0.93));
         return [x + 1, y - 1.5];
       }),
     );
-    r.jet.style.strokeWidth = 9 * force * pulse;
-    r.jetLight.style.strokeWidth = 3 * force;
-    r.jet.style.opacity = r.jetLight.style.opacity = force > 0.03 ? 1 : 0;
+    r.jet.style.strokeWidth = 9 * pulse * (1 - 0.35 * tail);
+    r.jetLight.style.strokeWidth = 3 * (1 - 0.35 * tail);
+    r.jet.style.opacity = r.jetLight.style.opacity = running ? 1 : 0;
+
+    // The puddle spreads while it leaks, then soaks into the ground.
     const pool = k(t, [
-      [0, 1],
-      [AT.plug, 1.1],
-      [AT.turn, 0.45],
-      [AT.home, 0.3],
-      [AT.end, 1],
+      [0, 0.8],
+      [CUT + FALL, 1.1],
+      [AT.turn + 0.6, 0, 'io'],
+      [again + FALL * 0.9, 0],
+      [AT.end, 0.8, 'out'],
     ]);
     r.puddle.setAttribute('cx', hx - 58);
     r.puddle.setAttribute('rx', 44 * pool);
+    r.puddle.setAttribute('ry', 5 * clamp(pool * 2));
 
+    const landing = tip === 1 && tail < 1;
     r.drops.forEach((drop, i) => {
       const u = mod((t * 24) / AT.end + i / 9, 1);
-      const spray = i % 3 === 0 && face > 0;
-      const from = spray ? [hx - 6, hy] : [hx - reach, GROUND - 2];
-      const a = spray ? 200 + i * 23 : 215 + ((i * 47) % 110);
-      const speed = spray ? 46 : 26;
-      drop.setAttribute('cx', from[0] + Math.cos(a * RAD) * speed * u);
+      if (i % 3 === 0) {
+        // the last few drops fall after the end of the stream
+        const at = (t - CUT - 0.05 - i * 0.025) / FALL;
+        const [x, y] = arc(clamp(at));
+        drop.setAttribute('cx', x + (i - 3) * 0.8);
+        drop.setAttribute('cy', y);
+        drop.style.opacity = at > 0 && at < 1 && t < again ? 1 : 0;
+        return;
+      }
+      const a = 215 + ((i * 47) % 110);
+      drop.setAttribute('cx', hx - 60 + Math.cos(a * RAD) * 26 * u);
       drop.setAttribute(
         'cy',
-        from[1] + Math.sin(a * RAD) * speed * u + 34 * u * u,
+        GROUND - 2 + Math.sin(a * RAD) * 26 * u + 34 * u * u,
       );
-      drop.style.opacity = force > 0.4 && (spray || face < 0.5) ? 1 - u : 0;
+      drop.style.opacity = landing ? 1 - u : 0;
     });
     return p;
   },
