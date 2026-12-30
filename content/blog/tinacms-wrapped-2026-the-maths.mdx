@@ -1,8 +1,8 @@
 ---
 seo:
-  title: "TinaCMS Wrapped 2026: the maths | TinaCMS Blog"
+  title: "TinaCMS Wrapped 2026"
   description: 'Where every number in TinaCMS Wrapped 2026 comes from, who we counted, what we can''t see, and how long a llama is.'
-title: 'TinaCMS Wrapped 2026: the maths'
+title: 'TinaCMS Wrapped 2026'
 date: '2026-12-30T00:00:00.000Z'
 last_edited: '2026-12-30T00:00:00.000Z'
 author: The TinaCMS Team
@@ -10,7 +10,7 @@ prev: content/blog/2026-11-month-to-date.mdx
 next: ''
 ---
 
-[TinaCMS Wrapped 2026](/wrapped-2026) has ten numbers about how people used TinaCMS this year, and five about llamas. This post shows how we got them, including the parts that make them look less impressive.
+[TinaCMS Wrapped 2026](/wrapped-2026) covers ten stats about how people used TinaCMS this year, and five about llamas. This post shows how we put it all together.
 
 ## Who's in the numbers
 
@@ -27,9 +27,9 @@ The ten numbers have two sources. Commits come from TinaCloud, and everything el
 
 We only started recording saves in the editor on 9 March, so anything below about editors or live sites is missing the first ten weeks of the year.
 
-We use three words in a fairly strict way. A commit is what TinaCloud makes in your Git repository each time someone saves a file. An editor is one browser that saved a change, which makes someone who edits on a laptop and a phone two editors, and someone who clears their cookies every morning a small crowd. A live site is a public address where someone saved a change, so previews and `localhost` don't count.
+We use three words in a fairly strict way. A `commit` is what TinaCloud makes in your Git repository each time someone saves a file. An `editor` is one browser that saved a change, which makes someone who edits on a laptop and a phone two `editors`, and someone who clears their cookies every morning a small crowd. A `live site` is a public address where someone saved a change, so previews and localhost don't count.
 
-Percentages are rounded to whole numbers, so some sets of them add up to 99 or 101.
+Percentages are rounded to whole numbers, so some sets add up to 99 or 101.
 
 ## The ten numbers
 
@@ -200,42 +200,45 @@ By the clock, about 6 in 10 saves happen between 9 am and 5 pm, and 2 pm is the 
 
 Browsers say what sort of device they're on. 94% of editors were on a desktop or laptop and 6% were on a phone. (TinaCMS works on a phone, and 6% of you have checked.) An iPad usually tells websites it's a Mac, so a few of those are hiding in the 94%.
 
-## The llama maths
-
-Most of these have real sources, and we say so where we guessed.
+## The llama math
 
 ### 1,276 llamas of code
 
 The [TinaCMS repository](https://github.com/tinacms/tinacms) has 361,652 lines of JavaScript, TypeScript and CSS in its packages. Printed at six lines to the inch, that's 1,531 metres of paper. A llama is about [1.2 metres from head to tail](https://animaldiversity.org/accounts/Lama_glama/), and 1,531 ÷ 1.2 = 1,276.
 
-Llama length is contested. Other sources go up to 2 metres, and at that length the codebase is only 765 llamas long. We went with the zoologists, who also happen to give us the bigger number.
+Llama length is highly contested. Other sources go up to 2 metres, and at that length the codebase is only 765 llamas long. We went with the zoologists, who also happen to give us the bigger number.
 
 ### 62 shaved llamas
 
-48 people had a commit in the TinaCMS repository this year, and it seems polite to make each of them a winter coat. We think a coat takes about 4.5 lb of wool, which is a guess based on three yards of heavy cloth. A llama gives [2 to 5 lb of fleece](https://teagasc.ie/rural-economy/rural-development/diversification/llamas/) and we used 3.5 lb, the middle of that range. That makes 48 × 4.5 ÷ 3.5 = 62 llamas, all of them now cold.
+48 people had a commit in the TinaCMS repository this year, and it seems like the least we could do to make each of them a winter coat. We think a coat takes about 4.5 lb of wool, which is a guess based on three yards of heavy cloth. A llama gives [2 to 5 lb of fleece](https://teagasc.ie/rural-economy/rural-development/diversification/llamas/) and we used 3.5 lb, the middle of that range. That makes 48 × 4.5 ÷ 3.5 = 62 llamas, all of them now cold.
 
 ### 107 installs per llama
 
-The [`tinacms` package](https://www.npmjs.com/package/tinacms) was downloaded [3,180,842 times from npm](https://api.npmjs.org/downloads/point/2026-01-01:2026-12-28/tinacms) between 1 January and 28 December. That isn't three million people, because npm counts build servers too, and a build server will happily install the same package forty times before lunch.
+The [`tinacms` package](https://www.npmjs.com/package/tinacms) was downloaded [3,180,842 times from npm](https://api.npmjs.org/downloads/point/2026-01-01:2026-12-28/tinacms) between 1 January and 28 December. That (unfortunately) isn't three million people, because `npm` counts build servers too, and a build server will happily install the same package forty times before lunch.
 
-The United States had [29,705 llamas](https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1,_Chapter_1_US/st99_1_032_034.pdf) at the last Census of Agriculture, in 2022. To match the downloads, every one of them would have to run `npm install` 107 times.
+The United States had [29,705 llamas](https://www.ers.usda.gov/data-products/charts-of-note/109977) at the last Census of Agriculture, in 2022. To match the downloads, every one of them would have to run `npm install` 107 times.
 
-We owe most of this one to the decline of the American llama. The USDA says their numbers [fell 76% between 2007 and 2022](https://www.ers.usda.gov/data-products/charts-of-note/109977), and with the 2007 herd it would only be 26 installs each.
+This stat also highlights the decline of the American llama. The USDA says their numbers [fell 76% between 2007 and 2022](https://www.ers.usda.gov/data-products/charts-of-note/109977), and with the 2007 herd it would only be 26 installs each. 
 
 ### 939 acres of lunch
 
-Each llama in the big "375,610" on the Wrapped page is 100 commits, which makes 3,756 llamas. An acre of good pasture feeds [about four of them](https://extension.rutgers.edu/fs917), so they need 939 acres. Central Park in New York has [843](https://www.centralparknyc.org/about).
+Each llama in the big "375,610" on the Wrapped page is 100 commits, which makes 3,756 llamas. An acre of good pasture feeds [about four of them](https://extension.rutgers.edu/fs917), which means they would need 939 acres. New York's Central Park is only [843](https://www.centralparknyc.org/about) acres, so we're going to need a lot of grass.
 
 ### 624 to 1
 
-A llama is pregnant for [about 350 days](https://extension.rutgers.edu/fs917). The 350 days ending on 28 December start on 13 January, and in that time 624 pull requests were merged into the TinaCMS repository, 35 of them opened by a robot that updates our dependencies. A llama makes one llama. In fairness, hers doesn't need a follow-up fix.
+A llama pregnancy lasts for [about 350 days](https://extension.rutgers.edu/fs917). In the last 350 days, 624 pull requests were merged into the TinaCMS repository. A mama llama only makes one llama at a time (and hers doesn't need any follow-up fixes - shout out to mama llamas.)
 
 ## What we can't see
 
-If you host the backend yourself, your commits never pass through TinaCloud, so the real total is higher than 375,610. We also can't count anyone who turned usage statistics off, which is fair enough. If you'd like to join them, set `telemetry: 'disabled'` in your [TinaCMS config](/docs/reference/config), and [here's what we collect](/telemetry) if you want to read that first.
+If you host the backend yourself, your commits never pass through TinaCloud, so the real total is much higher than 375,610. We also can't count anyone who turned usage statistics off, for obvious reasons. [Here's what we collect](/telemetry) if you'd like to contribute to the development of the project and next year's Wrapped, by the way.
 
-We don't know what you wrote, either. We count saves, and your content is between you and your Git history.
+We also don't know what you wrote. We count saves - your content is between you and your Git history.
 
-The last three days of the year are missing because we stopped at 28 December. Somebody had to draw the llamas.
+For 2026, we cut off data a few days early to get this article out, but starting next year, we'll have a full 365-day analysis. We'll also have cool new llama stats.
 
-If a number looks wrong to you, [start a discussion on GitHub](https://github.com/tinacms/tinacms/discussions) and tell us. We'll check it, and if you're right we'll fix the page.
+If any number looks wrong to you, [start a discussion on GitHub](https://github.com/tinacms/tinacms/discussions) and tell us. We'll check it, and work on a fix.
+
+## Wrapping up
+
+That's all for 2026. It's been a great year, and we're looking forward to big things in 2027. Thanks again for being a part of the herd. See you next year!
+
