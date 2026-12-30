@@ -165,7 +165,7 @@ export const ROLE_GROUPS: RoleGroup[] = [
   {
     title: 'Links',
     intro:
-      'LINK, TITLE_LINK and SUBTLE_LINK go on top of a role and keep its size, e.g. BODY_SMALL + LINK.',
+      'LINK, TITLE_LINK and SUBTLE_LINK go on top of a role and keep its size, e.g. BODY_SMALL + LINK. Inline and standalone underlined links turn orange over 200ms on hover and keep a 1px underline.',
     roles: [
       {
         name: 'LINK',

@@ -166,6 +166,7 @@ pre.prism-code.language-json {
   --text-label: var(--text-on-dark-label);
   --text-link: var(--text-on-dark);
   --text-link-hover: var(--text-on-dark);
+  --nav-link-hover: var(--text-on-dark);
   /* Buttons inside follow the band: Primary goes white, Tertiary a white
      outline, focus rings white. */
   --button-primary-from: var(--button-on-dark-fill);
@@ -762,7 +763,7 @@ pre.prism-code.language-json {
   @apply font-ibm-plex-medium font-medium text-sm leading-normal tracking-widest uppercase text-label;
 }
 @utility role-eyebrow-link {
-  @apply font-ibm-plex-medium font-medium text-sm leading-normal tracking-widest uppercase text-link underline decoration-1 underline-offset-4 transition-colors hover:text-link-hover hover:decoration-2;
+  @apply font-ibm-plex-medium font-medium text-sm leading-normal tracking-widest uppercase text-link underline decoration-1 underline-offset-4 transition-colors duration-200 motion-reduce:transition-none hover:text-link-hover;
 }
 @utility role-label {
   @apply font-sans font-medium text-sm leading-5 tracking-normal normal-case text-strong;
@@ -800,11 +801,11 @@ pre.prism-code.language-json {
 /* Navigation. The nav switches to the slide-out menu below xl, where items
    are a step larger for tapping. */
 @utility role-nav-link {
-  @apply font-sans font-medium text-lg xl:text-base leading-normal tracking-normal normal-case transition-colors hover:text-link-hover;
+  @apply font-sans font-medium text-lg xl:text-base leading-normal tracking-normal normal-case transition-colors hover:text-(--nav-link-hover);
   color: var(--nav-link-ink);
 }
 @utility role-nav-menu-link {
-  @apply font-sans font-medium text-lg xl:text-base leading-normal tracking-normal normal-case text-body transition-colors hover:text-link-hover;
+  @apply font-sans font-medium text-lg xl:text-base leading-normal tracking-normal normal-case text-body transition-colors hover:text-(--nav-link-hover);
 }
 @utility role-footer-link {
   @apply font-ibm-plex font-semibold text-base leading-normal tracking-wide uppercase text-strong;
@@ -825,7 +826,7 @@ pre.prism-code.language-json {
    it and only adds colour and underline. LINK, TITLE_LINK and SUBTLE_LINK
    are the only classes, besides layout, that may sit next to a role. */
 @utility link {
-  @apply text-link underline decoration-1 underline-offset-3 transition-colors hover:text-link-hover hover:decoration-2;
+  @apply text-link underline decoration-1 underline-offset-3 transition-colors duration-200 motion-reduce:transition-none hover:text-link-hover;
 }
 
 /* A heading that is a link, like a post title in a list. It keeps its role

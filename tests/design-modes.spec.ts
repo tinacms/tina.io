@@ -896,3 +896,36 @@ test.describe('map', () => {
     await context.close();
   });
 });
+
+for (const mode of MODES) {
+  test(`underlined links fade to orange without thickening in ${mode}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openDesign(page);
+    await chooseMode(page, mode);
+    const orange = await modeRoot(page).evaluate((root, mode) => {
+      const token = mode === 'light' ? '--orange-700' : '--orange-400';
+      const hex = getComputedStyle(root).getPropertyValue(token).trim();
+      return hex
+        .match(/[a-f0-9]{2}/gi)
+        .map((pair) => parseInt(pair, 16))
+        .join(', ');
+    }, mode);
+    const links = [
+      page.locator('#typography-links a.link').first(),
+      page.locator('#text-links a.arrow-link').first(),
+    ];
+    for (const link of links) {
+      await expect(link).toHaveCSS('text-decoration-thickness', '1px');
+      await link.hover();
+      await expect(link).toHaveCSS('transition-duration', '0.2s');
+      await expect(link).toHaveCSS('color', `rgb(${orange})`);
+      await expect(link).toHaveCSS('text-decoration-thickness', '1px');
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const link of links) {
+      await expect(link).toHaveCSS('transition-property', 'none');
+    }
+  });
+}
