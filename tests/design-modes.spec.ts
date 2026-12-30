@@ -289,6 +289,38 @@ for (const mode of MODES) {
   }
 }
 
+test('guide headings link to their existing section or group', async ({
+  page,
+}) => {
+  await openDesign(page);
+  const headings = page.locator('main section[id] :is(h2, h3)');
+  const missing = await headings.evaluateAll((items) =>
+    items
+      .filter((heading) => {
+        const target = heading.closest('[id]');
+        return !target || heading.querySelector('a')?.hash !== `#${target.id}`;
+      })
+      .map((heading) => heading.textContent),
+  );
+  expect(missing).toEqual([]);
+
+  const link = page.locator('#text-links h3 a');
+  await expect(link).toHaveAccessibleName('Standalone links');
+  await link.hover();
+  await expect(link.locator('svg')).toHaveCSS('opacity', '1');
+  await page.mouse.move(0, 0);
+  await expect(link.locator('svg')).toHaveCSS('opacity', '0');
+  await page.locator('#text-links a.arrow-link').first().focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(link).toBeFocused();
+  await expect(link.locator('svg')).toHaveCSS('opacity', '1');
+  await link.press('Enter');
+  await expect(page).toHaveURL(/#text-links$/);
+  await expect(
+    indexLocator(page).locator('[aria-current="location"]'),
+  ).toHaveText('Links');
+});
+
 test('surface names fit their column when the table and sidebar appear', async ({
   page,
 }) => {
@@ -307,7 +339,7 @@ test('surface names fit their column when the table and sidebar appear', async (
   }
 });
 
-// Every section and group has its own id, the slug of its own title.
+// Section and group ids stay unique even when their titles change.
 test('no DOM id repeats on /design', async ({ page }) => {
   await openDesign(page);
   const repeated = await page.evaluate(() => {

@@ -1,10 +1,6 @@
 import type { ReactNode } from 'react';
-import {
-  BODY,
-  EYEBROW,
-  LINE,
-  SECTION_TITLE,
-} from '@/component/styles/typography';
+import { BODY, EYEBROW, LINE } from '@/component/styles/typography';
+import { GuideHeading } from './GuideHeading';
 import { SectionOpener } from './SectionOpener';
 
 export type SectionProps = {
@@ -42,7 +38,7 @@ export const Section = ({
   >
     <div>
       {label && <p className={`${EYEBROW} mb-3`}>{label}</p>}
-      <h2 className={SECTION_TITLE}>{title}</h2>
+      <GuideHeading as="h2" id={id} title={title} />
       <p className={`${BODY} mt-3 max-w-3xl`}>{intro}</p>
       <SectionOpener id={id} />
     </div>

@@ -468,8 +468,8 @@ export default function StyleGuidePage() {
           <Section id={LINKS.id} title={LINKS.title} intro={LINKS.intro}>
             <Group
               id="text-links"
-              title="Text links"
-              intro="TextLink for a standalone “Read more →”: SLUB in the link color, underlined, always ending in the short arrow. No other arrow or icon. Inside a card that is itself the link, use as=&quot;span&quot;. Links inside a sentence are LINK."
+              title="Standalone links"
+              intro="Use TextLink for a standalone link like “Read more →”. It includes an underline and a short arrow. If the entire card is clickable, use as=&quot;span&quot;. For a link within a sentence, use LINK."
             >
               <TextLink href="#text-links">Read more</TextLink>
             </Group>
