@@ -138,6 +138,7 @@ TinaCMS Wrapped (`/wrapped-2026`) tells each stat with its own scene. Scenes liv
 - **Other companies:** show their logo with `BrandLogo` (`components/ui/BrandLogo.tsx`), not their name in our type. Use the official file, saved in `public/svg/logos/brands/`.
 - **Finished without motion:** the server render and `prefers-reduced-motion` show the end of the animation. Read `useMotionAllowed` (`utils/useMotionAllowed.ts`), never the media query: it follows the system setting and the page's Pause animations button (`MotionControl`). In CSS use `moving:` and `still:`, not `motion-safe:` and `motion-reduce:`. Anything a tour shows by moving needs `StepButtons` or a list as well, so nobody misses it.
 - **Inline styles** are only for sizes, positions and progress calculated from the data or the scroll.
+- **Charts in a post:** use the `BarChart` and `LineChart` embeds (`components/tinaMarkdownComponents/charts/`), which editors fill in from the blog editor. They're plain and don't move. Give each one a title that says what it shows, and add who is counted if the text beside it doesn't. Don't repeat the same numbers in a table: a line chart, or a bar chart with table-only numbers, already has “Show the numbers”.
 - **Next year:** copy `content/main/wrapped-2026.json`, change the numbers in the TinaCMS editor, write a new article for the maths, and run `wrapped.test.ts`. It checks that every headline matches what its scene draws.
 
 ## Animated Tina

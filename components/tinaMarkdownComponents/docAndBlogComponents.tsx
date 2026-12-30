@@ -37,6 +37,13 @@ const PricingComparison = dynamic(() =>
   import('./pricingComparison').then((module) => module.PricingComparison),
 );
 
+const BarChart = dynamic(() =>
+  import('./charts/BarChart').then((module) => module.BarChart),
+);
+const LineChart = dynamic(() =>
+  import('./charts/LineChart').then((module) => module.LineChart),
+);
+
 // Dynamic import for Mermaid - reduces initial bundle by ~150KB
 const MermaidElement = dynamic(() => import('./mermaid'), {
   ssr: false,
@@ -89,6 +96,8 @@ export const docAndBlogComponents: Components<{
   Diagram: { alt: string; src: string };
   WideImage: { alt: string; src: string };
   PricingComparison: React.ComponentProps<typeof PricingComparison>;
+  BarChart: React.ComponentProps<typeof BarChart>;
+  LineChart: React.ComponentProps<typeof LineChart>;
   // biome-ignore lint/complexity/noBannedTypes: <TODO>
   CustomFieldComponentDemo: {};
   Button: { link: string; label: string };
@@ -667,6 +676,8 @@ export const docAndBlogComponents: Components<{
     />
   ),
   PricingComparison: (props) => <PricingComparison {...props} />,
+  BarChart: (props) => <BarChart {...props} />,
+  LineChart: (props) => <LineChart {...props} />,
   WideImage: ({ alt, src }) => (
     <img
       alt={alt}

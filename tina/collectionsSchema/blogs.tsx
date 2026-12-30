@@ -1,3 +1,7 @@
+import {
+  barChartTemplate,
+  lineChartTemplate,
+} from '../../components/tinaMarkdownComponents/charts/charts.template';
 import { pricingComparisonTemplate } from '../../components/tinaMarkdownComponents/pricingComparison.template';
 import { seoInformation } from './sharedFields/seoInformation';
 
@@ -85,6 +89,8 @@ export const blogsCollection = {
       },
       templates: [
         pricingComparisonTemplate,
+        barChartTemplate,
+        lineChartTemplate,
         {
           name: 'UpdateCallout',
           label: 'Update Callout',
