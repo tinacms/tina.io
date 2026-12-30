@@ -213,9 +213,9 @@ const liftOff: Template = {
   label: '100 sites, in the cloud or on the ground',
   fields: [
     number('up', 'In the cloud'),
-    text('upLabel', 'In the cloud, label'),
     number('down', 'On the ground', 'Both have to add up to 100.'),
-    text('downLabel', 'On the ground, label'),
+    text('downLabel', 'On the ground, label', 'Follows the number.'),
+    text('downNote', 'On the ground, second line'),
   ],
 };
 
@@ -253,11 +253,17 @@ const week: Template = {
 
 const toScale: Template = {
   name: 'toScale',
-  label: 'A desktop and a phone, drawn to scale',
+  label: 'A desktop and a phone to scale, then a closer look at the phone',
   fields: [
     number('desktop', 'Desktop'),
     number('phone', 'Phone', 'With the desktop it has to add up to 100.'),
-    text('phoneLabel', 'Phone label'),
+    text('phoneLabel', 'Phone label', 'Follows the number.'),
+    text('phoneNote', 'Phone, second line'),
+    text(
+      'notification',
+      'Notification',
+      'Drops down on the phone once it’s up close.',
+    ),
   ],
 };
 

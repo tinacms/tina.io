@@ -157,8 +157,9 @@ const Host = ({
               style={{ opacity: arrived }}
             >
               <span className={LABEL}>
-                {after < before ? 'Down' : 'Up'} {Math.abs(after - before)}{' '}
-                points
+                <span aria-hidden="true">{after < before ? '⬇️' : '⬆️'}</span>{' '}
+                {after < before ? 'down' : 'up'}{' '}
+                {formatValue(Math.abs(after - before), unit)}
               </span>
             </motion.span>
           )}

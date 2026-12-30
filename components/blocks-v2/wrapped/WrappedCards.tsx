@@ -261,7 +261,7 @@ const TradingCard = ({
             {card.linkUrl && (
               <a
                 href={card.linkUrl}
-                className={`${CAPTION} ${LINK}`}
+                className={`${CAPTION} ${LINK} inline-block py-1`}
                 data-tina-field={tinaField(card, 'linkText')}
               >
                 {card.linkText}

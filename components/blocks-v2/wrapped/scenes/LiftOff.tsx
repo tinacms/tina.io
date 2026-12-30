@@ -1,8 +1,9 @@
 import { tinaField } from 'tinacms/dist/react';
 import { BAND, DATA } from '@/component/styles/data';
-import { CARD_TITLE, LABEL } from '@/component/styles/typography';
+import { BODY, CARD_TITLE } from '@/component/styles/typography';
 import { TinaClip } from '@/component/ui/tina/TinaClip';
 import { cn } from '@/lib/utils';
+import { formatValue } from '../format';
 import { skySpots } from '../geometry';
 import { seeded } from '../herd/formations';
 import { useReveal } from '../motion/useReveal';
@@ -59,27 +60,39 @@ export const LiftOff = ({ stat, data }: SceneProps<LiftOffData>) => {
               </li>
             ))}
           </ul>
-          <div className="relative flex flex-col items-center gap-3">
-            <SceneHeading data={stat} />
-            <p
-              className="flex items-center gap-2"
-              data-tina-field={tinaField(data as never, 'upLabel')}
-            >
-              <Site colour={DATA.lead} small />
-              <span className={LABEL}>
-                {up} {data.upLabel}
-              </span>
-            </p>
-          </div>
+          <SceneHeading
+            data={stat}
+            className="relative md:max-w-sm lg:max-w-none"
+          />
         </div>
         <div className={cn(BAND.ground, 'relative w-full')}>
           <div className="mx-auto flex max-w-[80rem] flex-wrap items-end justify-center gap-x-16 gap-y-8 px-4 pb-10 pt-6">
-            <Grounded
-              count={down}
-              label={data.downLabel}
-              colour={DATA.compare}
-              field={tinaField(data as never, 'downLabel')}
-            />
+            <div className="flex flex-col items-center gap-3 text-center">
+              <ul
+                aria-hidden="true"
+                className="flex max-w-lg flex-wrap justify-center gap-2"
+              >
+                {Array.from({ length: down }, (_, i) => `grounded-${i}`).map(
+                  (id) => (
+                    <li key={id}>
+                      <Site colour={DATA.compare} />
+                    </li>
+                  ),
+                )}
+              </ul>
+              <p
+                className={CARD_TITLE}
+                data-tina-field={tinaField(data as never, 'downLabel')}
+              >
+                {formatValue(down, '%')} {data.downLabel}
+              </p>
+              <p
+                className={BODY}
+                data-tina-field={tinaField(data as never, 'downNote')}
+              >
+                {data.downNote}
+              </p>
+            </div>
             <TinaClip
               clip="wave"
               className="h-40 w-36 md:-mt-24 lg:h-52 lg:w-48"
@@ -92,54 +105,13 @@ export const LiftOff = ({ stat, data }: SceneProps<LiftOffData>) => {
   );
 };
 
-const Grounded = ({
-  count,
-  label,
-  colour,
-  field,
-}: {
-  count: number;
-  label?: string;
-  colour: string;
-  field?: string;
-}) => (
-  <div className="flex flex-col items-center gap-3" data-tina-field={field}>
-    <ul
-      aria-hidden="true"
-      className="flex max-w-lg flex-wrap justify-center gap-2"
-    >
-      {Array.from({ length: count }, (_, i) => `${label}-${i}`).map((id) => (
-        <li key={id}>
-          <Site colour={colour} />
-        </li>
-      ))}
-    </ul>
-    <p className={CARD_TITLE}>
-      {count} {label}
-    </p>
-  </div>
-);
-
 /** A website: a little browser window. */
-const Site = ({
-  colour,
-  small = false,
-}: {
-  colour: string;
-  small?: boolean;
-}) => (
-  <span
-    className={cn(
-      'block overflow-hidden rounded-md bg-white shadow-md',
-      small ? 'h-5 w-7' : 'h-7 w-9 md:h-11 md:w-16',
-    )}
-  >
+const Site = ({ colour }: { colour: string }) => (
+  <span className="block h-7 w-9 overflow-hidden rounded-md bg-white shadow-md md:h-11 md:w-16">
     <span className={cn(colour, 'block h-1/3 w-full bg-current')} />
-    {!small && (
-      <span className="hidden flex-col gap-1 p-1.5 md:flex">
-        <span className="block h-1 w-3/4 rounded bg-slate-300" />
-        <span className="block h-1 w-1/2 rounded bg-slate-200" />
-      </span>
-    )}
+    <span className="hidden flex-col gap-1 p-1.5 md:flex">
+      <span className="block h-1 w-3/4 rounded bg-slate-300" />
+      <span className="block h-1 w-1/2 rounded bg-slate-200" />
+    </span>
   </span>
 );

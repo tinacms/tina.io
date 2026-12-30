@@ -17,7 +17,7 @@ export const NumbersTable = ({
 }) => (
   <details className="w-full">
     <summary
-      className={`${FOCUS_RING} mx-auto w-fit cursor-pointer list-none rounded`}
+      className={`${FOCUS_RING} mx-auto w-fit cursor-pointer list-none rounded px-2 py-1`}
     >
       <span className={`${CAPTION} ${LINK}`}>Show the numbers</span>
     </summary>

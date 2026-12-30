@@ -326,8 +326,8 @@
   --band-ground: var(--seafoam-400);
   --band-dawn-from: var(--orange-50);
   --band-dawn-to: var(--orange-200);
-  --daylight-night: var(--blue-900);
-  --daylight-dawn: var(--blue-200);
+  --daylight-night: var(--blue-200);
+  --daylight-dawn: var(--blue-100);
   --daylight-noon: var(--blue-50);
   /* Keyboard focus on every button and control; white on dark bands. */
   --focus-ring: var(--ink-900);
@@ -416,6 +416,10 @@
 html {
   min-width: 380px;
   width: 100%;
+}
+/* Pages with pinned scenes (TinaCMS Wrapped) fit narrower phones too. */
+html:has(.pin-track) {
+  min-width: 0;
 }
 
 .section {

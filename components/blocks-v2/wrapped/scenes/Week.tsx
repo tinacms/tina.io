@@ -1,6 +1,8 @@
 import {
+  animate,
   type MotionValue,
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useTransform,
 } from 'framer-motion';
@@ -10,12 +12,12 @@ import { BAND, DATA } from '@/component/styles/data';
 import {
   CAPTION,
   LABEL,
-  ON_DARK,
   SUB_HEADING,
   SURFACE,
 } from '@/component/styles/typography';
 import { TinaClip } from '@/component/ui/tina/TinaClip';
 import { cn } from '@/lib/utils';
+import { useMotionAllowed } from '@/utils/useMotionAllowed';
 import { formatHour, formatValue, parseNumbers } from '../format';
 import { usePlayed } from '../motion/usePlayed';
 import { useReveal } from '../motion/useReveal';
@@ -27,6 +29,8 @@ const HOURS = 24;
 const SWEEP_SECONDS = 5;
 /** How far the busiest hour rises, in rows. Over 1 overlaps the day above. */
 const RISE = 1.9;
+/** How the line follows the pointer. */
+const GLIDE = { type: 'spring', stiffness: 260, damping: 34 } as const;
 const CLOCK = [3, 6, 9, 12, 15, 18, 21];
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
@@ -47,10 +51,37 @@ export const Week = ({ stat, data }: SceneProps<WeekData>) => {
     sum(days.map((day) => day.values[hour] ?? 0)),
   );
   const peak = byHour.indexOf(Math.max(...byHour));
+  /** Where the line rests, and where it is now, in % of the day. */
+  const rest = ((peak + 0.5) / HOURS) * 100;
+  const at = useMotionValue(rest);
+  const pillShift = useTransform(at, (value) => `${-value}%`);
+  const across = useTransform(at, (value) => `${value}%`);
   const [hour, setHour] = useState(peak);
-  useMotionValueEvent(swept, 'change', (value) =>
-    setHour(value >= 1 ? peak : Math.min(HOURS - 1, Math.floor(value * HOURS))),
+  const [isResting, setIsResting] = useState(true);
+  const moving = useMotionAllowed();
+
+  const glideTo = (target: number) => {
+    if (moving) {
+      animate(at, target, GLIDE);
+    } else {
+      at.set(target);
+    }
+  };
+  useMotionValueEvent(at, 'change', (value) =>
+    setHour(
+      Math.min(HOURS - 1, Math.max(0, Math.floor((value / 100) * HOURS))),
+    ),
   );
+  // The line rides the edge that uncovers the week, then glides to the peak.
+  useMotionValueEvent(swept, 'change', (value) => {
+    setIsResting(value >= 1);
+    if (value >= 1) {
+      glideTo(rest);
+    } else {
+      at.stop();
+      at.set(value * 100);
+    }
+  });
   const uncovered = useTransform(
     swept,
     (value) => `inset(-100% ${(1 - value) * 100}% 0% 0%)`,
@@ -59,33 +90,42 @@ export const Week = ({ stat, data }: SceneProps<WeekData>) => {
   const readHour = (event: PointerEvent) => {
     const box = plot.current?.getBoundingClientRect();
     if (box && swept.get() >= 1) {
-      const across = (event.clientX - box.left) / box.width;
-      setHour(Math.min(HOURS - 1, Math.max(0, Math.floor(across * HOURS))));
+      const share = (event.clientX - box.left) / box.width;
+      setIsResting(false);
+      glideTo(Math.min(1, Math.max(0, share)) * 100);
+    }
+  };
+  const letGo = () => {
+    if (swept.get() >= 1) {
+      setIsResting(true);
+      glideTo(rest);
     }
   };
 
   return (
-    <section className="relative w-full overflow-hidden pt-16 lg:pt-24">
+    <section
+      className={cn(
+        BAND.daylight,
+        'relative w-full overflow-hidden pt-16 lg:pt-24',
+      )}
+    >
       <div className="mx-auto flex max-w-[80rem] flex-col items-center justify-center gap-6 px-4 pb-10 md:flex-row md:gap-16">
         <SceneHeading data={stat} />
         <TinaClip clip="weekend" className="h-48 w-52 lg:h-72 lg:w-80" />
       </div>
-      <figure
-        className={cn(
-          BAND.daylight,
-          'relative w-full pb-4 pt-44 md:pt-36 xl:pt-28',
-        )}
-      >
+      <figure className="flex w-full flex-col gap-24 md:gap-32">
         <figcaption
-          className={`${SUB_HEADING} absolute inset-x-0 top-6 mx-auto w-1/2 text-center`}
+          className={`${SUB_HEADING} px-4 text-center`}
           data-tina-field={tinaField(data as never, 'takeaway')}
         >
           {data.takeaway}
         </figcaption>
         <div
           ref={ref}
+          className="touch-pan-y"
+          onPointerDown={readHour}
           onPointerMove={readHour}
-          onPointerLeave={() => swept.get() >= 1 && setHour(peak)}
+          onPointerLeave={letGo}
         >
           <div ref={plot} className="relative">
             {days.map((day) => (
@@ -97,36 +137,41 @@ export const Week = ({ stat, data }: SceneProps<WeekData>) => {
                 uncovered={uncovered}
               />
             ))}
-            <div
-              className="pointer-events-none absolute -top-6 bottom-0 border-l-2 border-slate-900 transition-[left] duration-150"
-              style={{ left: `${((hour + 0.5) / HOURS) * 100}%` }}
+            <motion.div
+              className="pointer-events-none absolute inset-x-0 -top-12 bottom-0 md:-top-20"
+              style={{ x: across }}
             >
               <span
-                className={`${SURFACE.brandSolid} absolute bottom-full left-0 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1`}
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 -translate-x-1/2 border-l-2 border-slate-900"
+              />
+              <motion.span
+                className={`${SURFACE.brandSolid} absolute bottom-full left-0 min-w-20 whitespace-nowrap rounded-full px-3 py-1 text-center`}
+                style={{ x: pillShift }}
               >
                 <span className={LABEL}>
-                  {hour === peak && 'Busiest hour: '}
-                  {formatHour(hour)}
+                  {isResting
+                    ? `Busiest hour: ${formatHour(peak)}`
+                    : formatHour(hour)}
                 </span>
-              </span>
-            </div>
+              </motion.span>
+            </motion.div>
           </div>
-        </div>
-        <div className="relative h-8" aria-hidden="true">
-          {CLOCK.map((time) => (
-            <span
-              key={time}
-              className={cn(
-                CAPTION,
-                'absolute top-2 -translate-x-1/2 whitespace-nowrap',
-                (time < 7 || time >= 18) && ON_DARK,
-                time % 6 !== 0 && 'hidden sm:block',
-              )}
-              style={{ left: `${(time / HOURS) * 100}%` }}
-            >
-              {time === 12 ? 'Noon' : formatHour(time)}
-            </span>
-          ))}
+          <div className="relative h-8" aria-hidden="true">
+            {CLOCK.map((time) => (
+              <span
+                key={time}
+                className={cn(
+                  CAPTION,
+                  'absolute top-2 -translate-x-1/2 whitespace-nowrap',
+                  time % 6 !== 0 && 'hidden sm:block',
+                )}
+                style={{ left: `${(time / HOURS) * 100}%` }}
+              >
+                {time === 12 ? 'Noon' : formatHour(time)}
+              </span>
+            ))}
+          </div>
         </div>
       </figure>
       <SceneFootnote
@@ -193,9 +238,7 @@ const Ridge = ({
           vectorEffect="non-scaling-stroke"
         />
       </motion.svg>
-      <span
-        className={`${ON_DARK} absolute bottom-6 left-3 flex gap-2 md:bottom-9 md:left-10`}
-      >
+      <span className="absolute bottom-6 left-3 flex gap-2 md:bottom-9 md:left-10">
         <span className={LABEL}>{day.label}</span>
         <span className={LABEL}>{formatValue(share, '%')}</span>
       </span>

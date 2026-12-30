@@ -76,9 +76,9 @@ export type BeforeAfterData = {
 
 export type LiftOffData = {
   up?: number;
-  upLabel?: string;
   down?: number;
   downLabel?: string;
+  downNote?: string;
 };
 
 export type WeekData = {
@@ -90,6 +90,8 @@ export type ToScaleData = {
   desktop?: number;
   phone?: number;
   phoneLabel?: string;
+  phoneNote?: string;
+  notification?: string;
 };
 
 export type SceneProps<T> = { stat: PageBlocksWrappedStat; data: T };

@@ -138,7 +138,7 @@ export const Crossover = ({ stat, data }: SceneProps<CrossoverData>) => {
                       style={{ left: `${x(index)}%` }}
                       data-tina-field={tinaField(event as never, 'text')}
                     >
-                      <span className={`${LABEL} hidden md:inline`}>
+                      <span className={`${LABEL} hidden lg:inline`}>
                         {event.text}
                       </span>
                     </div>

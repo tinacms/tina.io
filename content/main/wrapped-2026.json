@@ -508,15 +508,14 @@
     {
       "stat": "86%",
       "meaning": "of live TinaCMS sites run on TinaCloud",
-      "detail": "The other 14% host their own backend. TinaCMS is open source, so you can too.",
       "whoCounted": "Live sites where someone saved a change this year. Previews and our own sites don’t count.",
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
           "up": 86,
-          "upLabel": "run on TinaCloud",
           "down": 14,
-          "downLabel": "are self-hosted",
+          "downLabel": "self-host their TinaCMS backends",
+          "downNote": "TinaCMS is open source, so you can too.",
           "_template": "liftOff"
         }
       ],
@@ -578,14 +577,15 @@
     {
       "stat": "94%",
       "meaning": "of editors use a desktop",
-      "detail": "The rest were on a train.",
       "whoCounted": "People who saved a change on a live TinaCMS site.",
       "period": "9 March to 28 December 2026.",
       "scene": [
         {
           "desktop": 94,
           "phone": 6,
-          "phoneLabel": "6% edit from a phone",
+          "phoneLabel": "edit on their phones",
+          "phoneNote": "They’re probably on the train.",
+          "notification": "This is your stop!",
           "_template": "toScale"
         }
       ],
