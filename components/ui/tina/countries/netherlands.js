@@ -203,7 +203,7 @@ scene({
     }
     r.waves = [0, 1].map(() => line(r.back, 'M0 0', INK.waterLight, 3, 'wave'));
     r.sea = [slope(top) + 46, right - 5, top + 24];
-    box(r.back, -68, GROUND - 1, slope(255) + 70, 8, 4, INK.green, 'grass');
+    box(r.back, -98, GROUND - 1, slope(255) + 100, 8, 4, INK.green, 'grass');
     r.puddle = oval(r.back, 0, GROUND + 1, 40, 5, INK.water, 'puddle');
     oval(r.back, ...r.hole, HOLE.rx, HOLE.ry, INK.dark, 'hole');
     line(

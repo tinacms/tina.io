@@ -154,12 +154,12 @@ scene({
     const pose = body(GRAB);
     const [x, y] = mouthAt(worlds(pose), pose);
     const plate = [x + 27, y + 24];
-    const width = 152;
-    const middle = x + 58;
+    const width = 142;
+    const middle = x + 52;
     const top = plate[1] + 3;
     table(r.back, middle, top, width);
     place(make(r.back, 'tablecloth', width - 6), middle, top + 1);
-    place(make(r.back, 'wine'), x + 107, top + 1, 0, 1.12);
+    place(make(r.back, 'wine'), x + 102, top + 1, 0, 1.12);
     r.plate = make(r.back, 'spaghetti');
     place(r.plate, ...plate);
     r.from = [plate[0] - 24, plate[1] - 17];
