@@ -618,7 +618,7 @@
               "value": "1,276"
             }
           ],
-          "linkText": "The full maths",
+          "linkText": "The full math",
           "linkUrl": "/blog/tinacms-wrapped-2026#1276-llamas-of-code"
         },
         {
@@ -643,7 +643,7 @@
               "value": "62"
             }
           ],
-          "linkText": "The full maths",
+          "linkText": "The full math",
           "linkUrl": "/blog/tinacms-wrapped-2026#62-shaved-llamas"
         },
         {
@@ -664,7 +664,7 @@
               "value": "107"
             }
           ],
-          "linkText": "The full maths",
+          "linkText": "The full math",
           "linkUrl": "/blog/tinacms-wrapped-2026#107-installs-per-llama"
         },
         {
@@ -689,7 +689,7 @@
               "value": "939 acres"
             }
           ],
-          "linkText": "The full maths",
+          "linkText": "The full math",
           "linkUrl": "/blog/tinacms-wrapped-2026#939-acres-of-lunch"
         },
         {
@@ -714,14 +714,14 @@
               "value": "1"
             }
           ],
-          "linkText": "The full maths",
+          "linkText": "The full math",
           "linkUrl": "/blog/tinacms-wrapped-2026#624-to-1"
         }
       ],
       "_template": "wrappedCards"
     },
     {
-      "title": "The maths",
+      "title": "The math",
       "text": "Who’s in the numbers, who isn’t, what we can’t see, and a citation for the length of a llama. It’s all in one article.",
       "linkText": "Read more",
       "linkUrl": "/blog/tinacms-wrapped-2026",
