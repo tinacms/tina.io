@@ -329,6 +329,7 @@ type TextColour = {
   swatch: string;
   usedBy: RoleName[];
   useFor: string;
+  gradientStops?: { token: string; position: string }[];
 };
 
 /** Default text colors shown in the guide map and section opener. */
@@ -343,7 +344,12 @@ export const TEXT_COLOURS: TextColour[] = [
       'HEADING_HIGHLIGHT',
     ],
     useFor:
-      'The orange gradient. Page titles, plus the recommended pricing plan as the one agreed exception. HEADING_HIGHLIGHT puts it on one highlighted heading word.',
+      'The orange gradient used for page titles, highlighted heading words and the recommended pricing plan.',
+    gradientStops: [
+      { token: '--text-heading-highlight', position: '0%' },
+      { token: '--text-heading-start', position: '45%' },
+      { token: '--text-heading-end', position: '100%' },
+    ],
   },
   {
     token: '--text-strong',

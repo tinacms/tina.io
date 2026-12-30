@@ -178,12 +178,30 @@ export default function StyleGuidePage() {
                     />
                     {c.token}
                   </p>,
-                  <p key="used" className={CODE}>
+                  <p key="used" className={`${CODE} wrap-anywhere md:min-w-36`}>
                     {c.usedBy.join(', ')}
                   </p>,
-                  <p key="use" className={`${BODY_SMALL} wrap-anywhere`}>
-                    {c.useFor}
-                  </p>,
+                  <div
+                    key="use"
+                    className={`${BODY_SMALL} wrap-anywhere md:min-w-48`}
+                  >
+                    <p>{c.useFor}</p>
+                    {c.gradientStops && (
+                      <>
+                        <p className="mt-3">
+                          The <code className={CODE}>*</code> represents the
+                          three gradient stops:
+                        </p>
+                        <ul className="mt-1 list-disc pl-5">
+                          {c.gradientStops.map(({ token, position }) => (
+                            <li key={token}>
+                              <code className={CODE}>{token}</code> ({position})
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>,
                 ],
               }))}
             />
