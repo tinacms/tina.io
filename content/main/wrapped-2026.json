@@ -721,11 +721,45 @@
       "_template": "wrappedCards"
     },
     {
-      "title": "The math",
-      "text": "Who’s in the numbers, who isn’t, what we can’t see, and a citation for the length of a llama. It’s all in one article.",
-      "linkText": "Read more",
+      "opening": "Thanks for all",
+      "totals": [
+        {
+          "value": 375610,
+          "what": "commits",
+          "shape": "llama"
+        },
+        {
+          "value": 7213,
+          "what": "projects",
+          "shape": "folder"
+        },
+        {
+          "value": 10226,
+          "what": "editors",
+          "shape": "pencil"
+        },
+        {
+          "value": 48357,
+          "what": "images",
+          "shape": "picture"
+        },
+        {
+          "value": 136,
+          "what": "countries",
+          "shape": "globe"
+        },
+        {
+          "value": 39,
+          "what": "languages",
+          "shape": "speech"
+        }
+      ],
+      "message": "Behind every number on this page is someone who sat down and made something. Thank you for making it with TinaCMS.",
+      "linkText": "Read the full write-up here",
       "linkUrl": "/blog/tinacms-wrapped-2026",
-      "_template": "wrappedMethod"
+      "linkNote": "How we calculated these numbers, what we can and can’t see, and citations for the length of a llama.",
+      "whoCounted": "Commits and projects are from 1 January, the rest from 9 March, all to 28 December 2026. Ours aren’t counted.",
+      "_template": "wrappedThanks"
     }
   ]
 }

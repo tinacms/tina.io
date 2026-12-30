@@ -15,8 +15,8 @@ import HeroV2 from '../blocks-v2/hero/hero';
 import MarkdownFeature from '../blocks-v2/markdownFeature/markdownFeature';
 import { WrappedCards } from '../blocks-v2/wrapped/WrappedCards';
 import { WrappedHero } from '../blocks-v2/wrapped/WrappedHero';
-import { WrappedMethod } from '../blocks-v2/wrapped/WrappedMethod';
 import { WrappedStat } from '../blocks-v2/wrapped/WrappedStat';
+import { WrappedThanks } from '../blocks-v2/wrapped/WrappedThanks';
 import {
   BlockWrapper,
   ContentBlock,
@@ -151,8 +151,8 @@ const blockByType = (block: PageBlocks, index: number, recentPosts?) => {
       return <WrappedStat data={block} />;
     case 'PageBlocksWrappedCards':
       return <WrappedCards data={block} />;
-    case 'PageBlocksWrappedMethod':
-      return <WrappedMethod data={block} />;
+    case 'PageBlocksWrappedThanks':
+      return <WrappedThanks data={block} />;
     default:
       return null;
   }
@@ -164,7 +164,7 @@ const UNWRAPPED_BLOCKS = [
   'PageBlocksWrappedHero',
   'PageBlocksWrappedStat',
   'PageBlocksWrappedCards',
-  'PageBlocksWrappedMethod',
+  'PageBlocksWrappedThanks',
 ];
 
 export const Blocks = ({

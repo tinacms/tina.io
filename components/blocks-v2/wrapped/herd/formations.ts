@@ -51,28 +51,30 @@ export const lowestFirst = (
   }));
 };
 
-/** Llamas that spell a word, as large as the box allows. */
-export const lettering = (
-  text: string,
+/** Llamas waiting off both sides of the box, to run into the formation after them. */
+export const offstage = (next: Formation, box: Box): Formation =>
+  next.map((llama, i) => {
+    const away = (0.05 + seeded(i, 2) * 0.35) * box.width;
+    return {
+      ...llama,
+      x: seeded(i, 4) < 0.5 ? box.x - away : box.x + box.width + away,
+      y: box.y + box.height * (0.55 + seeded(i, 3) * 0.4),
+    };
+  });
+
+/**
+ * Fills whatever is painted on the canvas with llamas, in the middle of the box.
+ * The count rarely fits a grid exactly. Llamas that are being counted each get
+ * their own place, which leaves a few places empty. `packed` leaves none empty,
+ * and stands the spare llamas behind others.
+ */
+export const filled = (
+  context: CanvasRenderingContext2D,
   count: number,
   box: Box,
-  fontFamily: string,
+  packed = false,
 ): Formation => {
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d', { willReadFrequently: true });
-  if (!context || !text || box.width < 1 || box.height < 1) {
-    return [];
-  }
-  const PROBE = 100;
-  context.font = `600 ${PROBE}px ${fontFamily}`;
-  const probe = context.measureText(text);
-  const probeHeight =
-    probe.actualBoundingBoxAscent + probe.actualBoundingBoxDescent;
-  const scale = Math.min(box.width / probe.width, box.height / probeHeight);
-  canvas.width = Math.ceil(probe.width * scale);
-  canvas.height = Math.ceil(probeHeight * scale);
-  context.font = `600 ${PROBE * scale}px ${fontFamily}`;
-  context.fillText(text, 0, probe.actualBoundingBoxAscent * scale);
+  const { canvas } = context;
   const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
 
   const pointsAt = (step: number) => {
@@ -99,7 +101,8 @@ export const lettering = (
       loose = middle;
     }
   }
-  const points = pointsAt(tight);
+  const step = packed ? loose : tight;
+  const points = pointsAt(step);
   const left = box.x + (box.width - canvas.width) / 2;
   const top = box.y + (box.height - canvas.height) / 2;
   return Array.from({ length: count }, (_, i) => {
@@ -107,11 +110,36 @@ export const lettering = (
     return {
       x: left + x,
       y: top + y,
-      r: tight * 0.42,
+      r: step * (packed ? 0.5 : 0.42),
       colour: '--data-lead' as const,
       order: seeded(i),
     };
   }).sort(byX);
+};
+
+/** Llamas that spell a word, as large as the box allows. */
+export const lettering = (
+  text: string,
+  count: number,
+  box: Box,
+  fontFamily: string,
+): Formation => {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context || !text || box.width < 1 || box.height < 1) {
+    return [];
+  }
+  const PROBE = 100;
+  context.font = `600 ${PROBE}px ${fontFamily}`;
+  const probe = context.measureText(text);
+  const probeHeight =
+    probe.actualBoundingBoxAscent + probe.actualBoundingBoxDescent;
+  const scale = Math.min(box.width / probe.width, box.height / probeHeight);
+  canvas.width = Math.ceil(probe.width * scale);
+  canvas.height = Math.ceil(probeHeight * scale);
+  context.font = `600 ${PROBE * scale}px ${fontFamily}`;
+  context.fillText(text, 0, probe.actualBoundingBoxAscent * scale);
+  return filled(context, count, box);
 };
 
 export type Month = { days: number; perDay: number };

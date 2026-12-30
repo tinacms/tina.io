@@ -18,6 +18,8 @@ export type Stage = {
   /** An element's box, measured from the canvas's own corner. */
   boxOf: (element: HTMLElement | null) => Box;
   fontFamily: string;
+  /** The logo llama's outline. */
+  llama: Path2D;
 };
 
 export type Scene = {
@@ -42,6 +44,8 @@ type HerdCanvasProps = {
   build: BuildScenes;
   /** Makes the pointer a magnifying glass, so people can see they're llamas. */
   magnify?: boolean;
+  /** Scenes from this one on repeat for as long as `position` keeps climbing. */
+  loopFrom?: number;
   className?: string;
 };
 
@@ -78,6 +82,7 @@ export const HerdCanvas = ({
   position,
   build,
   magnify = false,
+  loopFrom,
   className,
 }: HerdCanvasProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -166,7 +171,14 @@ export const HerdCanvas = ({
         return;
       }
 
-      const last = Math.max(1, scenes.length - 1);
+      const last =
+        loopFrom === undefined
+          ? Math.max(1, scenes.length - 1)
+          : Number.POSITIVE_INFINITY;
+      const sceneAt = (index: number) =>
+        loopFrom === undefined || index < scenes.length
+          ? index
+          : loopFrom + ((index - loopFrom) % (scenes.length - loopFrom));
       const target = Math.min(last, Math.max(0, position.get()));
       shown ??= target;
       shown += (target - shown) * (1 - Math.exp(-elapsed * CATCH_UP));
@@ -178,8 +190,10 @@ export const HerdCanvas = ({
         stamp(x, y, r, angle, colour);
       }
       const leg = Math.min(Math.floor(shown), last - 1);
-      const from = scenes[leg];
-      const to = scenes[leg + 1] ?? from;
+      const before = sceneAt(leg);
+      const after = sceneAt(leg + 1);
+      const from = scenes[before];
+      const to = scenes[after] ?? from;
       const t = shown - leg;
       const travel = to?.travel ?? 'swarm';
 
@@ -189,8 +203,8 @@ export const HerdCanvas = ({
         const local = clamp((t - b.order * (1 - FLIGHT)) / FLIGHT);
         const across = smooth(local);
         const down = travel === 'tumble' ? settle(local) : across;
-        const startY = a.y + moved[leg];
-        const endY = b.y + (moved[leg + 1] ?? 0);
+        const startY = a.y + moved[before];
+        const endY = b.y + (moved[after] ?? 0);
         let x = a.x + (b.x - a.x) * across;
         let y = startY + (endY - startY) * down;
         let angle = 0;
@@ -256,6 +270,7 @@ export const HerdCanvas = ({
         box: { x: 0, y: 0, width, height },
         boxOf,
         fontFamily: style.fontFamily,
+        llama,
       });
       act = typeof built === 'function' ? built : undefined;
       const cast = typeof built === 'function' ? [] : built;
@@ -324,7 +339,7 @@ export const HerdCanvas = ({
       window.removeEventListener('pointerdown', look);
       document.documentElement.removeEventListener('pointerleave', lookAway);
     };
-  }, [position, build, moving, magnify]);
+  }, [position, build, moving, magnify, loopFrom]);
 
   return (
     <canvas

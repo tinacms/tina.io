@@ -1,5 +1,7 @@
 import type { Template, TinaField } from 'tinacms';
 import { TINA_CLIPS } from '@/component/ui/tina/TinaClip';
+import { formatValue } from './format';
+import { HERD_SHAPES } from './herd/shapes';
 import { sceneTemplates } from './scenes.template';
 
 const required = (message: string) => (value?: string) =>
@@ -216,20 +218,66 @@ export const wrappedCardsTemplate: Template = {
   ],
 };
 
-export const wrappedMethodTemplate: Template = {
-  name: 'wrappedMethod',
-  label: 'Wrapped: How we counted',
+export const wrappedThanksTemplate: Template = {
+  name: 'wrappedThanks',
+  label: 'Wrapped: Thank you',
   fields: [
-    { name: 'title', label: 'Title', type: 'string' },
     {
-      name: 'text',
-      label: 'Text',
+      name: 'opening',
+      label: 'Opening words',
       type: 'string',
-      description: 'The article has the detail, so keep this short.',
+      description: 'Each total finishes this, like “Thanks for all”.',
+    },
+    {
+      name: 'totals',
+      label: 'Totals',
+      type: 'object',
+      list: true,
+      description:
+        'Shown one after another. The first is the one people see most.',
+      ui: {
+        itemProps: (item) => ({
+          label: `${formatValue(item?.value)} ${item?.what ?? ''}`,
+        }),
+      },
+      fields: [
+        { name: 'value', label: 'Total', type: 'number' },
+        {
+          name: 'what',
+          label: 'Of what',
+          type: 'string',
+          description: 'One word, like commits.',
+        },
+        {
+          name: 'shape',
+          label: 'What the llamas make',
+          type: 'string',
+          options: [...HERD_SHAPES],
+        },
+      ],
+    },
+    {
+      name: 'message',
+      label: 'Thank you',
+      type: 'string',
+      description: 'Short, and meant.',
       ui: { component: 'textarea' },
     },
-    { name: 'linkText', label: 'Link text', type: 'string' },
-    { name: 'linkUrl', label: 'Link URL', type: 'string' },
+    { name: 'linkText', label: 'Button text', type: 'string' },
+    { name: 'linkUrl', label: 'Button URL', type: 'string' },
+    {
+      name: 'linkNote',
+      label: 'What’s behind the button',
+      type: 'string',
+      ui: { component: 'textarea' },
+    },
+    {
+      name: 'whoCounted',
+      label: 'Who’s counted',
+      type: 'string',
+      description: 'Who the totals leave out, and the dates they cover.',
+      ui: { component: 'textarea' },
+    },
   ],
 };
 
@@ -237,5 +285,5 @@ export const wrappedTemplates = [
   wrappedHeroTemplate,
   wrappedStatTemplate,
   wrappedCardsTemplate,
-  wrappedMethodTemplate,
+  wrappedThanksTemplate,
 ];

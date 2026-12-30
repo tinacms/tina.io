@@ -6,6 +6,7 @@ import { crowdSpots, phoneWidth, skySpots, textUnits } from './geometry';
 import { extremes, llamasIn } from './herd/formations';
 import { HEIGHT_PER_RADIUS } from './herd/llama';
 import { pour } from './herd/pour';
+import { HERD_SHAPES } from './herd/shapes';
 
 const PAGES = join(process.cwd(), 'content/main');
 const files = readdirSync(PAGES).filter((file) =>
@@ -36,6 +37,7 @@ describe.each(files)('%s', (file) => {
   const ofType = (type: string) => scenes.filter((s) => s._template === type);
   const [hero] = page.blocks.filter((b) => b._template === 'wrappedHero');
   const [cards] = page.blocks.filter((b) => b._template === 'wrappedCards');
+  const [thanks] = page.blocks.filter((b) => b._template === 'wrappedThanks');
   const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
   it('tells every stat with its own scene', () => {
@@ -132,6 +134,31 @@ describe.each(files)('%s', (file) => {
       );
       const headings = Array.from(article.matchAll(/^#+ (.+)$/gm));
       expect(headings.map(([, text]) => getDocId(text))).toContain(heading);
+    }
+  });
+
+  it('thanks people for the same totals the page showed them', () => {
+    const totals = Object.fromEntries(
+      thanks.totals.map(({ what, value }) => [what, formatValue(value)]),
+    );
+    const [planet] = stats.filter((s) => s.scene[0]._template === 'planet');
+    const [chorus] = ofType('chorus');
+    expect(totals.commits).toBe(hero.firstStat.stat);
+    expect(totals.countries).toBe(planet.stat);
+    const more = stats.find((s) => s.scene[0] === chorus).detail;
+    expect(more).toContain(`${Number(totals.languages) - 1} more languages`);
+  });
+
+  it('gives every total its own shape, and explains it in the article', () => {
+    const shapes = thanks.totals.map(({ shape }) => shape);
+    expect(new Set(shapes).size).toBe(shapes.length);
+    expect(HERD_SHAPES).toEqual(expect.arrayContaining(shapes));
+    const article = readFileSync(
+      join(process.cwd(), `content${thanks.linkUrl}.mdx`),
+      'utf8',
+    );
+    for (const { value, what } of thanks.totals) {
+      expect(article).toContain(`${formatValue(value)} ${what}`);
     }
   });
 
