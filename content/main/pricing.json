@@ -1,22 +1,22 @@
 {
   "seo": {
-    "title": "TinaCMS Plans & Pricing – Choose Your Plan",
-    "description": "TinaCMS offers flexible pricing options for developers and teams. Start free with 2 users, or scale up with Team, Business, and Enterprise plans for larger projects."
+    "title": "TinaCloud Plans & Pricing – Choose Your Plan",
+    "description": "TinaCMS is free and open source to self-host. If you want TinaCloud to host the backend, start free with 2 users or scale up with Team, Business, and Enterprise plans."
   },
   "blocks": [
     {
       "blockSettings": {
         "isFullscreen": false
       },
-      "headline": "Plans & Pricing",
-      "intro": "Need to scale? No Probllama! TinaCMS offers a **per-project** pricing model that grows with your needs.\n\nSwitch to annual billing and save! All prices in **USD**\n",
+      "headline": "TinaCloud Plans & Pricing",
+      "intro": "**TinaCMS is free and open source.** [Self-host it](/docs/self-hosted/overview) with no TinaCMS fees or user limits, or let TinaCloud host the backend for you. The plans below are for TinaCloud.\n",
       "pillSwitchVisibileText": "All prices in **USD**.\n",
       "pillSwitchToggleText": "Get **2 months free** with annual billing\n",
       "annualBillingText": "{total} billed annually (save {saving})",
       "plans": [
         {
           "name": "Free",
-          "description": "For trying TinaCMS\n",
+          "description": "For trying TinaCloud\n",
           "monthlyPrice": 0,
           "interval": "Forever",
           "cardItem": [

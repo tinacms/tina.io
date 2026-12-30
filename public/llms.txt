@@ -7,6 +7,7 @@
 - TinaCMS integrates with Git for version control and stores content as files (Markdown, MDX, JSON).
 - It provides both visual editing capabilities and a dedicated UI for content managers.
 - Can be self-hosted or hosted via the managed TinaCloud service.
+- Pricing: TinaCMS is free and open source (Apache 2.0). Self-hosting has no TinaCMS fees or user limits. The plans and user limits on https://tina.io/pricing apply only to TinaCloud, the optional hosted backend.
 
 ## Introduction
 
