@@ -1,22 +1,22 @@
 {
   "seo": {
-    "title": "TinaCMS 套餐与定价 —— 选择适合你的方案",
-    "description": "TinaCMS 为开发者和团队提供灵活的定价方案。可从包含 2 名用户的免费版起步，也可选择 Team、Business 和 Enterprise 套餐以支撑更大规模的项目。"
+    "title": "TinaCloud 套餐与定价 —— 选择适合你的方案",
+    "description": "TinaCMS 免费开源，可自托管。如果希望由 TinaCloud 托管后端，可从包含 2 名用户的免费版起步，也可选择 Team、Business 和 Enterprise 套餐。"
   },
   "blocks": [
     {
       "blockSettings": {
         "isFullscreen": false
       },
-      "headline": "套餐与定价",
-      "intro": "需要扩容？没问题！Tina 采用**按项目**计费的定价模式，随你的需求一同成长。\n\n切换为年付更划算！所有价格均以**美元**计。\n",
+      "headline": "TinaCloud 套餐与定价",
+      "intro": "**TinaCMS 免费且开源**。你可以[自托管](/zh/docs/self-hosted/overview)，无需向 TinaCMS 付费，也没有用户数量限制；也可以由 TinaCloud 为你托管后端。以下套餐适用于 TinaCloud。\n",
       "pillSwitchVisibileText": "所有价格均为**按项目**计费，且以**美元**计。\n",
       "pillSwitchToggleText": "选择年付可**免费获得 2 个月**\n",
       "annualBillingText": "年付 {total}（节省 {saving}）",
       "plans": [
         {
           "name": "Free",
-          "description": "适合试用 TinaCMS\n",
+          "description": "适合试用 TinaCloud\n",
           "monthlyPrice": 0,
           "interval": "永久免费",
           "cardItem": [

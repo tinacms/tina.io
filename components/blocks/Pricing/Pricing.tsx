@@ -1,3 +1,4 @@
+import { RichTextWrapper } from 'components/layout/RichTextWrapper';
 import { docAndBlogComponents } from 'components/tinaMarkdownComponents/docAndBlogComponents';
 import { useState } from 'react';
 import { TinaMarkdown } from 'tinacms/dist/rich-text';
@@ -60,6 +61,15 @@ export function PricingBlock({ data }) {
         <h2 className={`${SECTION_TITLE} text-center justify-center`}>
           {data.headline}
         </h2>
+      )}
+
+      {data.intro && (
+        <RichTextWrapper className="mx-auto max-w-3xl pt-6 text-center">
+          <TinaMarkdown
+            components={docAndBlogComponents}
+            content={data.intro}
+          />
+        </RichTextWrapper>
       )}
 
       <PillSwitch
