@@ -144,7 +144,8 @@
         "--text-subtle",
         "--text-label",
         "--text-link",
-        "--text-link-hover"
+        "--text-link-hover",
+        "--nav-link-hover"
       ],
       "bg": ["page", "sky-page", "seafoam-section"],
       "kind": "text"
@@ -344,7 +345,7 @@
     },
     {
       "context": "Nav menus: row text and its hover colour, on the panel and the hover row",
-      "fg": ["--text-body", "--text-link-hover"],
+      "fg": ["--text-body", "--nav-link-hover"],
       "bg": ["--menu-surface", "menu-item-hover"],
       "kind": "text"
     },
@@ -490,7 +491,7 @@
     },
     {
       "context": "Component roles: links and blue marks on the card",
-      "fg": ["--text-link", "--text-link-hover"],
+      "fg": ["--text-link", "--text-link-hover", "--nav-link-hover"],
       "bg": ["card", "well"],
       "kind": "text"
     },

@@ -301,10 +301,10 @@
      design for short labels and secondary links. Don't "fix" this without
      checking with design. */
   --text-on-dark-label: color-mix(in srgb, var(--white) 75%, transparent);
-  /* Links: blue-700 is 6.3:1 on white; hover goes a step darker. Blue keeps
-     orange for the page title. The top-level nav items share this token. */
+  /* Underlined text links turn orange on hover. Navigation keeps its blue hover. */
   --text-link: var(--blue-700);
-  --text-link-hover: var(--blue-800);
+  --text-link-hover: var(--orange-700);
+  --nav-link-hover: var(--blue-800);
 
   /* Surface pairs: a fill and the text colour that belongs on it, for chips,
      pills, badges and coloured table rows. A component names the pair (the
@@ -807,7 +807,8 @@
      grey is a step of the neutral ramp. Mirror each line in .light. */
   /* Links in the email's blue, and a near-white focus ring. */
   --text-link: var(--email-blue-300);
-  --text-link-hover: var(--email-blue-200);
+  --text-link-hover: var(--orange-400);
+  --nav-link-hover: var(--email-blue-200);
   --focus-ring: var(--neutral-50);
   /* Buttons: Primary and Secondary keep their light gradients and
      white labels; Tertiary is a clear orange-400 outline; icon buttons
@@ -1050,7 +1051,8 @@
 
   /* Component roles, at their :root values. */
   --text-link: var(--blue-700);
-  --text-link-hover: var(--blue-800);
+  --text-link-hover: var(--orange-700);
+  --nav-link-hover: var(--blue-800);
   --focus-ring: var(--ink-900);
   --button-tertiary-fill: var(--white);
   --button-tertiary-border: var(--orange-600);
