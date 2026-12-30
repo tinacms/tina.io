@@ -563,7 +563,9 @@ test.describe('index', () => {
       await expect(marker).toHaveCSS('border-left', bar);
       await expectHover(page.locator('#section-navigation a[href="#color"]'));
 
-      const menuLink = page.locator('#menus a').first();
+      const menuLink = page.locator('#menus').getByRole('link', {
+        name: 'Docs for TinaCMS',
+      });
       await menuLink.hover();
       await expect(menuLink).toHaveCSS('font-weight', '500');
       await expect(menuLink).not.toHaveCSS('color', orange);
