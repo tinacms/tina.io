@@ -82,7 +82,7 @@
         "period": "1 January to 28 December 2026.",
         "quietest": "a day in January",
         "busiest": "a day in September",
-        "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#375610-commits"
+        "articleUrl": "/blog/tinacms-wrapped-2026#375610-commits"
       },
       "_template": "wrappedHero"
     },
@@ -107,7 +107,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#88-more-this-december"
+      "articleUrl": "/blog/tinacms-wrapped-2026#88-more-this-december"
     },
     {
       "stat": "136",
@@ -205,7 +205,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#136-countries"
+      "articleUrl": "/blog/tinacms-wrapped-2026#136-countries"
     },
     {
       "stat": "66%",
@@ -284,7 +284,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#66-in-english"
+      "articleUrl": "/blog/tinacms-wrapped-2026#66-in-english"
     },
     {
       "stat": "28%",
@@ -372,7 +372,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#28-in-an-ai-app"
+      "articleUrl": "/blog/tinacms-wrapped-2026#28-in-an-ai-app"
     },
     {
       "stat": "73%",
@@ -462,7 +462,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#73-astro"
+      "articleUrl": "/blog/tinacms-wrapped-2026#73-astro"
     },
     {
       "stat": "34%",
@@ -503,7 +503,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#34-cloudflare"
+      "articleUrl": "/blog/tinacms-wrapped-2026#34-cloudflare"
     },
     {
       "stat": "86%",
@@ -520,7 +520,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#86-tinacloud"
+      "articleUrl": "/blog/tinacms-wrapped-2026#86-tinacloud"
     },
     {
       "stat": "5 in 6",
@@ -572,7 +572,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#5-in-6-on-a-weekday"
+      "articleUrl": "/blog/tinacms-wrapped-2026#5-in-6-on-a-weekday"
     },
     {
       "stat": "94%",
@@ -590,7 +590,7 @@
         }
       ],
       "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026-the-maths#94-on-a-desktop"
+      "articleUrl": "/blog/tinacms-wrapped-2026#94-on-a-desktop"
     },
     {
       "title": "Five stats nobody asked for",
@@ -619,7 +619,7 @@
             }
           ],
           "linkText": "The full maths",
-          "linkUrl": "/blog/tinacms-wrapped-2026-the-maths#1276-llamas-of-code"
+          "linkUrl": "/blog/tinacms-wrapped-2026#1276-llamas-of-code"
         },
         {
           "stat": "62 llamas",
@@ -644,7 +644,7 @@
             }
           ],
           "linkText": "The full maths",
-          "linkUrl": "/blog/tinacms-wrapped-2026-the-maths#62-shaved-llamas"
+          "linkUrl": "/blog/tinacms-wrapped-2026#62-shaved-llamas"
         },
         {
           "stat": "107 installs",
@@ -665,7 +665,7 @@
             }
           ],
           "linkText": "The full maths",
-          "linkUrl": "/blog/tinacms-wrapped-2026-the-maths#107-installs-per-llama"
+          "linkUrl": "/blog/tinacms-wrapped-2026#107-installs-per-llama"
         },
         {
           "stat": "939 acres",
@@ -690,7 +690,7 @@
             }
           ],
           "linkText": "The full maths",
-          "linkUrl": "/blog/tinacms-wrapped-2026-the-maths#939-acres-of-lunch"
+          "linkUrl": "/blog/tinacms-wrapped-2026#939-acres-of-lunch"
         },
         {
           "stat": "624 to 1",
@@ -715,7 +715,7 @@
             }
           ],
           "linkText": "The full maths",
-          "linkUrl": "/blog/tinacms-wrapped-2026-the-maths#624-to-1"
+          "linkUrl": "/blog/tinacms-wrapped-2026#624-to-1"
         }
       ],
       "_template": "wrappedCards"
@@ -724,7 +724,7 @@
       "title": "The maths",
       "text": "Who’s in the numbers, who isn’t, what we can’t see, and a citation for the length of a llama. It’s all in one article.",
       "linkText": "Read more",
-      "linkUrl": "/blog/tinacms-wrapped-2026-the-maths",
+      "linkUrl": "/blog/tinacms-wrapped-2026",
       "_template": "wrappedMethod"
     }
   ]
