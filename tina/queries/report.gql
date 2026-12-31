@@ -1,0 +1,77 @@
+# Aliased to `post` so the shared blog layout (and live editing via useTina)
+# reads reports the same way it reads blog posts.
+query getExpandedReportDocument($relativePath: String!) {
+  post: report(relativePath: $relativePath) {
+    _sys {
+      filename
+      basename
+      breadcrumbs
+      path
+      relativePath
+      extension
+    }
+    id
+    title
+    date
+    last_edited
+    author
+    seo {
+      title
+      description
+    }
+    prev {
+      ... on Report {
+        id
+        title
+      }
+    }
+    next {
+      ... on Report {
+        id
+        title
+      }
+    }
+    body
+  }
+}
+
+query reportSlugs($after: String) {
+  reportConnection(after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        _sys {
+          filename
+        }
+      }
+    }
+  }
+}
+
+query reportCursors($first: Float, $sort: String) {
+  reportConnection(first: $first, sort: $sort) {
+    edges {
+      cursor
+    }
+  }
+}
+
+query reportPage($first: Float, $after: String, $sort: String) {
+  reportConnection(first: $first, after: $after, sort: $sort) {
+    edges {
+      node {
+        id
+        _sys {
+          filename
+        }
+        title
+        author
+        date
+        body
+      }
+    }
+  }
+}

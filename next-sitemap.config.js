@@ -10,6 +10,7 @@ module.exports = {
           '/github/*',
           '/rss.xml',
           '/blog/page/*',
+          '/reports/page/*',
           '/design',
         ],
       },
@@ -28,6 +29,7 @@ module.exports = {
     '/blog/page/*',
     '/blog/og/*',
     '/blog/instagram/*',
+    '/reports/page/*',
     '/zh/blog/og/*',
     '/zh/blog/instagram/*',
     // Internal type reference; noindex until the team decides to publish it.
@@ -79,7 +81,7 @@ module.exports = {
         priority: 0.5,
       };
     }
-    if (path.indexOf('/blog/') > -1) {
+    if (path.indexOf('/blog/') > -1 || path.indexOf('/reports/') > -1) {
       return {
         loc: path,
         changefreq: 'monthly',

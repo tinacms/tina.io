@@ -6,8 +6,39 @@ import { LOCALE_ROUTE_CONFIG, type Locale } from 'utils/i18n/localeRouteConfig';
 
 export const POSTS_PER_PAGE = 8;
 
-export async function getBlogIndexStaticParams(locale: Locale) {
-  const contentDir = LOCALE_ROUTE_CONFIG[locale].blogContentDir;
+type Edges<T> = ReadonlyArray<T | null> | null | undefined;
+
+/** How to read one collection's posts, so other collections can share the blog's paging. */
+export interface PostIndexSource {
+  /** Directory globbed for the post count, e.g. './content/blog/' */
+  contentDir: string;
+  fetchCursors: (vars: {
+    first: number;
+    sort: string;
+  }) => Promise<Edges<{ cursor: string }>>;
+  fetchPage: (vars: {
+    first: number;
+    after: string | null;
+    sort: string;
+  }) => Promise<Edges<{ node?: any }>>;
+}
+
+function blogIndexSource(locale: Locale): PostIndexSource {
+  return {
+    contentDir: LOCALE_ROUTE_CONFIG[locale].blogContentDir,
+    fetchCursors: async (vars) =>
+      locale === 'zh'
+        ? (await client.queries.postZhCursors(vars))?.data?.postZhConnection
+            ?.edges
+        : (await client.queries.postCursors(vars))?.data?.postConnection?.edges,
+    fetchPage: async (vars) =>
+      locale === 'zh'
+        ? (await client.queries.postZhPage(vars))?.data?.postZhConnection?.edges
+        : (await client.queries.postPage(vars))?.data?.postConnection?.edges,
+  };
+}
+
+export async function getIndexStaticParams(contentDir: string) {
   const files = await glob(`${contentDir}**/*.mdx`);
   const numFiles = Math.ceil(files.length / POSTS_PER_PAGE);
   return Array.from(Array(numFiles).keys()).map((page) => ({
@@ -15,12 +46,15 @@ export async function getBlogIndexStaticParams(locale: Locale) {
   }));
 }
 
-export async function getBlogIndexPosts(
-  locale: Locale,
+export async function getBlogIndexStaticParams(locale: Locale) {
+  return getIndexStaticParams(LOCALE_ROUTE_CONFIG[locale].blogContentDir);
+}
+
+export async function getIndexPosts(
+  source: PostIndexSource,
   pageIndexParam: string,
 ) {
-  const contentDir = LOCALE_ROUTE_CONFIG[locale].blogContentDir;
-  const posts = await glob(`${contentDir}**/*.mdx`);
+  const posts = await glob(`${source.contentDir}**/*.mdx`);
   const numPages = Math.ceil(posts.length / POSTS_PER_PAGE);
   const pageIndex = parseInt(pageIndexParam, 10) || 1;
   const startIndex = (pageIndex - 1) * POSTS_PER_PAGE;
@@ -29,12 +63,10 @@ export async function getBlogIndexPosts(
   // once, then read only the posts this page shows.
   let cursors: string[] = [];
   try {
-    const vars = { first: posts.length, sort: 'date' };
-    const edges =
-      locale === 'zh'
-        ? (await client.queries.postZhCursors(vars))?.data?.postZhConnection
-            ?.edges
-        : (await client.queries.postCursors(vars))?.data?.postConnection?.edges;
+    const edges = await source.fetchCursors({
+      first: posts.length,
+      sort: 'date',
+    });
     cursors = (edges ?? []).map((edge) => edge?.cursor ?? '');
   } catch (err) {
     console.error('Error fetching post cursors:', err);
@@ -51,11 +83,7 @@ export async function getBlogIndexPosts(
 
   let pagePosts = [];
   try {
-    const vars = { first: count, after, sort: 'date' };
-    const edges =
-      locale === 'zh'
-        ? (await client.queries.postZhPage(vars))?.data?.postZhConnection?.edges
-        : (await client.queries.postPage(vars))?.data?.postConnection?.edges;
+    const edges = await source.fetchPage({ first: count, after, sort: 'date' });
     pagePosts = (edges ?? [])
       .map((edge) => edge?.node)
       .filter(Boolean)
@@ -66,4 +94,11 @@ export async function getBlogIndexPosts(
   }
 
   return { pageIndex, numPages, posts: pagePosts };
+}
+
+export async function getBlogIndexPosts(
+  locale: Locale,
+  pageIndexParam: string,
+) {
+  return getIndexPosts(blogIndexSource(locale), pageIndexParam);
 }
