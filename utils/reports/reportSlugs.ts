@@ -19,17 +19,3 @@ export async function fetchReportSlugs(): Promise<string[]> {
   }
   return slugs;
 }
-
-let slugSet: Promise<Set<string>> | null = null;
-
-// Fetched once per warm instance; a failed fetch is evicted so the next request retries.
-export function reportSlugSet(): Promise<Set<string>> {
-  if (!slugSet) {
-    const pending = fetchReportSlugs().then((slugs) => new Set(slugs));
-    slugSet = pending;
-    pending.catch(() => {
-      slugSet = null;
-    });
-  }
-  return slugSet;
-}

@@ -2,20 +2,21 @@ require('dotenv').config();
 
 import { algoliasearch, type SearchClient } from 'algoliasearch';
 
-import { fetchRelevantBlogs as fetchBlogs } from '../data-api/fetchBlogs';
+import { fetchRelevantPosts } from '../data-api/fetchBlogs';
 import { stripMarkdown } from '../utils/blog_helpers';
 
 const mapContentToIndex = async ({
   content,
   ...obj
 }: Partial<{
-  data: { slug: string; title: string };
+  data: { slug: string; path: string; title: string };
   content: string;
 }>): Promise<
   {
     excerpt: string;
     objectID: string;
     slug: string;
+    path: string;
     title: string;
   }[]
 > => {
@@ -32,9 +33,13 @@ const mapContentToIndex = async ({
       if (excerpt) {
         return {
           slug: obj.data.slug,
+          path: obj.data.path,
           excerpt,
           title: obj.data.title,
-          objectID: `${obj.data.slug}_${i}`,
+          // Blog ids stay as they were; reports get a prefix so a shared slug can't collide.
+          objectID: obj.data.path.startsWith('/blog/')
+            ? `${obj.data.slug}_${i}`
+            : `${obj.data.path.slice(1)}_${i}`,
         };
       }
     }),
@@ -76,11 +81,12 @@ const createIndices = async () => {
     process.env.ALGOLIA_ADMIN_KEY,
   );
 
-  const blogs = await fetchBlogs();
+  // Blog posts and reports share one index; each entry carries its own path.
+  const posts = await fetchRelevantPosts();
   await saveIndex(
     client,
     'Tina-Blogs-Next',
-    (await Promise.all(blogs.map(mapContentToIndex))).flat(),
+    (await Promise.all(posts.map(mapContentToIndex))).flat(),
   );
 };
 

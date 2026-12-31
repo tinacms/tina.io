@@ -1,6 +1,6 @@
 require('dotenv').config();
 
-import { fetchRelevantBlogs } from '../data-api/fetchBlogs';
+import { fetchRelevantPosts } from '../data-api/fetchBlogs';
 import { formatExcerpt, orderPosts } from '../utils/blog_helpers';
 
 const fs = require('node:fs');
@@ -16,8 +16,8 @@ const blogPostsRssXml = async (blogPosts) => {
     const title = formatTitle(post.data.title);
     rssItemsXml += `<item>
       <title>${title}</title>
-      <link>https://tina.io/blog/${post.data.slug}</link>
-      <guid>https://tina.io/blog/${post.data.slug}</guid>
+      <link>https://tina.io${post.data.path}</link>
+      <guid>https://tina.io${post.data.path}</guid>
       <pubDate>${postDate}</pubDate>
       <description><![CDATA[${excerpt}]]>
       </description>
@@ -45,7 +45,7 @@ const getRssXml = async (blogPosts) => {
 };
 
 const geerateRss = async () => {
-  const relevantPosts = await fetchRelevantBlogs();
+  const relevantPosts = await fetchRelevantPosts();
   fs.writeFileSync(
     'public/rss.xml',
     await getRssXml(orderPosts(relevantPosts)),

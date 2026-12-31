@@ -30,7 +30,6 @@ module.exports = {
     '/blog/og/*',
     '/blog/instagram/*',
     '/reports/page/*',
-    '/reports/og/*',
     '/zh/blog/og/*',
     '/zh/blog/instagram/*',
     // Internal type reference; noindex until the team decides to publish it.
