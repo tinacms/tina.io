@@ -556,7 +556,7 @@ test.describe('index', () => {
       const bar = await marker.evaluate(
         (element) => getComputedStyle(element).borderLeft,
       );
-      const color = index.getByRole('link', { name: 'Color' });
+      const color = index.getByRole('link', { name: 'Colors', exact: true });
       await expect(color).toHaveCSS('font-weight', '500');
       await expectHover(color);
       await expect(marker).toHaveAttribute('href', '#typography');
