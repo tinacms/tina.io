@@ -63,6 +63,7 @@ pnpm create-rss     # Regenerate RSS feeds
   - `schema.tsx` — Top-level schema combining collections
   - `collectionsSchema/` — Individual collection definitions (pages, blogs, events, etc.)
 - `utils/` — Utility functions
+  - `stats/` — the live figures on `/stats`: HogQL queries, publishing rules (round down to two significant figures, nothing under 50, small slices fold into Other) and the npm and GitHub fetches, served by `app/api/stats` and rendered by the Live Stats block. Its charts are hand-built SVG in `components/blocks/Stats/charts/`, coloured from the `--chart-*` tokens in `app/global.css`. Needs `POSTHOG_STATS_API_KEY` for the PostHog figures
 - `indices/` — Algolia search index generation
 - `rss/` — RSS feed generation
 - `data-api/` — Reads blog files from `content/` for the search indexer (`indices/createIndices.ts`)

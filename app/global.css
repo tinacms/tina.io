@@ -143,6 +143,7 @@
   --seafoam-300: #b4efd9;
   --seafoam-400: #99e9cb;
   --seafoam-500: #93e9be;
+  --seafoam-600: #1a9e6e;
   --seafoam-700: #529c7b;
 
   --seafoam-900: #214c3d;
@@ -338,6 +339,17 @@
   --sun: var(--yellow-300);
   --moon: #f4efe2;
   /* Keyboard focus on every button and control; white on dark bands. */
+  /* Charts on /stats. Categorical slots in fixed order, checked for
+     lightness, chroma, colour-blind separation and 3:1 against white.
+     "Other" is always the neutral, never a fourth hue. */
+  --chart-1: var(--orange-500);
+  --chart-2: var(--blue-600);
+  --chart-3: var(--seafoam-600);
+  --chart-other: var(--slate-300);
+  --chart-grid: var(--slate-200);
+  --chart-band: var(--slate-100);
+  --chart-live: var(--seafoam-600);
+
   --focus-ring: var(--ink-900);
 
   /* Type families. Headings are IBM Plex Sans; everything people read is

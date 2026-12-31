@@ -84,6 +84,12 @@ export const ROLE_GROUPS: RoleGroup[] = [
         notFor: { job: 'Anything a reader has to read', instead: 'STAT' },
       },
       {
+        name: 'STAT_FIGURE',
+        example: '1,700+',
+        useFor: 'A live figure on /stats: the number, not its label.',
+        notFor: { job: 'Prices and card headings', instead: 'CARD_TITLE' },
+      },
+      {
         name: 'CARD_TITLE',
         example: 'Visual editing',
         useFor: 'Card, tier and tile headings; prices; markdown h1–h2.',
@@ -340,6 +346,7 @@ export const TEXT_COLOURS: {
     swatch: 'bg-strong',
     usedBy: [
       'SECTION_TITLE',
+      'STAT_FIGURE',
       'CARD_TITLE',
       'SUB_HEADING',
       'QUOTE',

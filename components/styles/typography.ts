@@ -41,6 +41,9 @@ export const STAT = 'role-stat';
 /** One word that fills the width it's given, like the greeting on the Wrapped page. Decoration, so hide it from screen readers. Needs a `[container-type:size]` parent with a height, and `--units`, the word's length (`--lines` if it wraps). */
 export const SHOUT = 'role-shout';
 
+/** A live figure on /stats: the number itself, in tabular figures. Strong ink. 40 → 48 → 60px. */
+export const STAT_FIGURE = 'role-stat-figure';
+
 /** A heading in a card, tier, tile or grid item, and h1–h2 in rich text. Also prices. 20 → 24 → 30px. */
 export const CARD_TITLE = 'role-card-title';
 
