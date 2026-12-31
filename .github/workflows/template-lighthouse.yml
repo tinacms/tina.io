@@ -58,7 +58,7 @@ jobs:
           retry-delay: 40s
 
       - name: Audit URLs using Lighthouse
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           configPath: ./.lighthouserc.json
           urls: |
