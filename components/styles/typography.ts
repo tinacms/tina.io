@@ -35,6 +35,12 @@ export const ARTICLE_TITLE = 'role-article-title';
 /** Opens a band of the page. Strong ink. 30 → 36 → 48px. */
 export const SECTION_TITLE = 'role-section-title';
 
+/** One huge figure that is the point of its section, like a Wrapped stat. Ink. 48 → 60 → 72px. */
+export const STAT = 'role-stat';
+
+/** One word that fills the width it's given, like the greeting on the Wrapped page. Decoration, so hide it from screen readers. Needs a `[container-type:size]` parent with a height, and `--units`, the word's length (`--lines` if it wraps). */
+export const SHOUT = 'role-shout';
+
 /** A live figure on /stats: the number itself, in tabular figures. Strong ink. 40 → 48 → 60px. */
 export const STAT_FIGURE = 'role-stat-figure';
 
@@ -167,6 +173,8 @@ export const SURFACE = {
   neutralSolid: 'surface-neutral-solid',
   /** Orange-600 with white. “Featured”, “new”. */
   brandSolid: 'surface-brand-solid',
+  /** Yellow-300 with ink. A sticker slapped on a picture, like “(free!)” on the Wrapped page. */
+  sticker: 'surface-sticker',
 } as const;
 
 /** Decorative shimmer for short promo text, like the homepage news banner. Keeps the role and surface ink. */

@@ -2,6 +2,37 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Whether things may move: the visitor's system setting, until a page with a
+   motion control sets `data-motion` on the root (utils/useMotionAllowed.ts). */
+@custom-variant moving {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+  &:where([data-motion='on'] *) {
+    @slot;
+  }
+}
+@custom-variant still {
+  @media (prefers-reduced-motion: reduce) {
+    &:where(:root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+  &:where([data-motion='off'] *) {
+    @slot;
+  }
+}
+/* Pausing has to stop everything, including what was already on its way. */
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
 @config '../tailwind.config.js';
 
 @layer base {
@@ -75,6 +106,15 @@ pre.prism-code.language-json {
 
 @theme inline { 
   --animate-shiny-text: shiny-text 8s infinite;
+  --animate-float: float 5s ease-in-out infinite alternate;
+  @keyframes float {
+    from {
+      transform: translateY(-0.375rem) rotate(-1.5deg);
+    }
+    to {
+      transform: translateY(0.375rem) rotate(1.5deg);
+    }
+  }
   @keyframes shiny-text {
   0%, 90%, 100% {
     background-position: calc(-100% - var(--shiny-width)) 0;
@@ -263,6 +303,268 @@ pre.prism-code.language-json {
   --text-label: var(--on-surface-brand-solid);
   color: var(--on-surface-brand-solid);
 }
+@utility surface-sticker {
+  background-color: var(--surface-sticker);
+  border-color: transparent;
+  --text-strong: var(--on-surface-sticker);
+  --text-body: var(--on-surface-sticker);
+  --text-subtle: var(--on-surface-sticker);
+  --text-label: var(--on-surface-sticker);
+  color: var(--on-surface-sticker);
+}
+
+/* Chart series (DATA in components/styles/data.ts). They set `color`, so a
+   mark paints itself with bg-current, fill-current or stroke-current. */
+@utility data-lead {
+  color: var(--data-lead);
+}
+@utility data-compare {
+  color: var(--data-compare);
+}
+@utility data-context {
+  color: var(--data-context);
+}
+@utility data-rule {
+  color: var(--data-rule);
+}
+@utility data-lead-soft {
+  color: var(--data-lead-soft);
+}
+@utility data-lead-area {
+  color: var(--data-lead-area);
+}
+@utility data-compare-area {
+  color: var(--data-compare-area);
+}
+
+/* Full-screen bands (BAND in components/styles/data.ts). */
+@utility band-night {
+  background-color: var(--band-night);
+}
+@utility band-blue {
+  background-color: var(--band-blue);
+}
+@utility band-sky {
+  background-image: linear-gradient(var(--band-sky-from), var(--band-sky-to));
+}
+@utility band-ground {
+  background-color: var(--band-ground);
+}
+@utility band-dawn {
+  background-image: linear-gradient(
+    var(--band-dawn-from),
+    var(--band-dawn-to)
+  );
+}
+@utility band-dusk {
+  background-image: linear-gradient(
+    var(--band-dawn-to),
+    var(--band-dawn-from)
+  );
+}
+@utility band-day {
+  /* A stop's place is its hour out of 24. */
+  background-image: linear-gradient(
+    to right,
+    var(--day-midnight) 0%,
+    var(--day-midnight) 23%,
+    var(--day-twilight) 30%,
+    var(--day-sunrise) 35%,
+    var(--day-morning) 39%,
+    var(--day-sky) 46%,
+    var(--day-noon) 58%,
+    var(--day-sky) 70%,
+    var(--day-morning) 74%,
+    var(--day-sunrise) 78%,
+    var(--day-twilight) 84%,
+    var(--day-midnight) 92%
+  );
+}
+
+@utility week-veil {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--day-midnight) 86%, transparent) 40%,
+    transparent 68%
+  );
+}
+
+/* A pinned scene plays by itself (useSelfPlay) while the stage stays on
+   screen. The track's extra height is the pause on the finished picture, so
+   nobody scrolls past it by accident. With motion off there's no extra
+   scrolling. */
+@utility pin-track {
+  height: calc(100svh + var(--hold, 100svh));
+  @variant still {
+    height: auto;
+  }
+}
+@utility pin-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 40rem;
+  /* Clear of the site header, which stays on top. */
+  padding-top: 6rem;
+  /* Room for NextCue. */
+  padding-bottom: 5rem;
+  overflow: hidden;
+  @variant still {
+    position: relative;
+    height: auto;
+    min-height: max(100svh, 40rem);
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* The arrow in NextCue: a nudge down, then a rest. */
+@utility nudge-down {
+  @variant moving {
+    animation: nudge-down 1.6s ease-in-out infinite;
+  }
+}
+@keyframes nudge-down {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(0.3rem);
+  }
+  40% {
+    transform: translateY(-0.1rem);
+  }
+}
+
+/* The herd's canvas: stays on screen behind everything in its container, and
+   takes up no room. */
+@utility herd-stage {
+  --herd-height: max(100svh, 40rem);
+  position: sticky;
+  top: 0;
+  height: var(--herd-height);
+  margin-bottom: calc(-1 * var(--herd-height));
+  /* As tall as the page behind it, so the llamas scroll without redrawing. */
+  @variant still {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin-bottom: 0;
+  }
+}
+
+/* One llama in a crowd, the logo's shape in the current colour. Its row sets
+   --grown, so the ones at the back are smaller. */
+@utility crowd-llama {
+  display: block;
+  height: calc(var(--grown) * 3.25rem);
+  aspect-ratio: 49 / 68;
+  background-color: currentColor;
+  mask: url('/svg/tina-icon.svg') center / contain no-repeat;
+  transition: color 0.3s;
+  @media (width >= 48rem) {
+    height: calc(var(--grown) * 5rem);
+  }
+}
+@utility crowd-hop {
+  @variant moving {
+    animation: crowd-hop 0.7s ease-in-out 3 backwards;
+  }
+}
+@keyframes crowd-hop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-28%) rotate(-4deg);
+  }
+  75% {
+    transform: translateY(-7%);
+  }
+}
+/* What a llama shouts: pops out of its mouth, floats up, goes. */
+@utility crowd-word {
+  position: absolute;
+  bottom: 85%;
+  left: 60%;
+  z-index: 1;
+  border-radius: 0.75rem 0.75rem 0.75rem 0;
+  padding: 0.125rem 0.625rem;
+  white-space: nowrap;
+  opacity: 0;
+  @variant moving {
+    animation: crowd-word 1.9s ease-out backwards;
+  }
+}
+@keyframes crowd-word {
+  0% {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.2);
+  }
+  15%,
+  60% {
+    opacity: 1;
+    transform: translateY(-0.5rem) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3.5rem) scale(1);
+  }
+}
+
+/* A trading card's shine. The card moves its background with the pointer. */
+@utility card-foil {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    115deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-white) 55%, transparent) 46%,
+    color-mix(in srgb, var(--seafoam-200) 45%, transparent) 52%,
+    transparent 68%
+  );
+  background-size: 260% 100%;
+  mix-blend-mode: soft-light;
+}
+
+/* Digits that roll into place, like a counter. */
+@utility digit-window {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+@utility digit-reel {
+  display: block;
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  @variant still {
+    transition: none;
+  }
+}
+@utility digit {
+  display: block;
+  height: 1.1em;
+  line-height: 1.1em;
+}
+
+/* Tina, drawn by components/ui/tina. Her props carry their own colours. */
+@utility tina-clip {
+  & .llama {
+    fill: var(--orange-500);
+  }
+  & .shadow {
+    fill: color-mix(in srgb, var(--ink-900) 16%, transparent);
+    filter: none;
+  }
+  & .grass {
+    fill: var(--seafoam-700);
+  }
+  & [data-name="z"] {
+    fill: currentColor;
+  }
+}
 
 /* ──────────────────────────────────────────────────────────────────────────
    ROLES — every text style on the site, defined once. Components use the
@@ -299,6 +601,19 @@ pre.prism-code.language-json {
   /* @apply reorders utilities, so CARD_TITLE's ink can land after the
      gradient's transparent colour; the fill colour settles it. */
   -webkit-text-fill-color: transparent;
+}
+/* A single huge figure that is the point of a section, like “375,610” on the
+   Wrapped page. Ink, not orange: the chart beside it holds the colour. */
+@utility role-stat {
+  @apply font-ibm-plex font-semibold text-6xl sm:text-8xl xl:text-9xl leading-none tracking-tight text-strong;
+}
+/* One word as wide as its @container. Set --units to its length in letters. */
+@utility role-shout {
+  @apply font-ibm-plex font-semibold leading-none tracking-tight text-strong;
+  font-size: min(
+    calc(92cqw / (var(--units, 5) * 0.6)),
+    calc(100cqh / var(--lines, 1))
+  );
 }
 /* 18px on phones so it stays a step below CARD_TITLE (20px there). */
 @utility role-sub-heading {

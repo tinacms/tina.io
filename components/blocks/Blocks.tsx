@@ -13,6 +13,10 @@ import type {
 import FeatureCard from '../blocks-v2/featureCard/featureCard';
 import HeroV2 from '../blocks-v2/hero/hero';
 import MarkdownFeature from '../blocks-v2/markdownFeature/markdownFeature';
+import { WrappedCards } from '../blocks-v2/wrapped/WrappedCards';
+import { WrappedHero } from '../blocks-v2/wrapped/WrappedHero';
+import { WrappedStat } from '../blocks-v2/wrapped/WrappedStat';
+import { WrappedThanks } from '../blocks-v2/wrapped/WrappedThanks';
 import {
   BlockWrapper,
   ContentBlock,
@@ -142,12 +146,29 @@ const blockByType = (block: PageBlocks, index: number, recentPosts?) => {
       return <TestimonialsBlock data={block} />;
     case 'PageBlocksVersions':
       return <VersionsBlock data={block} />;
+    case 'PageBlocksWrappedHero':
+      return <WrappedHero data={block} />;
+    case 'PageBlocksWrappedStat':
+      return <WrappedStat data={block} />;
+    case 'PageBlocksWrappedCards':
+      return <WrappedCards data={block} />;
+    case 'PageBlocksWrappedThanks':
+      return <WrappedThanks data={block} />;
     case 'PageBlocksStats':
       return <StatsBlock data={block} />;
     default:
       return null;
   }
 };
+
+/** Blocks that draw their own full-width band, so BlockWrapper's gap would show between them. */
+const UNWRAPPED_BLOCKS = [
+  'PageBlocksFooterLinkContent',
+  'PageBlocksWrappedHero',
+  'PageBlocksWrappedStat',
+  'PageBlocksWrappedCards',
+  'PageBlocksWrappedThanks',
+];
 
 export const Blocks = ({
   blocks,
@@ -161,8 +182,7 @@ export const Blocks = ({
   }
 
   return blocks.map((block, index) => {
-    // FooterLinkContent blocks don't use BlockWrapper
-    if (block.__typename === 'PageBlocksFooterLinkContent') {
+    if (UNWRAPPED_BLOCKS.includes(block.__typename)) {
       return (
         <React.Fragment key={`${block.__typename}-${index}`}>
           {blockByType(block, index, recentPosts)}

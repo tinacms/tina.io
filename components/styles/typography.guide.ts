@@ -72,6 +72,18 @@ export const ROLE_GROUPS: RoleGroup[] = [
         notFor: { job: 'Headings inside cards', instead: 'CARD_TITLE' },
       },
       {
+        name: 'STAT',
+        example: '375,610',
+        useFor: 'One huge figure that is the point of its section.',
+        notFor: { job: 'Prices and numbers in cards', instead: 'CARD_TITLE' },
+      },
+      {
+        name: 'SHOUT',
+        example: 'Hola',
+        useFor: 'One decorative word that fills the width it’s given.',
+        notFor: { job: 'Anything a reader has to read', instead: 'STAT' },
+      },
+      {
         name: 'STAT_FIGURE',
         example: '1,700+',
         useFor: 'A live figure on /stats: the number, not its label.',
@@ -435,5 +447,11 @@ export const SURFACE_GUIDE: {
     example: 'Featured',
     role: 'EYEBROW',
     useFor: '“Featured”, “new”.',
+  },
+  {
+    name: 'sticker',
+    example: '(free!)',
+    role: 'SUB_HEADING',
+    useFor: 'A sticker slapped on a picture on the Wrapped page.',
   },
 ];

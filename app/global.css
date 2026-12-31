@@ -98,6 +98,14 @@
 :root {
   scroll-behavior: smooth;
   scroll-padding-top: 200px;
+  &[data-motion='off'] {
+    scroll-behavior: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:not([data-motion]) {
+      scroll-behavior: auto;
+    }
+  }
 
   /* ──────────────────────────────────────────────────────────────────────
      LAYER 1 — PRIMITIVES
@@ -213,6 +221,8 @@
   --surface-warning: var(--yellow-100);
   --on-surface-warning: var(--yellow-800); /* 6.4:1 */
   --border-warning: var(--yellow-300);
+  --surface-sticker: var(--yellow-300);
+  --on-surface-sticker: var(--ink-900);
   /* Form errors: a tinted box, like the other status messages, so an error
      can't pass for body text. */
   --surface-error: var(--red-50);
@@ -297,6 +307,37 @@
      underline on the selected tab and a faint divider under the row. */
   --tab-indicator: var(--orange-500);
   --tab-divider: color-mix(in srgb, var(--white) 12%, transparent);
+  /* Charts (DATA in components/styles/data.ts). Orange is the point, blue is
+     what it's compared with; the pair passes for colour-blind readers and is
+     3:1 or more on white. Context is 1.5:1, so those marks always carry a
+     label. */
+  --data-lead: var(--orange-500);
+  --data-compare: var(--blue-600);
+  --data-context: var(--slate-300);
+  --data-rule: var(--slate-200);
+  /* Lead at rest, beside a highlighted lead. */
+  --data-lead-soft: var(--orange-300);
+  /* Areas big enough to hold white text (4.7:1 and 4.6:1). */
+  --data-lead-area: var(--orange-600);
+  --data-compare-area: var(--blue-600);
+  /* Full-screen bands on /wrapped-*. Night and blue take ON_DARK; the rest
+     keep ink text. Day runs left to right, from midnight to midnight: put a
+     veil of night over it before writing on it. */
+  --band-night: var(--ink-900);
+  --band-blue: var(--blue-600);
+  --band-sky-from: var(--blue-300);
+  --band-sky-to: var(--blue-50);
+  --band-ground: var(--seafoam-400);
+  --band-dawn-from: var(--orange-50);
+  --band-dawn-to: var(--orange-200);
+  --day-midnight: #12112a;
+  --day-twilight: #3b2a63;
+  --day-sunrise: #f2784b;
+  --day-morning: #ffc79a;
+  --day-sky: #9fd4ff;
+  --day-noon: #7cc4ff;
+  --sun: var(--yellow-300);
+  --moon: #f4efe2;
   /* Keyboard focus on every button and control; white on dark bands. */
   /* Charts on /stats. Categorical slots in fixed order, checked for
      lightness, chroma, colour-blind separation and 3:1 against white.
@@ -396,6 +437,10 @@ html {
   min-width: 380px;
   width: 100%;
 }
+/* Pages with pinned scenes (TinaCMS Wrapped) fit narrower phones too. */
+html:has(.pin-track) {
+  min-width: 0;
+}
 
 .section {
   padding: var(--section-padding) 0;
@@ -479,4 +524,9 @@ h4 {
 
 #chatbase-bubble-button {
   z-index: 49 !important;
+}
+
+/* The chat prompt covers the end of a pinned chart. The chat button stays. */
+body:has(.pin-track) #chatbase-message-bubbles {
+  display: none !important;
 }

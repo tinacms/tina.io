@@ -552,8 +552,8 @@ const MobileNavMenu = ({
           toggleMenu();
           menuTabRef.current?.focus();
         })}
-        className={`fixed top-0 right-0 h-full w-[300px] bg-linear-to-t from-blue-50 to-white shadow-2xl z-50 transition ease-out duration-200 ${
-          menuOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed top-0 right-0 h-full w-[300px] bg-linear-to-t from-blue-50 to-white z-50 transition ease-out duration-200 ${
+          menuOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'
         } `}
       >
         <button

@@ -1,0 +1,764 @@
+{
+  "seo": {
+    "title": "TinaCMS Wrapped 2026: 10 numbers and a lot of llamas",
+    "description": "How people built and edited websites with TinaCMS in 2026: commits, countries, Astro, AI apps, hosting, and 4 llama statistics nobody asked for."
+  },
+  "blocks": [
+    {
+      "title": "TinaCMS Wrapped 2026",
+      "opening": "10 numbers about how people used TinaCMS this year, and 4 about llamas.",
+      "whoCounted": "These are the people using TinaCMS: the developers and editors behind thousands of websites. We left the SSW Consulting Team out wherever we could spot them.",
+      "word": "2026",
+      "llamaNote": "Each llama is 100 commits made to the TinaCMS ecosystem this year. Yes, they’re actually llamas.",
+      "firstStat": {
+        "stat": "378,519",
+        "meaning": "content commits made with TinaCMS in 2026",
+        "detail": "That’s one every 83 seconds, including while you were asleep.",
+        "takeaway": "The busiest month got 80% more commits a day than the quietest",
+        "perLlama": 100,
+        "months": [
+          {
+            "label": "Jan",
+            "days": 31,
+            "perDay": 740
+          },
+          {
+            "label": "Feb",
+            "days": 28,
+            "perDay": 858
+          },
+          {
+            "label": "Mar",
+            "days": 31,
+            "perDay": 895
+          },
+          {
+            "label": "Apr",
+            "days": 30,
+            "perDay": 890
+          },
+          {
+            "label": "May",
+            "days": 31,
+            "perDay": 917
+          },
+          {
+            "label": "Jun",
+            "days": 30,
+            "perDay": 1044
+          },
+          {
+            "label": "Jul",
+            "days": 31,
+            "perDay": 1180
+          },
+          {
+            "label": "Aug",
+            "days": 31,
+            "perDay": 1040
+          },
+          {
+            "label": "Sep",
+            "days": 30,
+            "perDay": 1334
+          },
+          {
+            "label": "Oct",
+            "days": 31,
+            "perDay": 1283
+          },
+          {
+            "label": "Nov",
+            "days": 30,
+            "perDay": 1212
+          },
+          {
+            "label": "Dec",
+            "days": 30.5,
+            "perDay": 1059
+          }
+        ],
+        "quietest": "a day in January",
+        "busiest": "a day in September",
+        "source": "GitHub",
+        "period": "Commits to GitHub through TinaCloud, Thu 1 Jan to Thu 31 Dec 2026.",
+        "whoCounted": "Excludes commits from the SSW Consulting Team.",
+        "articleUrl": "/reports/tinacms-wrapped-2026#378519-commits"
+      },
+      "_template": "wrappedHero"
+    },
+    {
+      "stat": "93%",
+      "meaning": "more commits this December than last December",
+      "detail": "From 565 more projects, so it isn’t one very anxious editor.",
+      "scene": [
+        {
+          "perLlama": 100,
+          "beforeName": "December 2025",
+          "afterName": "December 2026",
+          "what": "commits",
+          "before": 16747,
+          "after": 32326,
+          "secondWhat": "projects committed",
+          "secondBefore": 787,
+          "secondAfter": 1352,
+          "_template": "twoJars"
+        }
+      ],
+      "source": "GitHub",
+      "period": "Commits to GitHub through TinaCloud, Mon 1 to Wed 31 Dec 2025 and Tue 1 to Thu 31 Dec 2026, both until 12:30 pm on the last day.",
+      "whoCounted": "Excludes commits from the SSW Consulting Team.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#93-more-this-december",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "136",
+      "meaning": "countries where someone hit [Edit] on a live TinaCMS site",
+      "detail": "Click each country to view.",
+      "scene": [
+        {
+          "takeaway": "Nearly 1 in 4 editors is in the United States",
+          "unit": "%",
+          "places": [
+            {
+              "country": "United States",
+              "city": "New York",
+              "value": 23,
+              "latitude": 40.71,
+              "longitude": -74.01,
+              "clip": "pizza"
+            },
+            {
+              "country": "Germany",
+              "city": "Berlin",
+              "value": 7,
+              "latitude": 52.52,
+              "longitude": 13.4,
+              "clip": "pretzel"
+            },
+            {
+              "country": "United Kingdom",
+              "city": "London",
+              "value": 7,
+              "latitude": 51.51,
+              "longitude": -0.13,
+              "clip": "teacup"
+            },
+            {
+              "country": "France",
+              "city": "Paris",
+              "value": 5,
+              "latitude": 48.86,
+              "longitude": 2.35,
+              "clip": "baguette"
+            },
+            {
+              "country": "India",
+              "city": "Bengaluru",
+              "value": 4,
+              "latitude": 12.97,
+              "longitude": 77.59,
+              "clip": "cricket"
+            },
+            {
+              "country": "Spain",
+              "city": "Madrid",
+              "value": 4,
+              "latitude": 40.42,
+              "longitude": -3.7,
+              "clip": "guitar"
+            },
+            {
+              "country": "Netherlands",
+              "city": "Amsterdam",
+              "value": 3,
+              "latitude": 52.37,
+              "longitude": 4.9,
+              "clip": "dyke"
+            },
+            {
+              "country": "Australia",
+              "city": "Melbourne",
+              "value": 3,
+              "latitude": -37.81,
+              "longitude": 144.96,
+              "clip": "koala"
+            },
+            {
+              "country": "Canada",
+              "city": "Toronto",
+              "value": 3,
+              "latitude": 43.65,
+              "longitude": -79.38,
+              "clip": "hockey"
+            },
+            {
+              "country": "Italy",
+              "city": "Milan",
+              "value": 2,
+              "latitude": 45.46,
+              "longitude": 9.19,
+              "clip": "spaghetti"
+            },
+            {
+              "country": "China",
+              "city": "Shenzhen",
+              "value": 2,
+              "rank": 13,
+              "latitude": 22.54,
+              "longitude": 114.06,
+              "clip": "pandas",
+              "note": "We’re popular in China, too! Lots of people there use VPNs, so we ranked it by the time zone on their computer. By IP, it’s #40."
+            }
+          ],
+          "_template": "planet"
+        }
+      ],
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
+      "whoCounted": "People who saved a change on a live site, excluding SSW Consulting’s own. Location estimated based on IP, or on time zone for China.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#136-countries",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "66%",
+      "meaning": "of editors browse in English",
+      "detail": "The other third browse in 38 more languages. Real llamas mostly hum.",
+      "scene": [
+        {
+          "mainGreeting": "Hello",
+          "mainLanguage": "English",
+          "mainCount": 66,
+          "languages": [
+            {
+              "language": "German",
+              "count": 7,
+              "greetings": "Hallo"
+            },
+            {
+              "language": "Spanish",
+              "count": 5,
+              "greetings": "Hola"
+            },
+            {
+              "language": "French",
+              "count": 4,
+              "greetings": "Bonjour"
+            },
+            {
+              "language": "Chinese",
+              "count": 2,
+              "greetings": "你好"
+            },
+            {
+              "language": "Dutch",
+              "count": 2,
+              "greetings": "Hoi"
+            },
+            {
+              "language": "Portuguese",
+              "count": 2,
+              "greetings": "Olá"
+            },
+            {
+              "language": "Russian",
+              "count": 2,
+              "greetings": "Привет"
+            },
+            {
+              "language": "Italian",
+              "count": 1,
+              "greetings": "Ciao"
+            },
+            {
+              "language": "Czech",
+              "count": 1,
+              "greetings": "Ahoj"
+            },
+            {
+              "language": "Hungarian",
+              "count": 1,
+              "greetings": "Szia"
+            },
+            {
+              "language": "Japanese",
+              "count": 1,
+              "greetings": "こんにちは"
+            },
+            {
+              "language": "27 more",
+              "count": 6,
+              "greetings": "Cześć, 안녕하세요, Hej, Merhaba, Hei, Hallå"
+            }
+          ],
+          "_template": "chorus"
+        }
+      ],
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
+      "whoCounted": "Based on each editor’s browser language.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#66-in-english",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "28%",
+      "meaning": "of developers running TinaCMS locally now open it in an AI app",
+      "detail": "In March it was 2%. The robots have taken an interest in your CMS.",
+      "scene": [
+        {
+          "takeaway": "From 2% of developers to 28% in nine months",
+          "unit": "%",
+          "points": [
+            {
+              "label": "Mar",
+              "name": "March",
+              "value": 2
+            },
+            {
+              "label": "Apr",
+              "name": "April",
+              "value": 3
+            },
+            {
+              "label": "May",
+              "name": "May",
+              "value": 6
+            },
+            {
+              "label": "Jun",
+              "name": "June",
+              "value": 5
+            },
+            {
+              "label": "Jul",
+              "name": "July",
+              "value": 11
+            },
+            {
+              "label": "Aug",
+              "name": "August",
+              "value": 12
+            },
+            {
+              "label": "Sep",
+              "name": "September",
+              "value": 18
+            },
+            {
+              "label": "Oct",
+              "name": "October",
+              "value": 23
+            },
+            {
+              "label": "Nov",
+              "name": "November",
+              "value": 24
+            },
+            {
+              "label": "Dec",
+              "name": "December",
+              "value": 28
+            }
+          ],
+          "appsTitle": "Which AI app did people use in 2026?",
+          "apps": [
+            {
+              "app": "Claude",
+              "shares": "40, 45, 38, 57, 82, 88, 90, 92, 91, 95"
+            },
+            {
+              "app": "Cursor",
+              "shares": "60, 49, 36, 40, 18, 12, 10, 8, 6, 4"
+            },
+            {
+              "app": "Codex",
+              "shares": "0, 6, 26, 1, 0, 0, 0, 0, 0, 0"
+            },
+            {
+              "app": "Antigravity",
+              "shares": "0, 0, 0, 2, 0, 0, 0, 0, 3, 1"
+            }
+          ],
+          "_template": "climb",
+          "pickPrompt": "Pick a month"
+        }
+      ],
+      "source": "PostHog",
+      "period": "Sun 1 Mar to Thu 31 Dec 2026.",
+      "whoCounted": "Developers running TinaCMS on their own computer, which may include a few from the SSW Consulting Team.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#28-in-an-ai-app",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "73%",
+      "meaning": "of new TinaCMS projects now start with Astro",
+      "detail": "Astro and Next.js have swapped places since January. We made Astro the default in August, a month after everyone else had.",
+      "scene": [
+        {
+          "takeaway": "Astro passed Next.js in July",
+          "unit": "%",
+          "leadName": "Astro",
+          "compareName": "Next.js",
+          "points": [
+            {
+              "label": "Jan",
+              "value": 17,
+              "compareValue": 72
+            },
+            {
+              "label": "Feb",
+              "value": 24,
+              "compareValue": 60
+            },
+            {
+              "label": "Mar",
+              "value": 26,
+              "compareValue": 61
+            },
+            {
+              "label": "Apr",
+              "value": 26,
+              "compareValue": 61
+            },
+            {
+              "label": "May",
+              "value": 28,
+              "compareValue": 57
+            },
+            {
+              "label": "Jun",
+              "value": 44,
+              "compareValue": 44
+            },
+            {
+              "label": "Jul",
+              "value": 48,
+              "compareValue": 44
+            },
+            {
+              "label": "Aug",
+              "value": 65,
+              "compareValue": 28
+            },
+            {
+              "label": "Sep",
+              "value": 64,
+              "compareValue": 24
+            },
+            {
+              "label": "Oct",
+              "value": 67,
+              "compareValue": 19
+            },
+            {
+              "label": "Nov",
+              "value": 66,
+              "compareValue": 26
+            },
+            {
+              "label": "Dec",
+              "value": 73,
+              "compareValue": 18
+            }
+          ],
+          "events": [
+            {
+              "at": "Jul",
+              "text": "Astro passes Next.js"
+            },
+            {
+              "at": "Aug",
+              "text": "Astro becomes our default"
+            }
+          ],
+          "_template": "crossover"
+        }
+      ],
+      "source": "PostHog",
+      "period": "Thu 1 Jan to Thu 31 Dec 2026, by month.",
+      "whoCounted": "People creating a new project with create-tina-app. Excludes the SSW Consulting Team’s automated tests.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#73-astro",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "34%",
+      "meaning": "of sites on a hosting platform’s address are on Cloudflare",
+      "detail": "It was 23% before July. Vercel still leads, and may want to check its mirrors.",
+      "scene": [
+        {
+          "title": "The TinaCMS Hosting Grand Prix",
+          "takeaway": "Cloudflare is catching up with Vercel",
+          "unit": "%",
+          "beforeName": "March to June",
+          "afterName": "July to December",
+          "rows": [
+            {
+              "label": "Vercel",
+              "before": 54,
+              "after": 44
+            },
+            {
+              "label": "Cloudflare",
+              "before": 23,
+              "after": 34,
+              "highlight": true
+            },
+            {
+              "label": "Netlify",
+              "before": 18,
+              "after": 17
+            },
+            {
+              "label": "Others",
+              "before": 6,
+              "after": 5
+            }
+          ],
+          "_template": "race"
+        }
+      ],
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
+      "whoCounted": "Only counts live sites on a host’s own address, like vercel.app or pages.dev.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#34-cloudflare",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "86%",
+      "meaning": "of live TinaCMS sites run on TinaCloud",
+      "scene": [
+        {
+          "up": 86,
+          "down": 14,
+          "downLabel": "self-host their TinaCMS backends",
+          "downSticker": "(free!)",
+          "downNote": "TinaCMS is open source, so you can too.",
+          "_template": "liftOff"
+        }
+      ],
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
+      "whoCounted": "Live sites with at least one saved change. Excludes previews and SSW Consulting’s own sites.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#86-tinacloud",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "5 in 6",
+      "meaning": "edits happen Monday to Friday",
+      "detail": "Tuesday is the busiest day and 2 pm is the busiest hour. To whoever saved something at 5 am on a Sunday: are you okay?",
+      "scene": [
+        {
+          "takeaway": "A weekday gets about twice as many edits as a weekend day",
+          "days": [
+            {
+              "label": "Mon",
+              "hours": "410, 295, 200, 144, 121, 174, 270, 509, 792, 1962, 2659, 2579, 2505, 2809, 2911, 2824, 2434, 2129, 1404, 1370, 1268, 1422, 1053, 739",
+              "weekend": false
+            },
+            {
+              "label": "Tue",
+              "hours": "612, 378, 157, 220, 210, 124, 279, 457, 900, 2182, 2633, 3140, 2745, 3375, 3327, 3307, 3047, 2222, 1485, 1117, 1408, 1683, 1332, 974",
+              "weekend": false
+            },
+            {
+              "label": "Wed",
+              "hours": "597, 423, 251, 222, 179, 176, 201, 403, 964, 1764, 2686, 2827, 2629, 2665, 2995, 2951, 2934, 2453, 1581, 1157, 1041, 1341, 1299, 862",
+              "weekend": false
+            },
+            {
+              "label": "Thu",
+              "hours": "521, 326, 271, 224, 200, 201, 210, 424, 885, 2031, 2466, 2569, 2330, 2609, 3166, 2986, 2782, 2310, 1604, 1340, 1368, 1463, 1526, 739",
+              "weekend": false
+            },
+            {
+              "label": "Fri",
+              "hours": "392, 220, 225, 88, 178, 191, 232, 435, 873, 2121, 2634, 2973, 2574, 2816, 2874, 2642, 2189, 1723, 1146, 889, 948, 1076, 965, 614",
+              "weekend": false
+            },
+            {
+              "label": "Sat",
+              "hours": "385, 202, 246, 80, 109, 204, 280, 362, 493, 687, 746, 903, 888, 1012, 1202, 1285, 1393, 920, 767, 817, 925, 854, 837, 738",
+              "weekend": true
+            },
+            {
+              "label": "Sun",
+              "hours": "401, 237, 99, 73, 50, 45, 74, 179, 530, 842, 1024, 920, 959, 1129, 1070, 1108, 1079, 1039, 1069, 1168, 1389, 1122, 1105, 729",
+              "weekend": true
+            }
+          ],
+          "_template": "week"
+        }
+      ],
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
+      "whoCounted": "Saved changes on live TinaCMS sites, in each editor’s own time zone.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#5-in-6-on-a-weekday",
+      "_template": "wrappedStat"
+    },
+    {
+      "stat": "94%",
+      "meaning": "of editors use a desktop",
+      "scene": [
+        {
+          "desktop": 94,
+          "phone": 6,
+          "phoneLabel": "edit on their phones",
+          "phoneNote": "They’re probably on the train.",
+          "notification": "This is your stop!",
+          "_template": "toScale"
+        }
+      ],
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
+      "whoCounted": "People who saved a change on a live TinaCMS site. Some iPads report as desktops.",
+      "articleUrl": "/reports/tinacms-wrapped-2026#94-on-a-desktop",
+      "_template": "wrappedStat"
+    },
+    {
+      "title": "4 stats nobody asked for",
+      "opening": "The numbers are real, and so are the llama facts.",
+      "cards": [
+        {
+          "stat": "1,297 llamas",
+          "meaning": "How long the TinaCMS codebase is, printed out and measured nose to tail.",
+          "clip": "dance",
+          "workings": [
+            {
+              "label": "Lines of code",
+              "value": "367,615"
+            },
+            {
+              "label": "Printed at 6 lines to the inch",
+              "value": "1,556 m"
+            },
+            {
+              "label": "One llama, head to tail",
+              "value": "1.2 m"
+            },
+            {
+              "label": "Llamas",
+              "value": "1,297"
+            }
+          ],
+          "linkText": "The full math",
+          "linkUrl": "/reports/tinacms-wrapped-2026#1297-llamas-of-code"
+        },
+        {
+          "stat": "62 llamas",
+          "meaning": "Shaved, to make winter coats for all 48 people who wrote TinaCMS code this year.",
+          "clip": "shorn",
+          "workings": [
+            {
+              "label": "People who wrote code",
+              "value": "48"
+            },
+            {
+              "label": "Wool in one winter coat (our guess)",
+              "value": "4.5 lb"
+            },
+            {
+              "label": "Wool on one llama",
+              "value": "3.5 lb"
+            },
+            {
+              "label": "Cold llamas",
+              "value": "62"
+            }
+          ],
+          "linkText": "The full math",
+          "linkUrl": "/reports/tinacms-wrapped-2026#62-shaved-llamas"
+        },
+        {
+          "stat": "946 acres",
+          "meaning": "The grass you’d need to feed every llama at the top of this page. Central Park has 843.",
+          "clip": "pronk",
+          "workings": [
+            {
+              "label": "Llamas in “378,519”",
+              "value": "3,785"
+            },
+            {
+              "label": "Llamas an acre can feed",
+              "value": "4"
+            },
+            {
+              "label": "Central Park",
+              "value": "843 acres"
+            },
+            {
+              "label": "Grass",
+              "value": "946 acres"
+            }
+          ],
+          "linkText": "The full math",
+          "linkUrl": "/reports/tinacms-wrapped-2026#946-acres-of-lunch"
+        },
+        {
+          "stat": "634 to 1",
+          "meaning": "Pull requests we merged in the time it takes a llama to make one llama.",
+          "clip": "nap",
+          "workings": [
+            {
+              "label": "A llama’s pregnancy",
+              "value": "350 days"
+            },
+            {
+              "label": "Counted from",
+              "value": "16 January"
+            },
+            {
+              "label": "Pull requests merged",
+              "value": "634"
+            },
+            {
+              "label": "Baby llamas",
+              "value": "1"
+            }
+          ],
+          "linkText": "The full math",
+          "linkUrl": "/reports/tinacms-wrapped-2026#634-to-1"
+        }
+      ],
+      "_template": "wrappedCards"
+    },
+    {
+      "opening": "Thanks for all",
+      "totals": [
+        {
+          "value": 378519,
+          "what": "commits",
+          "shape": "llama"
+        },
+        {
+          "value": 7259,
+          "what": "projects",
+          "shape": "folder"
+        },
+        {
+          "value": 10320,
+          "what": "editors",
+          "shape": "pencil"
+        },
+        {
+          "value": 48786,
+          "what": "images",
+          "shape": "picture"
+        },
+        {
+          "value": 136,
+          "what": "countries",
+          "shape": "globe"
+        },
+        {
+          "value": 39,
+          "what": "languages",
+          "shape": "speech"
+        }
+      ],
+      "message": "Behind every number on this page are people making things that matter. Thank you for making it with TinaCMS, and for helping us create the best markdown CMS on the internet.",
+      "linkText": "Data nerd? Read the full report",
+      "linkUrl": "/reports/tinacms-wrapped-2026",
+      "_template": "wrappedThanks"
+    }
+  ]
+}
