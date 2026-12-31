@@ -38,6 +38,15 @@ interface BlogIndexPageClientProps {
   numberOfPages: number;
   postsForPageIndex: Post[];
   locale: Locale;
+  /** Overrides for a collection that reuses the blog layout, e.g. Reports. */
+  section?: BlogSection;
+}
+
+export interface BlogSection {
+  heading: string;
+  pagination: string;
+  /** Public path of the index, e.g. '/blog' or '/reports' */
+  basePath: string;
 }
 
 export default function BlogIndexPageClient({
@@ -45,15 +54,18 @@ export default function BlogIndexPageClient({
   postsForPageIndex: posts,
   numberOfPages: numPages,
   locale,
+  section,
 }: BlogIndexPageClientProps) {
   const strings = getUiStrings(locale);
   const prefix = LOCALE_ROUTE_CONFIG[locale].pathPrefix; // '' or '/zh'
+  const heading = section?.heading ?? strings.blogIndex.heading;
+  const basePath = section?.basePath ?? `${prefix}/blog`;
 
   return (
     <section className="p-6">
       <header className="text-center pt-8 pb-4">
         <h1 className={PAGE_TITLE}>
-          {strings.blogIndex.heading}
+          {heading}
           {strings.blogIndex.pageSuffix(pageIndex)}
         </h1>
       </header>
@@ -63,7 +75,7 @@ export default function BlogIndexPageClient({
             key={post.id}
             className="w-full flex flex-col gap-6 lg:gap-8 items-start mb-6 lg:mb-8"
           >
-            <DynamicLink href={`${prefix}/blog/${post._sys.filename}`} passHref>
+            <DynamicLink href={`${basePath}/${post._sys.filename}`} passHref>
               <h2 className={`${CARD_TITLE} ${TITLE_LINK}`}>
                 {unclipEmoji(post.title)}
               </h2>
@@ -89,9 +101,9 @@ export default function BlogIndexPageClient({
           <Pagination
             currentPage={pageIndex}
             numPages={numPages}
-            hrefFor={(page) => `${prefix}/blog/page/${page}`}
+            hrefFor={(page) => `${basePath}/page/${page}`}
             labels={{
-              pagination: strings.blogIndex.pagination,
+              pagination: section?.pagination ?? strings.blogIndex.pagination,
               previous: strings.blogIndex.previous,
               next: strings.blogIndex.next,
               page: strings.blogIndex.pageLabel,

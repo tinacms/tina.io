@@ -4,7 +4,7 @@ import client from 'tina/__generated__/client';
 import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
 import type { Locale } from 'utils/i18n/localeRouteConfig';
 
-function buildPost(fetchedPost: {
+export function buildPost(fetchedPost: {
   _sys: BlogPost['_sys'];
   id: string;
   title: string;

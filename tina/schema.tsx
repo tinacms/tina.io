@@ -22,6 +22,7 @@ import { footerCollection } from './collectionsSchema/footer';
 import { meetingLinksCollection } from './collectionsSchema/meetingLinks';
 import { navigationBarCollection } from './collectionsSchema/navigationBar';
 import { pagesCollection } from './collectionsSchema/pages';
+import { reportsCollection } from './collectionsSchema/reports';
 import { settingCollection } from './collectionsSchema/settings';
 import { whatsNewTinaCloudCollection } from './collectionsSchema/whatsNewTinaCloud';
 import { whatsNewTinaCMSCollection } from './collectionsSchema/whatsNewTinaCMS';
@@ -31,6 +32,7 @@ export const schema = defineSchema({
     pagesCollection as Collection,
     blogsCollection as Collection,
     blogsZhCollection as Collection,
+    reportsCollection as Collection,
     examplesCollection as Collection,
     meetingLinksCollection as Collection,
     whatsNewTinaCMSCollection as Collection,
