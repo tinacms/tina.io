@@ -4,7 +4,7 @@ seo:
   description: 'Where every number in TinaCMS Wrapped 2026 comes from, who we counted, what we can''t see, and how long a llama is.'
 title: 'TinaCMS Wrapped 2026: the full report'
 date: '2026-12-31T00:00:00.000Z'
-last_edited: '2026-12-31T00:00:00.000Z'
+last_edited: '2026-12-31T03:20:22.064Z'
 author: The TinaCMS Team
 prev: ''
 next: ''
@@ -12,7 +12,7 @@ next: ''
 
 TinaCMS Wrapped 2026 covers 10 stats about how people used TinaCMS this year, and 4 about llamas. This report shows how we put it all together.
 
-If you haven't seen it yet, [explore the interactive page](/wrapped-2026) or watch the video, which is under three minutes long:
+If you haven't seen it yet, [explore the interactive page](/wrapped-2026) or watch the video:
 
 <Youtube embedSrc="https://www.youtube.com/embed/R0kkbLAZd2U" caption="TinaCMS Wrapped 2026" minutes="3" />
 
@@ -20,30 +20,32 @@ If you haven't seen it yet, [explore the interactive page](/wrapped-2026) or wat
 
 ## Who's in the numbers
 
-We wanted to count people using TinaCMS on their own projects. We use it all day ourselves and would have won everything, so our own sites, our public demo and our automated tests are left out wherever we could spot them. The AI app number is the exception, and we explain why when we get there.
+We wanted to count people using TinaCMS on their own projects. The dev team uses it all day ourselves, so to prevent ourselves from winning everything, our own sites, our public demo and our automated tests are left out wherever we could spot them. The one exception is the AI app usage statistic - we'll explain why when we get there.
 
-The 10 numbers have two sources. Commits come from TinaCloud. Everything else comes from the usage data that TinaCMS sends us, and we didn't start collecting all of it on the same day. Every count stops at 12:30 pm Melbourne time on Thu 31 Dec 2026.
+We used 2 main sources for this report: TinaCloud and PostHog.
 
-| What we counted | Source | Counted from |
-| --- | --- | --- |
-| Commits, and the projects they went to | TinaCloud | Thu 1 Jan |
-| New projects | TinaCMS usage | Thu 1 Jan |
-| AI apps | TinaCMS usage | Sun 1 Mar |
-| Editors and live sites | TinaCMS usage | Mon 9 Mar |
+| What we counted                        | Source    | Counted from |
+| -------------------------------------- | --------- | ------------ |
+| Commits, and the projects they went to | TinaCloud | Thu 1 Jan    |
+| New projects                           | PostHog   | Thu 1 Jan    |
+| AI apps                                | PostHog   | Sun 1 Mar    |
+| Editors and live sites                 | PostHog   | Mon 9 Mar    |
 
 We only started recording saves in the editor on 9 March, so anything below about editors or live sites is missing the first 10 weeks of the year.
 
-We use three words in a fairly strict way. A `commit` is what TinaCloud makes in your Git repository each time someone saves a file. An `editor` is one browser that saved a change, which makes someone who edits on a laptop and a phone two `editors`, and someone who clears their cookies every morning a small crowd. A `live site` is a public address where someone saved a change, so previews and localhost don't count.
+One last thing: three vocabulary words. 
 
-Percentages are rounded to whole numbers, so some sets add up to 99 or 101.
+1. A `commit` is what TinaCloud makes in your Git repository each time someone saves a file. 
+2. An `editor` is one browser session that saved a change. This makes someone who edits on a laptop and a phone two `editors`, and someone who clears their cookies every morning a small crowd. 
+3. A `live site` is a public web address where someone saved a change. This means previews and localhost don't count.
 
-## The 10 numbers
+## The 10 Stats
 
 ### 378,519 commits
 
-That's every commit through TinaCloud between 1 January and 12:30 pm on 31 December, minus the ones we could tell were ours. That stretch has 31,494,600 seconds in it, which makes it one commit every 83 seconds.
+That's every commit from the community made through TinaCloud between 1 January and 12:30 pm on 31 December. 
 
-The chart shows commits a day instead of monthly totals, because February is short and our December stops half a day early.
+Take that number and divide it by the number of seconds in the period (31,494,600) and you get  one commit every 83 seconds.
 
 <BarChart
   title="Commits a day in each month of 2026"
@@ -63,6 +65,7 @@ The chart shows commits a day instead of monthly totals, because February is sho
     { label: "November", value: 1212, extra: 36374 },
     { label: "December", value: 1059, extra: 32326 }
   ]}
+  subtitle="The chart shows commits a day instead of monthly totals, because February is short and our December stops half a day early."
 />
 
 The Wrapped page says the busiest month got 80% more commits a day than the quietest. That's September against January, and 1,334 ÷ 740 = 1.8. Most of the difference is that more projects were committing: 934 of them did in January and 1,585 did in September.
@@ -212,11 +215,11 @@ Browsers say what sort of device they're on. 94% of editors were on a desktop or
 
 The Wrapped page finishes by thanking you for six totals. Three of them are above: 378,519 commits, 136 countries and 39 languages. The other three only show up at the end, so here's what they count:
 
-| Total | What it counts | From |
-| --- | --- | --- |
+| Total          | What it counts                                      | From      |
+| -------------- | --------------------------------------------------- | --------- |
 | 7,259 projects | Projects with at least one commit through TinaCloud | 1 January |
-| 10,320 editors | Browsers that saved a change on a live site | 9 March |
-| 48,786 images | Images uploaded to the media manager on a live site | 9 March |
+| 10,320 editors | Browsers that saved a change on a live site         | 9 March   |
+| 48,786 images  | Images uploaded to the media manager on a live site | 9 March   |
 
 They all stop at 12:30 pm on 31 December too, and our own projects and sites are left out.
 
@@ -253,4 +256,3 @@ If any number looks wrong to you, [start a discussion on GitHub](https://github.
 ## Wrapping up
 
 That's all for 2026. It's been a great year, and we're looking forward to big things in 2027. Thanks again for being a part of the herd. See you next year!
-
