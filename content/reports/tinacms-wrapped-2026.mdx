@@ -3,8 +3,8 @@ seo:
   title: 'TinaCMS Wrapped 2026: the full report'
   description: 'Where every number in TinaCMS Wrapped 2026 comes from, who we counted, what we can''t see, and how long a llama is.'
 title: 'TinaCMS Wrapped 2026: the full report'
-date: '2026-12-30T00:00:00.000Z'
-last_edited: '2026-12-30T00:00:00.000Z'
+date: '2026-12-31T00:00:00.000Z'
+last_edited: '2026-12-31T00:00:00.000Z'
 author: The TinaCMS Team
 prev: ''
 next: ''
@@ -16,11 +16,13 @@ If you haven't seen it yet, [explore the interactive page](/wrapped-2026) or wat
 
 <Youtube embedSrc="https://www.youtube.com/embed/VIDEO_ID" caption="TinaCMS Wrapped 2026" minutes="3" />
 
+*We made the video a few days before the end of December, then updated the numbers one more time so they run right up to 31 December. Some of them are a little higher here than in the video.*
+
 ## Who's in the numbers
 
 We wanted to count people using TinaCMS on their own projects. We use it all day ourselves and would have won everything, so our own sites, our public demo and our automated tests are left out wherever we could spot them. The AI app number is the exception, and we explain why when we get there.
 
-The 10 numbers have two sources. Commits come from TinaCloud. Everything else comes from the usage data that TinaCMS sends us, and we didn't start collecting all of it on the same day. Every count stops on Mon 28 Dec 2026.
+The 10 numbers have two sources. Commits come from TinaCloud. Everything else comes from the usage data that TinaCMS sends us, and we didn't start collecting all of it on the same day. Every count stops at 12:30 pm Melbourne time on Thu 31 Dec 2026.
 
 | What we counted | Source | Counted from |
 | --- | --- | --- |
@@ -37,11 +39,11 @@ Percentages are rounded to whole numbers, so some sets add up to 99 or 101.
 
 ## The 10 numbers
 
-### 375,610 commits
+### 378,519 commits
 
-That's every commit through TinaCloud between 1 January and 28 December, minus the ones we could tell were ours. Those 362 days have 31,276,800 seconds in them, which makes it one commit every 83 seconds.
+That's every commit through TinaCloud between 1 January and 12:30 pm on 31 December, minus the ones we could tell were ours. That stretch has 31,494,600 seconds in it, which makes it one commit every 83 seconds.
 
-The chart shows commits a day instead of monthly totals, because February is short and our December stops on the 28th.
+The chart shows commits a day instead of monthly totals, because February is short and our December stops half a day early.
 
 <BarChart
   title="Commits a day in each month of 2026"
@@ -59,30 +61,30 @@ The chart shows commits a day instead of monthly totals, because February is sho
     { label: "September", value: 1334, highlight: true, extra: 40025 },
     { label: "October", value: 1283, extra: 39782 },
     { label: "November", value: 1212, extra: 36374 },
-    { label: "December", value: 1051, extra: 29417 }
+    { label: "December", value: 1059, extra: 32326 }
   ]}
 />
 
 The Wrapped page says the busiest month got 80% more commits a day than the quietest. That's September against January, and 1,334 ÷ 740 = 1.8. Most of the difference is that more projects were committing: 934 of them did in January and 1,585 did in September.
 
-Picking the best and worst months is also the most flattering way to describe the year. January to March averaged 830 commits a day and October to December averaged 1,186, so a fairer figure for how much busier things got is 43%.
+Picking the best and worst months is also the most flattering way to describe the year. January to March averaged 830 commits a day and October to December averaged 1,185, so a fairer figure for how much busier things got is 43%.
 
-### 88% more this December
+### 93% more this December
 
-Leaving ours out again, TinaCloud made 29,417 commits between 1 and 28 December. In the same four weeks of 2025 it made 15,621.
+Leaving ours out again, TinaCloud made 32,326 commits between 1 December and 12:30 pm on the 31st. In the same stretch of 2025 it made 16,747.
 
 <BarChart
   title="Growth from December 2025 to December 2026"
-  subtitle="1 to 28 December in both years"
+  subtitle="1 to 31 December in both years, until 12:30 pm"
   unit="%"
   rows={[
-    { label: "Commits", value: 88, highlight: true },
-    { label: "Projects that committed", value: 73 },
-    { label: "Commits per project", value: 9 }
+    { label: "Commits", value: 93, highlight: true },
+    { label: "Projects that committed", value: 72 },
+    { label: "Commits per project", value: 12 }
   ]}
 />
 
-An 88% jump could have meant that the same projects were saving nearly twice as often. Mostly it's that there are more of them, with 1,279 projects committing this December and 738 last December. The average project only went from 21 commits to 23.
+A 93% jump could have meant that the same projects were saving nearly twice as often. Mostly it's that there are more of them, with 1,352 projects committing this December and 787 last December. The average project only went from 21 commits to 24.
 
 ### 136 countries
 
@@ -127,7 +129,7 @@ None of this says who wrote the content. We know which app the editor was open i
 
 ### 73% Astro
 
-When you make a new project with `create-tina-app`, you pick a starter. In January 17% of new projects picked an Astro one and 72% picked Next.js. By December it was 73% and 17%, so they've more or less swapped places.
+When you make a new project with `create-tina-app`, you pick a starter. In January 17% of new projects picked an Astro one and 72% picked Next.js. By December it was 73% and 18%, so they've more or less swapped places.
 
 <LineChart
   title="Starter picked for new TinaCMS projects"
@@ -147,7 +149,7 @@ When you make a new project with `create-tina-app`, you pick a starter. In Janua
     { label: "Sep", value: 64, compareValue: 24 },
     { label: "Oct", value: 67, compareValue: 19 },
     { label: "Nov", value: 66, compareValue: 26 },
-    { label: "Dec", value: 73, compareValue: 17 }
+    { label: "Dec", value: 73, compareValue: 18 }
   ]}
 />
 
@@ -185,7 +187,7 @@ We put every save on a live site into the editor's own time zone, then counted b
 
 <BarChart
   title="Share of saves on each day of the week"
-  subtitle="Saves on live sites, 9 March to 28 December 2026"
+  subtitle="Saves on live sites, 9 March to 31 December 2026"
   unit="%"
   rows={[
     { label: "Monday", value: 16, highlight: true },
@@ -208,43 +210,43 @@ Browsers say what sort of device they're on. 94% of editors were on a desktop or
 
 ### The totals at the end
 
-The Wrapped page finishes by thanking you for six totals. Three of them are above: 375,610 commits, 136 countries and 39 languages. The other three only show up at the end, so here's what they count:
+The Wrapped page finishes by thanking you for six totals. Three of them are above: 378,519 commits, 136 countries and 39 languages. The other three only show up at the end, so here's what they count:
 
 | Total | What it counts | From |
 | --- | --- | --- |
-| 7,213 projects | Projects with at least one commit through TinaCloud | 1 January |
-| 10,226 editors | Browsers that saved a change on a live site | 9 March |
-| 48,357 images | Images uploaded to the media manager on a live site | 9 March |
+| 7,259 projects | Projects with at least one commit through TinaCloud | 1 January |
+| 10,320 editors | Browsers that saved a change on a live site | 9 March |
+| 48,786 images | Images uploaded to the media manager on a live site | 9 March |
 
-They all stop on 28 December, and our own projects and sites are left out.
+They all stop at 12:30 pm on 31 December too, and our own projects and sites are left out.
 
 ## The llama math
 
-### 1,276 llamas of code
+### 1,297 llamas of code
 
-The [TinaCMS repository](https://github.com/tinacms/tinacms) has 361,652 lines of JavaScript, TypeScript and CSS in its packages. Printed at six lines to the inch, that's 1,531 metres of paper. A llama is about [1.2 metres from head to tail](https://animaldiversity.org/accounts/Lama_glama/), and 1,531 ÷ 1.2 = 1,276.
+The [TinaCMS repository](https://github.com/tinacms/tinacms) has 367,615 lines of JavaScript, TypeScript and CSS in its packages. Printed at six lines to the inch, that's 1,556 metres of paper. A llama is about [1.2 metres from head to tail](https://animaldiversity.org/accounts/Lama_glama/), and 1,556 ÷ 1.2 = 1,297.
 
-Llama length is highly contested. Other sources go up to 2 metres, and at that length the codebase is only 765 llamas long. We went with the zoologists, who also happen to give us the bigger number.
+Llama length is highly contested. Other sources go up to 2 metres, and at that length the codebase is only 778 llamas long. We went with the zoologists, who also happen to give us the bigger number.
 
 ### 62 shaved llamas
 
 48 people had a commit in the TinaCMS repository this year, and it seems like the least we could do to make each of them a winter coat. We think a coat takes about 4.5 lb of wool, which is a guess based on three yards of heavy cloth. A llama gives [2 to 5 lb of fleece](https://teagasc.ie/rural-economy/rural-development/diversification/llamas/) and we used 3.5 lb, the middle of that range. That makes 48 × 4.5 ÷ 3.5 = 62 llamas, all of them now cold.
 
-### 939 acres of lunch
+### 946 acres of lunch
 
-Each llama in the big "375,610" on the Wrapped page is 100 commits, which makes 3,756 llamas. An acre of good pasture feeds [about four of them](https://extension.rutgers.edu/fs917), which means they would need 939 acres. New York's Central Park is only [843](https://www.centralparknyc.org/about) acres, so we're going to need a lot of grass.
+Each llama in the big "378,519" on the Wrapped page is 100 commits, which makes 3,785 llamas. An acre of good pasture feeds [about four of them](https://extension.rutgers.edu/fs917), which means they would need 946 acres. New York's Central Park is only [843](https://www.centralparknyc.org/about) acres, so we're going to need a lot of grass.
 
-### 624 to 1
+### 634 to 1
 
-A llama pregnancy lasts for [about 350 days](https://extension.rutgers.edu/fs917). In the last 350 days, 624 pull requests were merged into the TinaCMS repository. A mama llama only makes one llama at a time (and hers doesn't need any follow-up fixes - shout out to mama llamas.)
+A llama pregnancy lasts for [about 350 days](https://extension.rutgers.edu/fs917). In the last 350 days, 634 pull requests were merged into the TinaCMS repository. A mama llama only makes one llama at a time (and hers doesn't need any follow-up fixes - shout out to mama llamas.)
 
 ## What we can't see
 
-If you host the backend yourself, your commits never pass through TinaCloud, so the real total is much higher than 375,610. We also can't count anyone who turned usage statistics off, for obvious reasons. [Here's what we collect](/telemetry) if you'd like to contribute to the development of the project and next year's Wrapped, by the way.
+If you host the backend yourself, your commits never pass through TinaCloud, so the real total is much higher than 378,519. We also can't count anyone who turned usage statistics off, for obvious reasons. [Here's what we collect](/telemetry) if you'd like to contribute to the development of the project and next year's Wrapped, by the way.
 
 We also don't know what you wrote. We count saves - your content is between you and your Git history.
 
-For 2026, we cut off data a few days early to get this report out, but starting next year, we'll have a full 365-day analysis. We'll also have cool new llama stats.
+For 2026, we took our numbers at 12:30 pm Melbourne time on 31 December to get this report out, so the last hours of the year are missing. Starting next year, we'll have a full 365-day analysis. We'll also have cool new llama stats.
 
 If any number looks wrong to you, [start a discussion on GitHub](https://github.com/tinacms/tinacms/discussions) and tell us. We'll check it, and work on a fix.
 

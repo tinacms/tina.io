@@ -11,7 +11,7 @@
       "word": "2026",
       "llamaNote": "Each llama is 100 commits made to the TinaCMS ecosystem this year. Yes, they’re actually llamas.",
       "firstStat": {
-        "stat": "375,610",
+        "stat": "378,519",
         "meaning": "content commits made with TinaCMS in 2026",
         "detail": "That’s one every 83 seconds, including while you were asleep.",
         "takeaway": "The busiest month got 80% more commits a day than the quietest",
@@ -74,41 +74,41 @@
           },
           {
             "label": "Dec",
-            "days": 28,
-            "perDay": 1051
+            "days": 30.5,
+            "perDay": 1059
           }
         ],
         "quietest": "a day in January",
         "busiest": "a day in September",
         "source": "GitHub",
-        "period": "Commits to GitHub through TinaCloud, Thu 1 Jan to Mon 28 Dec 2026.",
+        "period": "Commits to GitHub through TinaCloud, Thu 1 Jan to Thu 31 Dec 2026.",
         "whoCounted": "Excludes commits from the SSW Consulting Team.",
-        "articleUrl": "/reports/tinacms-wrapped-2026#375610-commits"
+        "articleUrl": "/reports/tinacms-wrapped-2026#378519-commits"
       },
       "_template": "wrappedHero"
     },
     {
-      "stat": "88%",
+      "stat": "93%",
       "meaning": "more commits this December than last December",
-      "detail": "From 541 more projects, so it isn’t one very anxious editor.",
+      "detail": "From 565 more projects, so it isn’t one very anxious editor.",
       "scene": [
         {
           "perLlama": 100,
           "beforeName": "December 2025",
           "afterName": "December 2026",
           "what": "commits",
-          "before": 15621,
-          "after": 29417,
+          "before": 16747,
+          "after": 32326,
           "secondWhat": "projects committed",
-          "secondBefore": 738,
-          "secondAfter": 1279,
+          "secondBefore": 787,
+          "secondAfter": 1352,
           "_template": "twoJars"
         }
       ],
       "source": "GitHub",
-      "period": "Commits to GitHub through TinaCloud, Mon 1 to Sun 28 Dec 2025 and Tue 1 to Mon 28 Dec 2026.",
+      "period": "Commits to GitHub through TinaCloud, Mon 1 to Wed 31 Dec 2025 and Tue 1 to Thu 31 Dec 2026, both until 12:30 pm on the last day.",
       "whoCounted": "Excludes commits from the SSW Consulting Team.",
-      "articleUrl": "/reports/tinacms-wrapped-2026#88-more-this-december",
+      "articleUrl": "/reports/tinacms-wrapped-2026#93-more-this-december",
       "_template": "wrappedStat"
     },
     {
@@ -215,7 +215,7 @@
         }
       ],
       "source": "PostHog",
-      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
       "whoCounted": "People who saved a change on a live site, excluding SSW Consulting’s own. Location estimated based on IP.",
       "articleUrl": "/reports/tinacms-wrapped-2026#136-countries",
       "_template": "wrappedStat"
@@ -295,7 +295,7 @@
         }
       ],
       "source": "PostHog",
-      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
       "whoCounted": "Based on each editor’s browser language.",
       "articleUrl": "/reports/tinacms-wrapped-2026#66-in-english",
       "_template": "wrappedStat"
@@ -384,7 +384,7 @@
         }
       ],
       "source": "PostHog",
-      "period": "Sun 1 Mar to Mon 28 Dec 2026.",
+      "period": "Sun 1 Mar to Thu 31 Dec 2026.",
       "whoCounted": "Developers running TinaCMS on their own computer, which may include a few from the SSW Consulting Team.",
       "articleUrl": "/reports/tinacms-wrapped-2026#28-in-an-ai-app",
       "_template": "wrappedStat"
@@ -458,7 +458,7 @@
             {
               "label": "Dec",
               "value": 73,
-              "compareValue": 17
+              "compareValue": 18
             }
           ],
           "events": [
@@ -475,7 +475,7 @@
         }
       ],
       "source": "PostHog",
-      "period": "Thu 1 Jan to Mon 28 Dec 2026, by month.",
+      "period": "Thu 1 Jan to Thu 31 Dec 2026, by month.",
       "whoCounted": "People creating a new project with create-tina-app. Excludes the SSW Consulting Team’s automated tests.",
       "articleUrl": "/reports/tinacms-wrapped-2026#73-astro",
       "_template": "wrappedStat"
@@ -518,7 +518,7 @@
         }
       ],
       "source": "PostHog",
-      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
       "whoCounted": "Only counts live sites on a host’s own address, like vercel.app or pages.dev.",
       "articleUrl": "/reports/tinacms-wrapped-2026#34-cloudflare",
       "_template": "wrappedStat"
@@ -537,7 +537,7 @@
         }
       ],
       "source": "PostHog",
-      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
       "whoCounted": "Live sites with at least one saved change. Excludes previews and SSW Consulting’s own sites.",
       "articleUrl": "/reports/tinacms-wrapped-2026#86-tinacloud",
       "_template": "wrappedStat"
@@ -552,22 +552,22 @@
           "days": [
             {
               "label": "Mon",
-              "hours": "410, 295, 200, 144, 121, 174, 270, 509, 777, 1955, 2655, 2537, 2484, 2787, 2891, 2788, 2415, 2075, 1373, 1347, 1226, 1388, 1040, 715",
+              "hours": "410, 295, 200, 144, 121, 174, 270, 509, 792, 1962, 2659, 2579, 2505, 2809, 2911, 2824, 2434, 2129, 1404, 1370, 1268, 1422, 1053, 739",
               "weekend": false
             },
             {
               "label": "Tue",
-              "hours": "591, 355, 151, 196, 183, 124, 270, 451, 889, 2160, 2599, 3041, 2707, 3287, 3248, 3261, 3013, 2168, 1446, 1039, 1379, 1635, 1305, 969",
+              "hours": "612, 378, 157, 220, 210, 124, 279, 457, 900, 2182, 2633, 3140, 2745, 3375, 3327, 3307, 3047, 2222, 1485, 1117, 1408, 1683, 1332, 974",
               "weekend": false
             },
             {
               "label": "Wed",
-              "hours": "586, 398, 232, 201, 145, 145, 190, 396, 932, 1734, 2526, 2718, 2529, 2593, 2906, 2877, 2903, 2413, 1559, 1138, 1026, 1328, 1297, 862",
+              "hours": "597, 423, 251, 222, 179, 176, 201, 403, 964, 1764, 2686, 2827, 2629, 2665, 2995, 2951, 2934, 2453, 1581, 1157, 1041, 1341, 1299, 862",
               "weekend": false
             },
             {
               "label": "Thu",
-              "hours": "519, 322, 271, 224, 200, 201, 201, 424, 883, 2028, 2466, 2569, 2330, 2609, 3166, 2986, 2782, 2310, 1604, 1340, 1368, 1463, 1526, 739",
+              "hours": "521, 326, 271, 224, 200, 201, 210, 424, 885, 2031, 2466, 2569, 2330, 2609, 3166, 2986, 2782, 2310, 1604, 1340, 1368, 1463, 1526, 739",
               "weekend": false
             },
             {
@@ -590,7 +590,7 @@
         }
       ],
       "source": "PostHog",
-      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
       "whoCounted": "Saved changes on live TinaCMS sites, in each editor’s own time zone.",
       "articleUrl": "/reports/tinacms-wrapped-2026#5-in-6-on-a-weekday",
       "_template": "wrappedStat"
@@ -609,7 +609,7 @@
         }
       ],
       "source": "PostHog",
-      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "period": "Mon 9 Mar to Thu 31 Dec 2026.",
       "whoCounted": "People who saved a change on a live TinaCMS site. Some iPads report as desktops.",
       "articleUrl": "/reports/tinacms-wrapped-2026#94-on-a-desktop",
       "_template": "wrappedStat"
@@ -619,17 +619,17 @@
       "opening": "The numbers are real, and so are the llama facts.",
       "cards": [
         {
-          "stat": "1,276 llamas",
+          "stat": "1,297 llamas",
           "meaning": "How long the TinaCMS codebase is, printed out and measured nose to tail.",
           "clip": "dance",
           "workings": [
             {
               "label": "Lines of code",
-              "value": "361,652"
+              "value": "367,615"
             },
             {
               "label": "Printed at 6 lines to the inch",
-              "value": "1,531 m"
+              "value": "1,556 m"
             },
             {
               "label": "One llama, head to tail",
@@ -637,11 +637,11 @@
             },
             {
               "label": "Llamas",
-              "value": "1,276"
+              "value": "1,297"
             }
           ],
           "linkText": "The full math",
-          "linkUrl": "/reports/tinacms-wrapped-2026#1276-llamas-of-code"
+          "linkUrl": "/reports/tinacms-wrapped-2026#1297-llamas-of-code"
         },
         {
           "stat": "62 llamas",
@@ -669,13 +669,13 @@
           "linkUrl": "/reports/tinacms-wrapped-2026#62-shaved-llamas"
         },
         {
-          "stat": "939 acres",
+          "stat": "946 acres",
           "meaning": "The grass you’d need to feed every llama at the top of this page. Central Park has 843.",
           "clip": "pronk",
           "workings": [
             {
-              "label": "Llamas in “375,610”",
-              "value": "3,756"
+              "label": "Llamas in “378,519”",
+              "value": "3,785"
             },
             {
               "label": "Llamas an acre can feed",
@@ -687,14 +687,14 @@
             },
             {
               "label": "Grass",
-              "value": "939 acres"
+              "value": "946 acres"
             }
           ],
           "linkText": "The full math",
-          "linkUrl": "/reports/tinacms-wrapped-2026#939-acres-of-lunch"
+          "linkUrl": "/reports/tinacms-wrapped-2026#946-acres-of-lunch"
         },
         {
-          "stat": "624 to 1",
+          "stat": "634 to 1",
           "meaning": "Pull requests we merged in the time it takes a llama to make one llama.",
           "clip": "nap",
           "workings": [
@@ -704,11 +704,11 @@
             },
             {
               "label": "Counted from",
-              "value": "13 January"
+              "value": "16 January"
             },
             {
               "label": "Pull requests merged",
-              "value": "624"
+              "value": "634"
             },
             {
               "label": "Baby llamas",
@@ -716,7 +716,7 @@
             }
           ],
           "linkText": "The full math",
-          "linkUrl": "/reports/tinacms-wrapped-2026#624-to-1"
+          "linkUrl": "/reports/tinacms-wrapped-2026#634-to-1"
         }
       ],
       "_template": "wrappedCards"
@@ -725,22 +725,22 @@
       "opening": "Thanks for all",
       "totals": [
         {
-          "value": 375610,
+          "value": 378519,
           "what": "commits",
           "shape": "llama"
         },
         {
-          "value": 7213,
+          "value": 7259,
           "what": "projects",
           "shape": "folder"
         },
         {
-          "value": 10226,
+          "value": 10320,
           "what": "editors",
           "shape": "pencil"
         },
         {
-          "value": 48357,
+          "value": 48786,
           "what": "images",
           "shape": "picture"
         },

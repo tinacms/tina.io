@@ -26,7 +26,7 @@ import { useReveal } from './motion/useReveal';
 import { useTour } from './motion/useTour';
 
 /** As many as at the top of the page, where each one is a hundred commits. */
-const LLAMAS = 3756;
+const LLAMAS = 3785;
 const STOP_MS = 3600;
 const REGROUP_SECONDS = 1.5;
 const COUNT_SECONDS = 1;

@@ -155,7 +155,7 @@ export const extremes = (months: Month[]) => {
 
 /**
  * A pile of llamas per month. A pile is as wide as its month is long and as tall
- * as its average day was busy, so 28 days of December don't look like a slump.
+ * as its average day was busy, so a short February doesn't look like a slump.
  */
 export const monthPiles = (
   months: Month[],
