@@ -63,3 +63,35 @@ export const BACKEND_QUERY = `SELECT count() AS live_sites, countIf(backend = 't
 
 /** Images uploaded through the media manager on live sites. */
 export const IMAGES_QUERY = `SELECT sum(toFloat(properties.fileCount)) AS images, uniq(person_id) AS uploaders FROM events WHERE event = 'media-manager-content-uploaded' AND ${WINDOW} AND ${LIVE} AND match(lower(coalesce(toString(properties.fileType), '')), '${IMAGES_ONLY}')`;
+
+// ─── Series and breakdowns for the charts ────────────────────────────────
+// Each returns one row per day or per kind. The publishing rules still apply
+// per row: a day or a slice resting on fewer than 50 is folded or hidden.
+// Daily series cover whole UTC days only, so the first and last bars aren't
+// half days.
+
+const WHOLE_DAYS = `toDate(timestamp) >= today() - ${STATS_WINDOW_DAYS} AND toDate(timestamp) < today()`;
+
+/** Editors and saves on live sites, per UTC day. */
+export const DAILY_EDITING_QUERY = `SELECT toString(toDate(timestamp)) AS day, uniq(person_id) AS editors, count() AS saves FROM events WHERE event = 'saved-content' AND ${WHOLE_DAYS} AND ${LIVE} GROUP BY day ORDER BY day`;
+
+/** Commits through TinaCloud, without our own organisations, per UTC day. */
+export const DAILY_COMMITS_QUERY = `SELECT toString(toDate(timestamp)) AS day, countIf(NOT match(lower(concat(coalesce(toString(properties.repo), ''), ' ', coalesce(toString(properties.email), ''))), '${OWN_COMMIT}')) AS commits FROM events WHERE event = 'user-commited' AND ${WHOLE_DAYS} GROUP BY day ORDER BY day`;
+
+/** Editors on live sites by country code. */
+export const COUNTRIES_QUERY = `SELECT coalesce(properties.$geoip_country_code, '') AS kind, uniq(person_id) AS n FROM events WHERE event = 'saved-content' AND ${WINDOW} AND ${LIVE} GROUP BY kind ORDER BY n DESC LIMIT 25`;
+
+/** Editors on live sites by browser language. */
+export const LANGUAGES_QUERY = `SELECT coalesce(properties.$browser_language_prefix, '') AS kind, uniq(person_id) AS n FROM events WHERE event = 'saved-content' AND ${WINDOW} AND ${LIVE} GROUP BY kind ORDER BY n DESC LIMIT 25`;
+
+/** Editors on live sites by device type. */
+export const DEVICES_QUERY = `SELECT lower(coalesce(properties.$device_type, '')) AS kind, uniq(person_id) AS n FROM events WHERE event = 'saved-content' AND ${WINDOW} AND ${LIVE} GROUP BY kind ORDER BY n DESC`;
+
+/** Live sites on a hosting platform's own address, by platform. */
+export const PLATFORMS_QUERY = String.raw`SELECT platform AS kind, uniqExact(site) AS n FROM (SELECT multiIf(match(h, '\\.vercel\\.app$'), 'vercel', match(h, '\\.netlify\\.app$'), 'netlify', match(h, '\\.(pages|workers)\\.dev$'), 'cloudflare', match(h, '\\.github\\.io$'), 'github-pages', match(h, '\\.azurestaticapps\\.net$|azurewebsites\\.net$'), 'azure', match(h, '\\.(amplifyapp|cloudfront)\\.'), 'aws', 'own') AS platform, multiIf(match(h, '\\.netlify\\.app$'), replaceRegexpOne(h, '^.*--', ''), match(h, '\\.(pages|workers)\\.dev$'), extract(h, '([^.]+\\.(pages|workers)\\.dev)$'), h) AS site FROM (SELECT ${HOST} AS h FROM events WHERE event = 'saved-content' AND ${WINDOW} AND ${LIVE_NOT_PREVIEW})) WHERE platform != 'own' GROUP BY kind ORDER BY n DESC`;
+
+/** Developers opening the admin locally in an AI app, by app. */
+export const AI_APP_BREAKDOWN_QUERY = `SELECT multiIf(match(ua, 'Claude/'), 'claude', match(ua, 'Cursor/'), 'cursor', match(ua, '(?i)codex'), 'codex', match(ua, '(?i)antigravity'), 'antigravity', 'windsurf') AS kind, uniq(person_id) AS n FROM (SELECT person_id, toString(properties.$raw_user_agent) AS ua FROM events WHERE event = 'tina-cms-started' AND ${WINDOW} AND match(coalesce(properties.$host, ''), '${LOCAL_HOST}') AND match(toString(properties.$raw_user_agent), '${AI_APP}')) GROUP BY kind ORDER BY n DESC`;
+
+/** New create-tina-app projects by starter template. */
+export const TEMPLATES_QUERY = `SELECT lower(coalesce(toString(properties.template), '')) AS kind, count() AS n FROM events WHERE event = 'create-tina-app-finished' AND ${WINDOW} AND NOT (properties['os-platform'] = 'linux' AND properties.$geoip_country_code = 'US' AND properties['os-distro'] = 'Ubuntu') GROUP BY kind ORDER BY n DESC`;

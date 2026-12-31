@@ -1,22 +1,46 @@
-import { runHogQL } from './posthog';
+import { type HogQLGroupRow, runHogQL, runHogQLGroups } from './posthog';
 import {
-  fetchGitHubStars,
+  fetchGitHubRepo,
+  fetchNpmDailyDownloads,
   fetchNpmDownloads,
   GITHUB_REPO,
   NPM_PACKAGES,
+  sumIntoWeeks,
 } from './publicSources';
-import { publishCount, publishDistinct, publishShare } from './publish';
 import {
+  type CountedKind,
+  publishBreakdown,
+  publishCount,
+  publishDistinct,
+  publishSeries,
+  publishShare,
+} from './publish';
+import {
+  AI_APP_BREAKDOWN_QUERY,
   AI_APPS_QUERY,
   BACKEND_QUERY,
   COMMITS_QUERY,
+  COUNTRIES_QUERY,
+  DAILY_COMMITS_QUERY,
+  DAILY_EDITING_QUERY,
+  DEVICES_QUERY,
   EDITING_QUERY,
   HOSTING_QUERY,
   IMAGES_QUERY,
+  LANGUAGES_QUERY,
   NEW_PROJECTS_QUERY,
+  PLATFORMS_QUERY,
   STATS_WINDOW_DAYS,
+  TEMPLATES_QUERY,
 } from './queries';
-import type { LiveStat, LiveStats } from './types';
+import type {
+  LiveBreakdown,
+  LiveCharts,
+  LiveSeries,
+  LiveStat,
+  LiveStats,
+  SeriesPoint,
+} from './types';
 
 const LIVE_SITES_ONLY =
   'Excludes local development, previews and SSW Consulting’s own sites.';
@@ -80,7 +104,7 @@ export async function getLiveStats(): Promise<LiveStats> {
     hosting,
     backend,
     images,
-    stars,
+    github,
     ...downloads
   ] = await Promise.all([
     runHogQL(EDITING_QUERY),
@@ -90,9 +114,140 @@ export async function getLiveStats(): Promise<LiveStats> {
     runHogQL(HOSTING_QUERY),
     runHogQL(BACKEND_QUERY),
     runHogQL(IMAGES_QUERY),
-    fetchGitHubStars(),
+    fetchGitHubRepo(),
     ...NPM_PACKAGES.map(fetchNpmDownloads),
   ]);
+  const stars = github?.stars ?? null;
+
+  const [
+    dailyEditing,
+    dailyCommits,
+    countries,
+    languages,
+    devices,
+    platforms,
+    aiAppKinds,
+    templates,
+    ...npmDays
+  ] = await Promise.all([
+    runHogQLGroups(DAILY_EDITING_QUERY),
+    runHogQLGroups(DAILY_COMMITS_QUERY),
+    runHogQLGroups(COUNTRIES_QUERY),
+    runHogQLGroups(LANGUAGES_QUERY),
+    runHogQLGroups(DEVICES_QUERY),
+    runHogQLGroups(PLATFORMS_QUERY),
+    runHogQLGroups(AI_APP_BREAKDOWN_QUERY),
+    runHogQLGroups(TEMPLATES_QUERY),
+    ...NPM_PACKAGES.map(fetchNpmDailyDownloads),
+  ]);
+
+  const charts: LiveCharts = {
+    dailyEditors: dailySeries(
+      'daily-editors',
+      'editors',
+      dailyEditing,
+      'editors',
+    ),
+    dailySaves: dailySeries('daily-saves', 'saves', dailyEditing, 'saves'),
+    dailyCommits: dailySeries(
+      'daily-commits',
+      'commits',
+      dailyCommits,
+      'commits',
+    ),
+    npmDaily: npmSeries(npmDays, (days) => days.slice(-STATS_WINDOW_DAYS)),
+    npmWeekly: npmSeries(npmDays, sumIntoWeeks),
+    countries: breakdown(
+      'countries',
+      'editors',
+      counted(countries),
+      editing?.editors,
+      {
+        label: regionName,
+        maxNamed: 9,
+      },
+    ),
+    languages: breakdown(
+      'languages',
+      'editors',
+      counted(languages),
+      editing?.editors,
+      {
+        label: languageName,
+        maxNamed: 6,
+      },
+    ),
+    devices: breakdown(
+      'devices',
+      'editors',
+      counted(devices),
+      editing?.editors,
+      {
+        label: (key) => DEVICE_NAMES[key] ?? null,
+      },
+    ),
+    platforms: breakdown(
+      'platforms',
+      'live sites on a hosting platform’s address',
+      counted(platforms),
+      hosting?.platform_sites,
+      {
+        label: (key) => PLATFORM_NAMES[key] ?? null,
+        otherLabel: 'Other hosts',
+      },
+    ),
+    backends: breakdown(
+      'backends',
+      'live sites',
+      backend
+        ? [
+            { key: 'tinacloud', count: backend.tinacloud_sites },
+            {
+              key: 'self-hosted',
+              count:
+                backend.live_sites == null || backend.tinacloud_sites == null
+                  ? null
+                  : backend.live_sites - backend.tinacloud_sites,
+            },
+          ]
+        : [],
+      backend?.live_sites,
+      { label: (key) => BACKEND_NAMES[key] ?? null },
+    ),
+    aiApps: breakdown(
+      'ai-apps',
+      'developers running TinaCMS locally',
+      aiApps
+        ? [
+            ...counted(aiAppKinds),
+            {
+              key: 'none',
+              count:
+                aiApps.local_developers == null ||
+                aiApps.ai_app_developers == null
+                  ? null
+                  : aiApps.local_developers - aiApps.ai_app_developers,
+            },
+          ]
+        : [],
+      aiApps?.local_developers,
+      {
+        label: (key) => AI_APP_NAMES[key] ?? null,
+        otherLabel: 'Other AI apps',
+      },
+    ),
+    templates: breakdown(
+      'templates',
+      'new projects from create-tina-app',
+      counted(templates),
+      newProjects?.new_projects,
+      {
+        label: (key) => TEMPLATE_NAMES[key] ?? null,
+        otherLabel: 'Other starters',
+      },
+    ),
+    github,
+  };
 
   return {
     generatedAt: new Date().toISOString(),
@@ -223,5 +378,117 @@ export async function getLiveStats(): Promise<LiveStats> {
         ],
       },
     ],
+    charts,
   };
+}
+
+const DEVICE_NAMES: Record<string, string> = {
+  desktop: 'Desktop',
+  mobile: 'Phone',
+  tablet: 'Tablet',
+};
+
+const PLATFORM_NAMES: Record<string, string> = {
+  vercel: 'Vercel',
+  cloudflare: 'Cloudflare',
+  netlify: 'Netlify',
+  'github-pages': 'GitHub Pages',
+  azure: 'Azure',
+  aws: 'AWS',
+};
+
+const BACKEND_NAMES: Record<string, string> = {
+  tinacloud: 'TinaCloud',
+  'self-hosted': 'Self-hosted',
+};
+
+const AI_APP_NAMES: Record<string, string> = {
+  claude: 'Claude',
+  cursor: 'Cursor',
+  codex: 'Codex',
+  antigravity: 'Antigravity',
+  windsurf: 'Windsurf',
+  none: 'No AI app',
+};
+
+const TEMPLATE_NAMES: Record<string, string> = {
+  'tina-astro-starter': 'Astro',
+  'tina-nextjs-starter': 'Next.js',
+  'tina-hugo-starter': 'Hugo',
+  'tina-remix-starter': 'Remix',
+  tinasaurus: 'Docusaurus',
+  basic: 'Basic',
+  'tina-docs': 'Tina Docs',
+};
+
+function regionName(code: string): string | null {
+  return displayName('region', code.toUpperCase());
+}
+
+function languageName(code: string): string | null {
+  return displayName('language', code.toLowerCase());
+}
+
+function displayName(type: 'region' | 'language', code: string): string | null {
+  try {
+    const name = new Intl.DisplayNames(['en'], { type }).of(code);
+    return name && name !== code ? name : null;
+  } catch {
+    return null;
+  }
+}
+
+function counted(rows: HogQLGroupRow[] | null): CountedKind[] {
+  return (rows ?? []).map((row) => ({ key: row.key, count: row.values.n }));
+}
+
+function breakdown(
+  id: string,
+  of: string,
+  parts: CountedKind[],
+  whole: number | null | undefined,
+  options: Parameters<typeof publishBreakdown>[2],
+): LiveBreakdown | null {
+  const slices = publishBreakdown(parts, whole, options);
+  return slices?.length ? { id, of, slices, source: 'PostHog' } : null;
+}
+
+function dailySeries(
+  id: string,
+  label: string,
+  rows: HogQLGroupRow[] | null,
+  column: string,
+): LiveSeries | null {
+  if (!rows?.length) {
+    return null;
+  }
+  return {
+    id,
+    label,
+    atLeast: true,
+    points: publishSeries(
+      rows.map((row) => ({ date: row.key, count: row.values[column] })),
+    ),
+    source: 'PostHog',
+  };
+}
+
+function npmSeries(
+  perPackage: (SeriesPoint[] | null)[],
+  shape: (days: SeriesPoint[]) => SeriesPoint[],
+): LiveSeries[] {
+  return NPM_PACKAGES.flatMap((name, i): LiveSeries[] => {
+    const days = perPackage[i];
+    return days?.length
+      ? [
+          {
+            id: `npm-${name}`,
+            label: name,
+            atLeast: false,
+            points: shape(days),
+            source: 'npm',
+          },
+        ]
+      : [];
+  });
 }

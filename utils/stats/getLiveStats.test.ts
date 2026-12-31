@@ -1,12 +1,16 @@
 import { getLiveStats } from './getLiveStats';
 import {
+  AI_APP_BREAKDOWN_QUERY,
   AI_APPS_QUERY,
   BACKEND_QUERY,
   COMMITS_QUERY,
+  COUNTRIES_QUERY,
+  DAILY_EDITING_QUERY,
   EDITING_QUERY,
   HOSTING_QUERY,
   IMAGES_QUERY,
   NEW_PROJECTS_QUERY,
+  PLATFORMS_QUERY,
 } from './queries';
 
 const ROWS = {
@@ -26,6 +30,40 @@ const ROWS = {
   [IMAGES_QUERY]: { images: 6789, uploaders: 300 },
 };
 
+// Grouped results, as [first column, ...numbers]. Made-up figures.
+const GROUPS: Record<string, { columns: string[]; results: unknown[][] }> = {
+  [DAILY_EDITING_QUERY]: {
+    columns: ['day', 'editors', 'saves'],
+    results: [
+      ['2026-12-01', 123, 900],
+      ['2026-12-02', 40, 300],
+    ],
+  },
+  [COUNTRIES_QUERY]: {
+    columns: ['kind', 'n'],
+    results: [
+      ['US', 700],
+      ['DE', 300],
+      ['NZ', 20],
+    ],
+  },
+  [PLATFORMS_QUERY]: {
+    columns: ['kind', 'n'],
+    results: [
+      ['vercel', 200],
+      ['cloudflare', 120],
+      ['netlify', 30],
+    ],
+  },
+  [AI_APP_BREAKDOWN_QUERY]: {
+    columns: ['kind', 'n'],
+    results: [
+      ['claude', 250],
+      ['cursor', 50],
+    ],
+  },
+};
+
 function byId(stats: Awaited<ReturnType<typeof getLiveStats>>) {
   return Object.fromEntries(
     stats.groups.flatMap((g) => g.stats).map((s) => [s.id, s]),
@@ -40,7 +78,11 @@ describe('getLiveStats', () => {
   function serve(rows: Record<string, Record<string, number>>) {
     global.fetch = jest.fn(async (url: string, init?: RequestInit) => {
       if (url.includes('posthog.com')) {
-        const row = rows[JSON.parse(String(init?.body)).query.query];
+        const query = JSON.parse(String(init?.body)).query.query;
+        if (GROUPS[query] && Object.keys(rows).length) {
+          return { ok: true, json: async () => GROUPS[query] };
+        }
+        const row = rows[query];
         return row
           ? {
               ok: true,
@@ -51,10 +93,28 @@ describe('getLiveStats', () => {
             }
           : { ok: false, status: 500 };
       }
+      if (url.includes('api.npmjs.org/downloads/range')) {
+        return {
+          ok: true,
+          json: async () => ({
+            downloads: Array.from({ length: 35 }, (_, i) => ({
+              day: `2026-11-${String(i + 1).padStart(2, '0')}`,
+              downloads: 1000,
+            })),
+          }),
+        };
+      }
       if (url.includes('api.npmjs.org')) {
         return { ok: true, json: async () => ({ downloads: 123456 }) };
       }
-      return { ok: true, json: async () => ({ stargazers_count: 9876 }) };
+      return {
+        ok: true,
+        json: async () => ({
+          stargazers_count: 9876,
+          forks_count: 543,
+          open_issues_count: 210,
+        }),
+      };
     }) as unknown as typeof fetch;
   }
 
@@ -109,5 +169,54 @@ describe('getLiveStats', () => {
     const stats = byId(await getLiveStats());
 
     expect(stats.astro.value).toBeNull();
+  });
+
+  it('publishes daily series with the same rules', async () => {
+    const { charts } = await getLiveStats();
+
+    expect(charts.dailyEditors?.points).toEqual([
+      { date: '2026-12-01', value: 120 },
+      { date: '2026-12-02', value: null },
+    ]);
+    expect(charts.dailySaves?.points[0].value).toBe(900);
+    expect(charts.dailyCommits).toBeNull();
+  });
+
+  it('names only slices resting on 50 or more', async () => {
+    const { charts } = await getLiveStats();
+
+    expect(charts.countries?.slices).toEqual([
+      { id: 'US', label: 'United States', share: 30 },
+      { id: 'DE', label: 'Germany', share: 13 },
+      { id: 'other', label: 'Other', share: 57 },
+    ]);
+    expect(charts.platforms?.slices.map((slice) => slice.id)).toEqual([
+      'vercel',
+      'cloudflare',
+      'other',
+    ]);
+    expect(charts.aiApps?.slices).toEqual([
+      { id: 'none', label: 'No AI app', share: 70 },
+      { id: 'claude', label: 'Claude', share: 25 },
+      { id: 'cursor', label: 'Cursor', share: 5 },
+    ]);
+    expect(charts.backends?.slices).toEqual([
+      { id: 'tinacloud', label: 'TinaCloud', share: 80 },
+      { id: 'self-hosted', label: 'Self-hosted', share: 20 },
+    ]);
+  });
+
+  it('sums npm days into whole weeks and keeps the last 30 days', async () => {
+    const { charts } = await getLiveStats();
+
+    expect(charts.npmWeekly[0].points).toHaveLength(5);
+    expect(charts.npmWeekly[0].points[0].value).toBe(7000);
+    expect(charts.npmDaily[0].points).toHaveLength(30);
+    expect(charts.github).toEqual({
+      repo: 'tinacms/tinacms',
+      stars: 9876,
+      forks: 543,
+      openIssues: 210,
+    });
   });
 });

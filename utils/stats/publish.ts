@@ -54,3 +54,58 @@ export function publishDistinct(
   }
   return population < MIN_PUBLISHED_COUNT ? null : value;
 }
+
+export type CountedKind = { key: string; count: number | null | undefined };
+
+/**
+ * Shares of a whole, for a chart. A part is named only when it rests on 50 or
+ * more and has a label; the rest fold into the last slice, `otherLabel`.
+ * Null when the whole is under 50.
+ */
+export function publishBreakdown(
+  parts: CountedKind[],
+  whole: number | null | undefined,
+  {
+    label,
+    otherLabel = 'Other',
+    maxNamed = 8,
+  }: {
+    label: (key: string) => string | null;
+    otherLabel?: string;
+    maxNamed?: number;
+  },
+): { id: string; label: string; share: number }[] | null {
+  if (whole == null || whole < MIN_PUBLISHED_COUNT) {
+    return null;
+  }
+  const named = parts
+    .filter(
+      (part) =>
+        part.key !== '' &&
+        part.count != null &&
+        part.count >= MIN_PUBLISHED_COUNT &&
+        label(part.key) != null,
+    )
+    .sort((a, b) => (b.count ?? 0) - (a.count ?? 0))
+    .slice(0, maxNamed)
+    .map((part) => ({
+      id: part.key,
+      label: label(part.key) as string,
+      share: Math.round(((part.count as number) / whole) * 100),
+    }))
+    .filter((slice) => slice.share > 0);
+  const rest = 100 - named.reduce((sum, slice) => sum + slice.share, 0);
+  return rest > 0
+    ? [...named, { id: 'other', label: otherLabel, share: rest }]
+    : named;
+}
+
+/** A daily series, each day published as a count: days under 50 are null. */
+export function publishSeries(
+  days: { date: string; count: number | null | undefined }[],
+): { date: string; value: number | null }[] {
+  return days.map((day) => ({
+    date: day.date,
+    value: publishCount(day.count),
+  }));
+}

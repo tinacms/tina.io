@@ -1,4 +1,4 @@
-import { runHogQL } from './posthog';
+import { runHogQL, runHogQLGroups } from './posthog';
 
 describe('runHogQL', () => {
   const originalFetch = global.fetch;
@@ -48,5 +48,34 @@ describe('runHogQL', () => {
       .mockResolvedValue({ ok: false, status: 403 }) as unknown as typeof fetch;
 
     expect(await runHogQL('SELECT 1')).toBeNull();
+  });
+});
+
+describe('runHogQLGroups', () => {
+  const originalFetch = global.fetch;
+  const originalKey = process.env.POSTHOG_STATS_API_KEY;
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+    process.env.POSTHOG_STATS_API_KEY = originalKey ?? '';
+  });
+
+  it('keys each row by its first column and reads the rest as numbers', async () => {
+    process.env.POSTHOG_STATS_API_KEY = 'phx_test';
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        columns: ['day', 'editors', 'saves'],
+        results: [
+          ['2026-12-01', 90, '657'],
+          ['2026-12-02', null, 1483],
+        ],
+      }),
+    }) as unknown as typeof fetch;
+
+    expect(await runHogQLGroups('SELECT 1')).toEqual([
+      { key: '2026-12-01', values: { editors: 90, saves: 657 } },
+      { key: '2026-12-02', values: { editors: null, saves: 1483 } },
+    ]);
   });
 });

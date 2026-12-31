@@ -35,6 +35,9 @@ export const ARTICLE_TITLE = 'role-article-title';
 /** Opens a band of the page. Strong ink. 30 → 36 → 48px. */
 export const SECTION_TITLE = 'role-section-title';
 
+/** A live figure on /stats: the number itself, in tabular figures. Strong ink. 40 → 48 → 60px. */
+export const STAT_FIGURE = 'role-stat-figure';
+
 /** A heading in a card, tier, tile or grid item, and h1–h2 in rich text. Also prices. 20 → 24 → 30px. */
 export const CARD_TITLE = 'role-card-title';
 

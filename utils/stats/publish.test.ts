@@ -1,7 +1,9 @@
 import {
   floorToSignificantFigures,
+  publishBreakdown,
   publishCount,
   publishDistinct,
+  publishSeries,
   publishShare,
 } from './publish';
 
@@ -49,5 +51,76 @@ describe('publishDistinct', () => {
 
   it('hides it when the population is under 50', () => {
     expect(publishDistinct(3, 12)).toBeNull();
+  });
+});
+
+describe('publishBreakdown', () => {
+  const label = (key: string) => key.toUpperCase();
+
+  it('names parts of 50 or more and folds the rest into Other', () => {
+    expect(
+      publishBreakdown(
+        [
+          { key: 'a', count: 600 },
+          { key: 'b', count: 300 },
+          { key: 'c', count: 49 },
+          { key: 'd', count: 51 },
+        ],
+        1000,
+        { label },
+      ),
+    ).toEqual([
+      { id: 'a', label: 'A', share: 60 },
+      { id: 'b', label: 'B', share: 30 },
+      { id: 'd', label: 'D', share: 5 },
+      { id: 'other', label: 'Other', share: 5 },
+    ]);
+  });
+
+  it('folds parts with no label or no key', () => {
+    expect(
+      publishBreakdown(
+        [
+          { key: '', count: 500 },
+          { key: 'x', count: 500 },
+        ],
+        1000,
+        { label: (key) => (key === 'x' ? null : key), otherLabel: 'Rest' },
+      ),
+    ).toEqual([{ id: 'other', label: 'Rest', share: 100 }]);
+  });
+
+  it('keeps at most maxNamed parts, biggest first', () => {
+    const slices = publishBreakdown(
+      [
+        { key: 'small', count: 100 },
+        { key: 'big', count: 800 },
+      ],
+      1000,
+      { label, maxNamed: 1 },
+    );
+    expect(slices?.map((slice) => slice.id)).toEqual(['big', 'other']);
+  });
+
+  it('publishes nothing when the whole is under 50', () => {
+    expect(publishBreakdown([{ key: 'a', count: 40 }], 49, { label })).toBe(
+      null,
+    );
+  });
+});
+
+describe('publishSeries', () => {
+  it('rounds each day down and hides days under 50', () => {
+    expect(
+      publishSeries([
+        { date: '2026-12-01', count: 205 },
+        { date: '2026-12-02', count: 49 },
+        { date: '2026-12-03', count: null },
+      ]),
+    ).toEqual([
+      { date: '2026-12-01', value: 200 },
+      { date: '2026-12-02', value: null },
+      { date: '2026-12-03', value: null },
+    ]);
   });
 });

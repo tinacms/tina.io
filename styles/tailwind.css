@@ -283,6 +283,11 @@ pre.prism-code.language-json {
 @utility role-section-title {
   @apply font-ibm-plex font-semibold text-3xl md:text-4xl lg:text-5xl leading-tight tracking-tight text-balance text-strong;
 }
+/* A live figure on /stats. Tabular figures, so a number counting up
+   doesn't jiggle. 40 → 48 → 60px. */
+@utility role-stat-figure {
+  @apply font-ibm-plex font-semibold text-[2.5rem] md:text-5xl lg:text-6xl leading-none tracking-tight tabular-nums text-strong;
+}
 @utility role-card-title {
   @apply font-ibm-plex font-semibold text-xl md:text-2xl lg:text-3xl leading-snug tracking-normal text-balance text-strong;
 }
@@ -730,5 +735,29 @@ pre.prism-code.language-json {
   }
   .rich-text :where(strong, b) {
     font-weight: 700;
+  }
+}
+
+/* The figures tape on /stats: one copy of the list scrolls out as the
+   second scrolls in. Paused under the pointer or focus, and still for
+   reduced motion. */
+@keyframes stats-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.stats-ticker-track {
+  animation: stats-ticker 90s linear infinite;
+}
+.stats-ticker:hover .stats-ticker-track,
+.stats-ticker:focus-within .stats-ticker-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stats-ticker-track {
+    animation: none;
   }
 }

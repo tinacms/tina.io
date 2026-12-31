@@ -6,10 +6,17 @@ const ALL = Object.entries(queries).filter(
 
 describe('stats queries', () => {
   it.each(ALL)('%s reads only the rolling window', (_name, query) => {
-    expect(query).toContain(
-      `timestamp >= now() - INTERVAL ${queries.STATS_WINDOW_DAYS} DAY`,
-    );
+    const rolling = `timestamp >= now() - INTERVAL ${queries.STATS_WINDOW_DAYS} DAY`;
+    const wholeDays = `toDate(timestamp) >= today() - ${queries.STATS_WINDOW_DAYS} AND toDate(timestamp) < today()`;
+    expect(query.includes(rolling) || query.includes(wholeDays)).toBe(true);
   });
+
+  it.each(ALL.filter(([name]) => name.startsWith('DAILY_')))(
+    '%s leaves out today, which is only part of a day',
+    (_name, query) => {
+      expect(query).toContain('toDate(timestamp) < today()');
+    },
+  );
 
   it.each(ALL)('%s escapes regex dots for HogQL', (_name, query) => {
     // A bare `\.` inside a HogQL string literal reaches the regex as `.`,

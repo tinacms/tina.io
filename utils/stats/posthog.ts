@@ -6,7 +6,13 @@ const DEFAULT_PROJECT_ID = '237683';
 
 export type HogQLRow = Record<string, number | null>;
 
-export async function runHogQL(query: string): Promise<HogQLRow | null> {
+/** A row of a grouped query: the group's name, and its numbers. */
+export type HogQLGroupRow = { key: string; values: HogQLRow };
+
+/** Every row a query returns, or null when PostHog can't be asked. */
+async function runHogQLQuery(
+  query: string,
+): Promise<{ columns: string[]; rows: unknown[][] } | null> {
   const apiKey = process.env.POSTHOG_STATS_API_KEY;
   if (!apiKey) {
     return null;
@@ -31,18 +37,43 @@ export async function runHogQL(query: string): Promise<HogQLRow | null> {
       return null;
     }
     const body = await response.json();
-    const columns: string[] = body?.columns ?? [];
-    const row: unknown[] = body?.results?.[0];
-    if (!row) {
-      return null;
-    }
-    return Object.fromEntries(
-      columns.map((column, i) => [column, toNumber(row[i])]),
-    );
+    return { columns: body?.columns ?? [], rows: body?.results ?? [] };
   } catch (error) {
     console.error('PostHog query failed:', error);
     return null;
   }
+}
+
+/** The first row of a query, every column as a number. */
+export async function runHogQL(query: string): Promise<HogQLRow | null> {
+  const result = await runHogQLQuery(query);
+  const row = result?.rows[0];
+  if (!result || !row) {
+    return null;
+  }
+  return Object.fromEntries(
+    result.columns.map((column, i) => [column, toNumber(row[i])]),
+  );
+}
+
+/**
+ * Every row of a grouped query. The first column names the group (a day, a
+ * country) and the rest are numbers.
+ */
+export async function runHogQLGroups(
+  query: string,
+): Promise<HogQLGroupRow[] | null> {
+  const result = await runHogQLQuery(query);
+  if (!result) {
+    return null;
+  }
+  const [, ...numberColumns] = result.columns;
+  return result.rows.map((row) => ({
+    key: String(row[0] ?? ''),
+    values: Object.fromEntries(
+      numberColumns.map((column, i) => [column, toNumber(row[i + 1])]),
+    ),
+  }));
 }
 
 function toNumber(value: unknown): number | null {
