@@ -1,0 +1,60 @@
+---
+seo:
+  title: 'Spit Happens: December 2026 News - TinaCMS releases and v4 work in progress'
+  description: 'December TinaCMS releases include 3.15.4, CLI 4.0.7 and new TinaDocs Astro starter support. Merged v4 changes are coming in a future release.'
+title: 'Spit Happens: December 2026 News - TinaCMS releases and v4 work in progress'
+date: '2026-12-29T00:00:00.000Z'
+author: 'The TinaCMS Team'
+prev: content/blog/2026-11-month-to-date.mdx
+next: ''
+---
+
+The herd has been busy again 🦙. Here's a look at December's TinaCMS releases and v4 work in progress, including releases up to 29 December.
+
+**To get all the released TinaCMS fixes in this roundup, [follow the upgrade guide](/docs/guides/upgrade-to-latest-version) and use TinaCMS 3.15.4 and `@tinacms/cli` 4.0.7 or later.**
+
+## 📦 TinaCMS Updates
+
+### 🔐 TinaCloud sign-in tokens
+
+- **Browser token storage:** TinaCMS 3.15.4 changes how the editor stores TinaCloud tokens. The refresh token stored in the browser works only with a signing key that stays in that browser and cannot be exported, and the access token stays in memory. This takes effect once TinaCloud supports it. ([3.15.4 release](https://github.com/tinacms/tinacms/releases/tag/tinacms%403.15.4))
+
+### 🧰 Starter and developer packages
+
+- **TinaDocs Astro starter:** `create-tina-app` 2.2.6 adds the `tina-docs-astro` template. It also keeps the selected theme when scaffolding a TinaDocs starter and drops a starter's `packageManager` field if you choose a different package manager. ([2.2.6 release](https://github.com/tinacms/tinacms/releases/tag/create-tina-app%402.2.6))
+- **Shared adapter helpers:** `@tinacms/bridge` 0.4.0 adds server-side entry points for framework adapters to share implementation. ([0.4.0 release](https://github.com/tinacms/tinacms/releases/tag/%40tinacms/bridge%400.4.0))
+- **CLI and GraphQL packages:** `@tinacms/cli` 4.0.7 and `@tinacms/graphql` 4.1.2 are among the December releases. ([CLI 4.0.7 release](https://github.com/tinacms/tinacms/releases/tag/%40tinacms/cli%404.0.7), [GraphQL 4.1.2 release](https://github.com/tinacms/tinacms/releases/tag/%40tinacms/graphql%404.1.2))
+
+### 🧪 More editor control, coming in v4
+
+- **Plain-object fields:** Merged, coming in a future release. The v4 work allows fields to be written as plain objects, with type checks for built-in and custom fields. ([#8220](https://github.com/tinacms/tinacms/pull/8220))
+- **Nested field display:** Merged, coming in a future release. In v4, list and block fields can choose whether nested items open in place or at their own level. ([#8201](https://github.com/tinacms/tinacms/pull/8201))
+- **Create documents:** Merged, coming in a future release. The v4 collection table gains a New document dialog, including for an empty collection. ([#8129](https://github.com/tinacms/tinacms/pull/8129))
+
+### 📝 Markdown and save safeguards, coming in v4
+
+- **Keep Markdown text:** Merged, coming in a future release. The v4 change keeps the full body when Markdown starts with `---`. ([#8213](https://github.com/tinacms/tinacms/pull/8213))
+- **Keep table text:** Merged, coming in a future release. In v4, text typed after Enter in a rich-text table cell is retained on save. ([#8158](https://github.com/tinacms/tinacms/pull/8158))
+- **Save the right document:** Merged, coming in a future release. The v4 save target is bound to the document open when Save was pressed. ([#8154](https://github.com/tinacms/tinacms/pull/8154))
+
+## ☁️ TinaCloud Updates
+
+### 🔑 Sign-in flow changes
+
+- **Direct sign-in:** TinaCMS 3.15.4 removes the old login popup and sends Log in directly to the TinaCloud sign-in page. ([3.15.4 release](https://github.com/tinacms/tinacms/releases/tag/tinacms%403.15.4), [#8176](https://github.com/tinacms/tinacms/pull/8176))
+
+### 🔄 Temporary refresh failures
+
+- **Stay signed in:** In TinaCMS 3.15.4, editors are no longer signed out when TinaCloud is briefly unavailable during a session refresh. The editor sends one refresh request at a time. ([3.15.4 release](https://github.com/tinacms/tinacms/releases/tag/tinacms%403.15.4), [#8149](https://github.com/tinacms/tinacms/pull/8149))
+
+## Keep up with socials
+
+Follow along for product updates, tutorials and team news:
+
+- X: [@tinacms](https://x.com/tinacms)
+- LinkedIn: [TinaCMS](https://www.linkedin.com/company/tinacms)
+- YouTube: [@TinaCMS](https://youtube.com/@TinaCMS)
+- Bluesky: [@tina.io](https://bsky.app/profile/tina.io)
+- Discord: [Come chat with us!](https://tina.io/discord)
+
+Till next time 👋🦙
