@@ -50,24 +50,24 @@ That's every commit from the community made through TinaCloud between 1 January 
 Take that number and divide it by the number of seconds in the period (31,494,600) and you get  one commit every 83 seconds.
 
 <BarChart
-  title="Average commits per day in 2026"
-  valueName="Commits a day"
-  extraName="Commits in the month"
+  title="Commits per month in 2026"
+  subtitle="1 January to 12:30 pm on 31 December"
+  valueName="Commits in the month"
+  extraName="Commits a day"
   rows={[
-    { label: "January", value: 740, highlight: true, extra: 22948 },
-    { label: "February", value: 858, extra: 24038 },
-    { label: "March", value: 895, extra: 27753 },
-    { label: "April", value: 890, extra: 26691 },
-    { label: "May", value: 917, extra: 28440 },
-    { label: "June", value: 1044, extra: 31311 },
-    { label: "July", value: 1180, extra: 36592 },
-    { label: "August", value: 1040, extra: 32239 },
-    { label: "September", value: 1334, highlight: true, extra: 40025 },
-    { label: "October", value: 1283, extra: 39782 },
-    { label: "November", value: 1212, extra: 36374 },
-    { label: "December", value: 1059, extra: 32326 }
+    { label: "January", value: 22948, highlight: true, extra: 740 },
+    { label: "February", value: 24038, extra: 858 },
+    { label: "March", value: 27753, extra: 895 },
+    { label: "April", value: 26691, extra: 890 },
+    { label: "May", value: 28440, extra: 917 },
+    { label: "June", value: 31311, extra: 1044 },
+    { label: "July", value: 36592, extra: 1180 },
+    { label: "August", value: 32239, extra: 1040 },
+    { label: "September", value: 40025, highlight: true, extra: 1334 },
+    { label: "October", value: 39782, extra: 1283 },
+    { label: "November", value: 36374, extra: 1212 },
+    { label: "December", value: 32326, extra: 1059 }
   ]}
-  subtitle="The chart shows commits a day instead of monthly totals, because February is short and our December stops half a day early."
 />
 
 The busiest month got 80% more commits a day than the quietest. 
@@ -110,6 +110,11 @@ Our stats say that the United States leads with 23% of TinaCMS editors, and Germ
 Officially, China only has 1% of editors by location, which puts it at #40. That seemed off to us, given how active our Chinese-speaking herd members are. More than half of the editors with a browser set to Mandarin show up in another country. While some of them definitely live abroad, we're pretty sure these might be our missing users.
 
 Why? Well, one thing VPNs *don't* change is the device's internal clock. If we try to reconstruct where users actually are by looking at devices in a China <CountryFlag country="China" />  time zone, the numbers look a bit different: 
+
+| How we located editors | China's share of editors | China's rank |
+| ---------------------- | ------------------------ | ------------ |
+| IP address             | 1%                       | #40          |
+| Device time zone       | 2%                       | #13          |
 
 ### 66% in English
 
