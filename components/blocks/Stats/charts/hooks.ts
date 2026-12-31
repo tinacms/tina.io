@@ -46,16 +46,31 @@ export function useReveal<T extends Element>(): {
  */
 export function useActivePoint(count: number, indexAt: (x: number) => number) {
   const [active, setActive] = useState<number | null>(null);
+  const pick = (event: React.PointerEvent<HTMLDivElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const index = indexAt(event.clientX - box.left);
+    setActive(Math.max(0, Math.min(count - 1, index)));
+  };
   return {
     active,
     clear: () => setActive(null),
     handlers: {
-      onPointerMove: (event: React.PointerEvent<HTMLDivElement>) => {
-        const box = event.currentTarget.getBoundingClientRect();
-        const index = indexAt(event.clientX - box.left);
-        setActive(Math.max(0, Math.min(count - 1, index)));
+      onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
+        pick(event);
+        // A touch drag doesn't focus the chart, and losing focus clears it.
+        if (event.pointerType === 'touch') {
+          event.currentTarget.focus({ preventScroll: true });
+        }
       },
-      onPointerLeave: () => setActive(null),
+      onPointerMove: pick,
+      // A lifted finger also leaves, but its point stays up to be read.
+      onPointerLeave: (event: React.PointerEvent<HTMLDivElement>) => {
+        if (event.pointerType !== 'touch') {
+          setActive(null);
+        }
+      },
+      // The touch turned into a page scroll.
+      onPointerCancel: () => setActive(null),
       onBlur: () => setActive(null),
       onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => {
         if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {

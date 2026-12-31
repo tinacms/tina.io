@@ -17,6 +17,9 @@ import { ChartTooltip } from './Tooltip';
 
 const PAD = { top: 8, right: 4, bottom: 28, left: 44 };
 
+/** The least room, in pixels, a week needs for its date labels not to touch. */
+const MIN_WEEK_WIDTH = 72;
+
 /**
  * One column per day, weekends banded. Hover, tap or arrow keys show a day's
  * figure. Days that can't be published leave a gap.
@@ -40,6 +43,7 @@ export function ColumnChart({
   const innerWidth = Math.max(0, width - PAD.left - PAD.right);
   const innerHeight = height - PAD.top - PAD.bottom;
   const band = points.length ? innerWidth / points.length : 0;
+  const labelEvery = band * 7 >= MIN_WEEK_WIDTH ? 7 : 14;
   const columnWidth = Math.max(2, Math.min(24, band - 2));
   const ticks = niceTicks(Math.max(0, ...points.map((p) => p.value ?? 0)));
   const top = ticks[ticks.length - 1];
@@ -144,7 +148,7 @@ export function ColumnChart({
               );
             })}
             {points.map((point, i) =>
-              (points.length - 1 - i) % 7 === 0 ? (
+              (points.length - 1 - i) % labelEvery === 0 ? (
                 <text
                   key={`label-${point.date}`}
                   x={
