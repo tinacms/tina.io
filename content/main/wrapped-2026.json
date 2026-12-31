@@ -756,8 +756,7 @@
         }
       ],
       "message": "Behind every number on this page are people making things that matter. Thank you for making it with TinaCMS, and for helping us create the best markdown CMS on the internet.",
-      "linkIntro": "Data nerd? Read the full TinaCMS Wrapped 2026 report here:",
-      "linkText": "Read the full report",
+      "linkText": "Data nerd? Read the full report",
       "linkUrl": "/reports/tinacms-wrapped-2026",
       "_template": "wrappedThanks"
     }

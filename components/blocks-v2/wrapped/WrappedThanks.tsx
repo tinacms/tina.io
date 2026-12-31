@@ -170,22 +170,14 @@ export const WrappedThanks = ({ data }: { data: PageBlocksWrappedThanks }) => {
           >
             {data.message}
           </p>
-          <div className="flex flex-col items-start gap-3">
-            <p
-              className={`${SUB_HEADING} max-w-lg`}
-              data-tina-field={tinaField(data, 'linkIntro')}
+          {data.linkText && (
+            <LinkButton
+              link={data.linkUrl}
+              data-tina-field={tinaField(data, 'linkText')}
             >
-              {data.linkIntro}
-            </p>
-            {data.linkText && (
-              <LinkButton
-                link={data.linkUrl}
-                data-tina-field={tinaField(data, 'linkText')}
-              >
-                {data.linkText}
-              </LinkButton>
-            )}
-          </div>
+              {data.linkText}
+            </LinkButton>
+          )}
         </div>
       </div>
     </section>

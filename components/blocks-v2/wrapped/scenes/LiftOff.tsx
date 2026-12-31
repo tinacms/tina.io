@@ -94,7 +94,7 @@ export const LiftOff = ({ stat, data }: SceneProps<LiftOffData>) => {
                   <span
                     className={cn(
                       SURFACE.sticker,
-                      'inline-block -rotate-3 rounded-full px-4 pb-1 transition-transform [transition-delay:1700ms] duration-500 ease-[cubic-bezier(0.34,2.2,0.64,1)]',
+                      'inline-flex -rotate-3 items-center rounded-full px-4 py-1 transition-transform md:pt-0.5 [transition-delay:1700ms] duration-500 ease-[cubic-bezier(0.34,2.2,0.64,1)]',
                       !revealed && 'scale-0 transition-none',
                     )}
                     data-tina-field={tinaField(data as never, 'downSticker')}

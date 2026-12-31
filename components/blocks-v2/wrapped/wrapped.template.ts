@@ -272,7 +272,6 @@ export const wrappedThanksTemplate: Template = {
       description: 'Short, and meant.',
       ui: { component: 'textarea' },
     },
-    { name: 'linkIntro', label: 'Line over the button', type: 'string' },
     { name: 'linkText', label: 'Button text', type: 'string' },
     { name: 'linkUrl', label: 'Button URL', type: 'string' },
   ],
