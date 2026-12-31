@@ -83,7 +83,7 @@
         "source": "GitHub",
         "period": "Commits to GitHub through TinaCloud, Thu 1 Jan to Mon 28 Dec 2026.",
         "whoCounted": "Excludes commits from the SSW Consulting Team.",
-        "articleUrl": "/blog/tinacms-wrapped-2026#375610-commits"
+        "articleUrl": "/reports/tinacms-wrapped-2026#375610-commits"
       },
       "_template": "wrappedHero"
     },
@@ -108,7 +108,7 @@
       "source": "GitHub",
       "period": "Commits to GitHub through TinaCloud, Mon 1 to Sun 28 Dec 2025 and Tue 1 to Mon 28 Dec 2026.",
       "whoCounted": "Excludes commits from the SSW Consulting Team.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#88-more-this-december",
+      "articleUrl": "/reports/tinacms-wrapped-2026#88-more-this-december",
       "_template": "wrappedStat"
     },
     {
@@ -217,7 +217,7 @@
       "source": "PostHog",
       "period": "Mon 9 Mar to Mon 28 Dec 2026.",
       "whoCounted": "People who saved a change on a live site, excluding SSW Consulting’s own. Location estimated based on IP.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#136-countries",
+      "articleUrl": "/reports/tinacms-wrapped-2026#136-countries",
       "_template": "wrappedStat"
     },
     {
@@ -297,7 +297,7 @@
       "source": "PostHog",
       "period": "Mon 9 Mar to Mon 28 Dec 2026.",
       "whoCounted": "Based on each editor’s browser language.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#66-in-english",
+      "articleUrl": "/reports/tinacms-wrapped-2026#66-in-english",
       "_template": "wrappedStat"
     },
     {
@@ -386,7 +386,7 @@
       "source": "PostHog",
       "period": "Sun 1 Mar to Mon 28 Dec 2026.",
       "whoCounted": "Developers running TinaCMS on their own computer, which may include a few from the SSW Consulting Team.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#28-in-an-ai-app",
+      "articleUrl": "/reports/tinacms-wrapped-2026#28-in-an-ai-app",
       "_template": "wrappedStat"
     },
     {
@@ -477,7 +477,7 @@
       "source": "PostHog",
       "period": "Thu 1 Jan to Mon 28 Dec 2026, by month.",
       "whoCounted": "People creating a new project with create-tina-app. Excludes the SSW Consulting Team’s automated tests.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#73-astro",
+      "articleUrl": "/reports/tinacms-wrapped-2026#73-astro",
       "_template": "wrappedStat"
     },
     {
@@ -520,7 +520,7 @@
       "source": "PostHog",
       "period": "Mon 9 Mar to Mon 28 Dec 2026.",
       "whoCounted": "Only counts live sites on a host’s own address, like vercel.app or pages.dev.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#34-cloudflare",
+      "articleUrl": "/reports/tinacms-wrapped-2026#34-cloudflare",
       "_template": "wrappedStat"
     },
     {
@@ -539,7 +539,7 @@
       "source": "PostHog",
       "period": "Mon 9 Mar to Mon 28 Dec 2026.",
       "whoCounted": "Live sites with at least one saved change. Excludes previews and SSW Consulting’s own sites.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#86-tinacloud",
+      "articleUrl": "/reports/tinacms-wrapped-2026#86-tinacloud",
       "_template": "wrappedStat"
     },
     {
@@ -592,7 +592,7 @@
       "source": "PostHog",
       "period": "Mon 9 Mar to Mon 28 Dec 2026.",
       "whoCounted": "Saved changes on live TinaCMS sites, in each editor’s own time zone.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#5-in-6-on-a-weekday",
+      "articleUrl": "/reports/tinacms-wrapped-2026#5-in-6-on-a-weekday",
       "_template": "wrappedStat"
     },
     {
@@ -611,7 +611,7 @@
       "source": "PostHog",
       "period": "Mon 9 Mar to Mon 28 Dec 2026.",
       "whoCounted": "People who saved a change on a live TinaCMS site. Some iPads report as desktops.",
-      "articleUrl": "/blog/tinacms-wrapped-2026#94-on-a-desktop",
+      "articleUrl": "/reports/tinacms-wrapped-2026#94-on-a-desktop",
       "_template": "wrappedStat"
     },
     {
@@ -641,7 +641,7 @@
             }
           ],
           "linkText": "The full math",
-          "linkUrl": "/blog/tinacms-wrapped-2026#1276-llamas-of-code"
+          "linkUrl": "/reports/tinacms-wrapped-2026#1276-llamas-of-code"
         },
         {
           "stat": "62 llamas",
@@ -666,7 +666,7 @@
             }
           ],
           "linkText": "The full math",
-          "linkUrl": "/blog/tinacms-wrapped-2026#62-shaved-llamas"
+          "linkUrl": "/reports/tinacms-wrapped-2026#62-shaved-llamas"
         },
         {
           "stat": "107 installs",
@@ -687,7 +687,7 @@
             }
           ],
           "linkText": "The full math",
-          "linkUrl": "/blog/tinacms-wrapped-2026#107-installs-per-llama"
+          "linkUrl": "/reports/tinacms-wrapped-2026#107-installs-per-llama"
         },
         {
           "stat": "939 acres",
@@ -712,7 +712,7 @@
             }
           ],
           "linkText": "The full math",
-          "linkUrl": "/blog/tinacms-wrapped-2026#939-acres-of-lunch"
+          "linkUrl": "/reports/tinacms-wrapped-2026#939-acres-of-lunch"
         },
         {
           "stat": "624 to 1",
@@ -737,7 +737,7 @@
             }
           ],
           "linkText": "The full math",
-          "linkUrl": "/blog/tinacms-wrapped-2026#624-to-1"
+          "linkUrl": "/reports/tinacms-wrapped-2026#624-to-1"
         }
       ],
       "_template": "wrappedCards"
@@ -779,7 +779,7 @@
       "message": "Behind every number on this page are people making things that matter. Thank you for making it with TinaCMS, and for helping us create the best markdown CMS on the internet.",
       "linkIntro": "Data nerd? Read the full TinaCMS Wrapped 2026 report here:",
       "linkText": "Read the full report",
-      "linkUrl": "/blog/tinacms-wrapped-2026",
+      "linkUrl": "/reports/tinacms-wrapped-2026",
       "_template": "wrappedThanks"
     }
   ]

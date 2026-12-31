@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { FOCUS_RING } from '@/component/styles/buttons';
 import { CAPTION, LABEL, LINK } from '@/component/styles/typography';
 import { formatValue } from '../format';
@@ -15,11 +16,21 @@ export const NumbersTable = ({
 }: {
   table: Table;
 }) => (
-  <details className="w-full">
+  <details className="group/numbers w-full">
     <summary
-      className={`${FOCUS_RING} mx-auto w-fit cursor-pointer list-none rounded px-2 py-1`}
+      className={`${FOCUS_RING} mx-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded px-2 py-1 [&::-webkit-details-marker]:hidden`}
     >
-      <span className={`${CAPTION} ${LINK}`}>Show the numbers</span>
+      <span className={`${CAPTION} ${LINK}`}>
+        <span className="group-open/numbers:hidden">Show the numbers</span>
+        <span className="hidden group-open/numbers:inline">
+          Hide the numbers
+        </span>
+      </span>
+      {/* Points where the table will go: down to open, up to close. */}
+      <ChevronDown
+        aria-hidden="true"
+        className="size-4 group-open/numbers:rotate-180 moving:transition-transform"
+      />
     </summary>
     <div className="mx-auto max-h-72 w-fit max-w-full overflow-auto pt-3">
       <table className="text-left">

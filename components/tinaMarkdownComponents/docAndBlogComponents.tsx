@@ -31,6 +31,7 @@ import {
 import { ICON_BUTTON } from '../styles/buttons';
 import { Prism } from '../styles/Prism';
 import { LinkButton } from '../ui/Button';
+import { CountryFlag, type CountryFlagProps } from './CountryFlag';
 import { AccordionBlock } from './templateComponents/accordionBlock';
 
 const PricingComparison = dynamic(() =>
@@ -98,6 +99,7 @@ export const docAndBlogComponents: Components<{
   PricingComparison: React.ComponentProps<typeof PricingComparison>;
   BarChart: React.ComponentProps<typeof BarChart>;
   LineChart: React.ComponentProps<typeof LineChart>;
+  CountryFlag: CountryFlagProps;
   // biome-ignore lint/complexity/noBannedTypes: <TODO>
   CustomFieldComponentDemo: {};
   Button: { link: string; label: string };
@@ -678,6 +680,7 @@ export const docAndBlogComponents: Components<{
   PricingComparison: (props) => <PricingComparison {...props} />,
   BarChart: (props) => <BarChart {...props} />,
   LineChart: (props) => <LineChart {...props} />,
+  CountryFlag: (props) => <CountryFlag {...props} />,
   WideImage: ({ alt, src }) => (
     <img
       alt={alt}
