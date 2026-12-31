@@ -1,0 +1,17 @@
+{
+  "seo": {
+    "title": "TinaCMS Stats",
+    "description": "Live TinaCMS usage figures for the last 30 days: editors, live sites, commits, new projects and hosting, with how each one is counted."
+  },
+  "blocks": [
+    {
+      "blockSettings": {
+        "isFullscreen": false
+      },
+      "title": "TinaCMS by the numbers",
+      "description": "How people build and edit with TinaCMS right now. Every figure covers the last 30 days and says who it counts.",
+      "methodology": "## How we count\n\n**Usage figures** come from the telemetry in the TinaCMS admin and CLI, read from PostHog. Each one covers the last 30 days and is worked out again every hour.\n\n- Counts are rounded down to two significant figures and shown with a +, so 1,234 shows as 1,200+. Every count is a minimum: people [opt out of telemetry](/telemetry), browsers block trackers, and some CI runners can't be told apart.\n- Nothing is published that rests on fewer than 50 people, projects or sites. Those figures show a dash.\n- Only totals leave PostHog. The page never shows a site, a project or a person.\n- A live site is one that isn't local development, a branch or pull request preview, or one of SSW Consulting's own sites. Editors are counted once per browser.\n\n**Public numbers** come straight from npm (downloads over its last 30 days) and GitHub, so anyone can check them.\n\nThe queries behind every figure are in [`utils/stats/queries.ts`](https://github.com/tinacms/tina.io/blob/main/utils/stats/queries.ts). They use the same definitions as TinaCMS Wrapped 2026, over a shorter window.\n",
+      "_template": "stats"
+    }
+  ]
+}
