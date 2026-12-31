@@ -203,12 +203,12 @@
             {
               "country": "China",
               "city": "Shenzhen",
-              "value": 1,
-              "rank": 40,
+              "value": 2,
+              "rank": 13,
               "latitude": 22.54,
               "longitude": 114.06,
               "clip": "dumplings",
-              "note": "We’re popular in China, too, but people there often use VPNs, so they’re harder to track."
+              "note": "Lots of people in China use VPNs, so we ranked this one by the time zone on their computer. By IP, it’s #40."
             }
           ],
           "_template": "planet"
@@ -216,7 +216,7 @@
       ],
       "source": "PostHog",
       "period": "Mon 9 Mar to Thu 31 Dec 2026.",
-      "whoCounted": "People who saved a change on a live site, excluding SSW Consulting’s own. Location estimated based on IP.",
+      "whoCounted": "People who saved a change on a live site, excluding SSW Consulting’s own. Location estimated based on IP, or on time zone for China.",
       "articleUrl": "/reports/tinacms-wrapped-2026#136-countries",
       "_template": "wrappedStat"
     },
