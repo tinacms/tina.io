@@ -1,18 +1,23 @@
 import { tinaField } from 'tinacms/dist/react';
 import { CAPTION, LABEL } from '@/component/styles/typography';
+import { BrandLogo } from '@/component/ui/BrandLogo';
 import { TextLink } from '@/component/ui/TextLink';
 import { cn } from '@/lib/utils';
 import type { StatText } from '../types';
+import { withoutButtons } from './EditButton';
 import { NumbersTable, type Table } from './NumbersTable';
 
-/** Who the number counts and when, and a link to the article's part on it. */
+/** Where the number comes from, when and who it counts, and a link to the
+    article's part on it. */
 export const SceneFootnote = ({
   data,
   table,
+  onDark = false,
   className,
 }: {
   data: StatText;
   table?: Table;
+  onDark?: boolean;
   className?: string;
 }) => (
   <div
@@ -22,13 +27,23 @@ export const SceneFootnote = ({
     )}
   >
     <p className={CAPTION}>
-      <span className={LABEL}>Who’s counted:</span>{' '}
-      <span data-tina-field={tinaField(data, 'whoCounted')}>
-        {data.whoCounted}
-      </span>{' '}
+      <span className={LABEL}>Source:</span>{' '}
+      {data.source && (
+        <span data-tina-field={tinaField(data, 'source')}>
+          <BrandLogo
+            name={data.source}
+            kind={data.source === 'GitHub' ? 'mark' : 'wordmark'}
+            onDark={onDark}
+            className="mx-1 inline-block h-5 align-[-0.3em]"
+          />
+        </span>
+      )}{' '}
       {data.period && (
         <span data-tina-field={tinaField(data, 'period')}>{data.period}</span>
-      )}
+      )}{' '}
+      <span data-tina-field={tinaField(data, 'whoCounted')}>
+        {data.whoCounted}
+      </span>
     </p>
     {data.articleUrl && (
       <TextLink
@@ -39,7 +54,7 @@ export const SceneFootnote = ({
           Read more
           <span className="sr-only">
             {' '}
-            about {data.stat} {data.meaning}
+            about {data.stat} {withoutButtons(data.meaning)}
           </span>
         </span>
       </TextLink>

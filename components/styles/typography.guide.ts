@@ -441,4 +441,10 @@ export const SURFACE_GUIDE: {
     role: 'EYEBROW',
     useFor: '“Featured”, “new”.',
   },
+  {
+    name: 'sticker',
+    example: '(free!)',
+    role: 'SUB_HEADING',
+    useFor: 'A sticker slapped on a picture on the Wrapped page.',
+  },
 ];

@@ -170,6 +170,8 @@ export const SURFACE = {
   neutralSolid: 'surface-neutral-solid',
   /** Orange-600 with white. “Featured”, “new”. */
   brandSolid: 'surface-brand-solid',
+  /** Yellow-300 with ink. A sticker slapped on a picture, like “(free!)” on the Wrapped page. */
+  sticker: 'surface-sticker',
 } as const;
 
 /** Decorative shimmer for short promo text, like the homepage news banner. Keeps the role and surface ink. */

@@ -63,6 +63,7 @@ export const useTour = (
       setActive(index);
     },
     step,
+    stop: () => setWanted(false),
     advance: () => {
       if (touring) {
         step(1);

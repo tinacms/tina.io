@@ -249,7 +249,7 @@ const DRAW = {
   },
   daySign(g) {
     // A-frame board, ground at 0,0, board centre at (0,-62); text set by the clip
-    P(g, 'M-22 0L-12-80M22 0L12-80', stroke('navy', 5), 'sign legs');
+    P(g, 'M-22 0L-12-80M22 0L12-80', stroke('blue', 5), 'sign legs');
     el(
       'rect',
       {
@@ -258,7 +258,7 @@ const DRAW = {
         width: 60,
         height: 42,
         rx: 6,
-        style: fill('navy'),
+        style: fill('blue'),
         'data-name': 'sign board',
       },
       g,

@@ -220,6 +220,8 @@
   --surface-warning: var(--yellow-100);
   --on-surface-warning: var(--yellow-800); /* 6.4:1 */
   --border-warning: var(--yellow-300);
+  --surface-sticker: var(--yellow-300);
+  --on-surface-sticker: var(--ink-900);
   /* Form errors: a tinted box, like the other status messages, so an error
      can't pass for body text. */
   --surface-error: var(--red-50);
@@ -318,7 +320,8 @@
   --data-lead-area: var(--orange-600);
   --data-compare-area: var(--blue-600);
   /* Full-screen bands on /wrapped-*. Night and blue take ON_DARK; the rest
-     keep ink text. Daylight runs left to right, from midnight to midnight. */
+     keep ink text. Day runs left to right, from midnight to midnight: put a
+     veil of night over it before writing on it. */
   --band-night: var(--ink-900);
   --band-blue: var(--blue-600);
   --band-sky-from: var(--blue-300);
@@ -326,9 +329,14 @@
   --band-ground: var(--seafoam-400);
   --band-dawn-from: var(--orange-50);
   --band-dawn-to: var(--orange-200);
-  --daylight-night: var(--blue-200);
-  --daylight-dawn: var(--blue-100);
-  --daylight-noon: var(--blue-50);
+  --day-midnight: #12112a;
+  --day-twilight: #3b2a63;
+  --day-sunrise: #f2784b;
+  --day-morning: #ffc79a;
+  --day-sky: #9fd4ff;
+  --day-noon: #7cc4ff;
+  --sun: var(--yellow-300);
+  --moon: #f4efe2;
   /* Keyboard focus on every button and control; white on dark bands. */
   --focus-ring: var(--ink-900);
 

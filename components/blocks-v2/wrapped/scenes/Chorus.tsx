@@ -103,9 +103,16 @@ export const Chorus = ({ stat, data }: SceneProps<ChorusData>) => {
       )}
     >
       <SceneHeading data={stat} className="relative z-10 px-4" />
+      <div className="relative z-10 flex justify-center pt-2">
+        {moving ? (
+          <TourButton playing={playing} what="tour" onClick={toggle} />
+        ) : (
+          <StepButtons what="language" onStep={step} />
+        )}
+      </div>
 
       <p
-        className={`${SUB_HEADING} relative z-10 px-4 pt-5 text-center`}
+        className={`${SUB_HEADING} relative z-10 px-4 pt-2 text-center`}
         aria-live={playing ? 'off' : 'polite'}
       >
         {now.count} in 100 {now.count === 1 ? 'browses' : 'browse'} in{' '}
@@ -181,15 +188,8 @@ export const Chorus = ({ stat, data }: SceneProps<ChorusData>) => {
             </button>
           </li>
         ))}
-        <li>
-          {moving ? (
-            <TourButton playing={playing} what="tour" onClick={toggle} />
-          ) : (
-            <StepButtons what="language" onStep={step} />
-          )}
-        </li>
       </ul>
-      <SceneFootnote data={stat} className="py-10" />
+      <SceneFootnote data={stat} onDark className="py-10" />
     </section>
   );
 };

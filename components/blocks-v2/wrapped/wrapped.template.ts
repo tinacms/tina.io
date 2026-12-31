@@ -20,7 +20,8 @@ const statFields: TinaField[] = [
     name: 'meaning',
     label: 'What it means',
     type: 'string',
-    description: 'Finishes the sentence the number starts.',
+    description:
+      'Finishes the sentence the number starts. Put a word in [square brackets] to draw it as the TinaCMS edit button.',
     ui: { validate: required('Say what the number means') },
   },
   {
@@ -33,11 +34,18 @@ const statFields: TinaField[] = [
 ];
 const whoFields: TinaField[] = [
   {
+    name: 'source',
+    label: 'Source',
+    type: 'string',
+    description: 'Its logo starts the line under the picture.',
+    options: ['GitHub', 'PostHog'],
+  },
+  {
     name: 'whoCounted',
     label: 'Who’s counted',
     type: 'string',
     description:
-      'Shown under the picture. Name the people or sites behind the number, so nobody takes it for our own team’s activity.',
+      'Ends the source line. Name the people or sites behind the number, and who is left out, like the SSW Consulting Team.',
     ui: {
       component: 'textarea',
       validate: required('Say who the number counts'),
@@ -47,7 +55,8 @@ const whoFields: TinaField[] = [
     name: 'period',
     label: 'Period',
     type: 'string',
-    description: 'The dates the number covers.',
+    description:
+      'The dates the number covers, with weekdays, like Mon 9 Mar to Mon 28 Dec 2026.',
   },
   {
     name: 'articleUrl',
@@ -263,21 +272,9 @@ export const wrappedThanksTemplate: Template = {
       description: 'Short, and meant.',
       ui: { component: 'textarea' },
     },
+    { name: 'linkIntro', label: 'Line over the button', type: 'string' },
     { name: 'linkText', label: 'Button text', type: 'string' },
     { name: 'linkUrl', label: 'Button URL', type: 'string' },
-    {
-      name: 'linkNote',
-      label: 'What’s behind the button',
-      type: 'string',
-      ui: { component: 'textarea' },
-    },
-    {
-      name: 'whoCounted',
-      label: 'Who’s counted',
-      type: 'string',
-      description: 'Who the totals leave out, and the dates they cover.',
-      ui: { component: 'textarea' },
-    },
   ],
 };
 

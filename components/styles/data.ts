@@ -30,5 +30,6 @@ export const BAND = {
   dawn: 'band-dawn',
   /** Dawn the other way up, to carry on under it. */
   dusk: 'band-dusk',
-  daylight: 'band-daylight',
+  /** Midnight to midnight, left to right. Text needs a night veil over it. */
+  day: 'band-day',
 } as const;

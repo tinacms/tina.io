@@ -8,6 +8,7 @@ export const TINA_CLIPS = [
   'confetti',
   'cricket',
   'dance',
+  'dumplings',
   'dyke',
   'guitar',
   'hockey',

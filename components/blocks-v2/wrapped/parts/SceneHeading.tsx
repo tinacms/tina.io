@@ -3,6 +3,7 @@ import { tinaField } from 'tinacms/dist/react';
 import { BODY, CARD_TITLE, STAT } from '@/component/styles/typography';
 import { cn } from '@/lib/utils';
 import type { StatText } from '../types';
+import { withEditButtons } from './EditButton';
 import { RollingNumber } from './RollingNumber';
 
 type SceneHeadingProps = {
@@ -43,7 +44,7 @@ export const SceneHeading = ({
         className={`${CARD_TITLE} max-w-2xl`}
         data-tina-field={tinaField(data, 'meaning')}
       >
-        {data.meaning}
+        {withEditButtons(data.meaning)}
       </span>
     </h2>
     {data.detail && (

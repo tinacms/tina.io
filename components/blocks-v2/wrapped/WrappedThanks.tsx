@@ -11,8 +11,6 @@ import { tinaField } from 'tinacms/dist/react';
 import { BAND } from '@/component/styles/data';
 import {
   BODY,
-  BODY_SMALL,
-  CAPTION,
   CARD_TITLE,
   ON_DARK,
   STAT,
@@ -173,6 +171,12 @@ export const WrappedThanks = ({ data }: { data: PageBlocksWrappedThanks }) => {
             {data.message}
           </p>
           <div className="flex flex-col items-start gap-3">
+            <p
+              className={`${SUB_HEADING} max-w-lg`}
+              data-tina-field={tinaField(data, 'linkIntro')}
+            >
+              {data.linkIntro}
+            </p>
             {data.linkText && (
               <LinkButton
                 link={data.linkUrl}
@@ -181,19 +185,7 @@ export const WrappedThanks = ({ data }: { data: PageBlocksWrappedThanks }) => {
                 {data.linkText}
               </LinkButton>
             )}
-            <p
-              className={`${BODY_SMALL} max-w-md`}
-              data-tina-field={tinaField(data, 'linkNote')}
-            >
-              {data.linkNote}
-            </p>
           </div>
-          <p
-            className={`${CAPTION} max-w-lg`}
-            data-tina-field={tinaField(data, 'whoCounted')}
-          >
-            {data.whoCounted}
-          </p>
         </div>
       </div>
     </section>

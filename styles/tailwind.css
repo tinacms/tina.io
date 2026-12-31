@@ -303,6 +303,15 @@ pre.prism-code.language-json {
   --text-label: var(--on-surface-brand-solid);
   color: var(--on-surface-brand-solid);
 }
+@utility surface-sticker {
+  background-color: var(--surface-sticker);
+  border-color: transparent;
+  --text-strong: var(--on-surface-sticker);
+  --text-body: var(--on-surface-sticker);
+  --text-subtle: var(--on-surface-sticker);
+  --text-label: var(--on-surface-sticker);
+  color: var(--on-surface-sticker);
+}
 
 /* Chart series (DATA in components/styles/data.ts). They set `color`, so a
    mark paints itself with bg-current, fill-current or stroke-current. */
@@ -353,15 +362,29 @@ pre.prism-code.language-json {
     var(--band-dawn-from)
   );
 }
-@utility band-daylight {
+@utility band-day {
+  /* A stop's place is its hour out of 24. */
   background-image: linear-gradient(
     to right,
-    var(--daylight-night) 0%,
-    var(--daylight-night) 20%,
-    var(--daylight-dawn) 32%,
-    var(--daylight-noon) 50%,
-    var(--daylight-dawn) 72%,
-    var(--daylight-night) 86%
+    var(--day-midnight) 0%,
+    var(--day-midnight) 23%,
+    var(--day-twilight) 30%,
+    var(--day-sunrise) 35%,
+    var(--day-morning) 39%,
+    var(--day-sky) 46%,
+    var(--day-noon) 58%,
+    var(--day-sky) 70%,
+    var(--day-morning) 74%,
+    var(--day-sunrise) 78%,
+    var(--day-twilight) 84%,
+    var(--day-midnight) 92%
+  );
+}
+
+@utility week-veil {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--day-midnight) 86%, transparent) 40%,
+    transparent 68%
   );
 }
 
@@ -537,6 +560,9 @@ pre.prism-code.language-json {
   }
   & .grass {
     fill: var(--seafoam-700);
+  }
+  & [data-name="z"] {
+    fill: currentColor;
   }
 }
 

@@ -2,12 +2,12 @@ import type { ComponentType } from 'react';
 import type { PageBlocksWrappedStat } from 'tina/__generated__/types';
 import { SceneFootnote } from './parts/SceneFootnote';
 import { SceneHeading } from './parts/SceneHeading';
-import { BeforeAfter } from './scenes/BeforeAfter';
 import { Chorus } from './scenes/Chorus';
 import { Climb } from './scenes/Climb';
 import { Crossover } from './scenes/Crossover';
 import { LiftOff } from './scenes/LiftOff';
 import { Planet } from './scenes/Planet';
+import { Race } from './scenes/Race';
 import { ToScale } from './scenes/ToScale';
 import { TwoJars } from './scenes/TwoJars';
 import { Week } from './scenes/Week';
@@ -22,7 +22,7 @@ const SCENES: Record<string, ComponentType<SceneProps<any>>> = {
   Chorus,
   Climb,
   Crossover,
-  BeforeAfter,
+  Race,
   LiftOff,
   Week,
   ToScale,

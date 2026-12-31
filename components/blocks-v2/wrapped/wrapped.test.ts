@@ -7,6 +7,7 @@ import { extremes, llamasIn } from './herd/formations';
 import { HEIGHT_PER_RADIUS } from './herd/llama';
 import { pour } from './herd/pour';
 import { HERD_SHAPES } from './herd/shapes';
+import { countryAt, type Outline } from './scenes/outlines';
 
 const PAGES = join(process.cwd(), 'content/main');
 const files = readdirSync(PAGES).filter((file) =>
@@ -54,11 +55,29 @@ describe.each(files)('%s', (file) => {
     expect(drawnClips()).toEqual(expect.arrayContaining(clips));
   });
 
-  it('says who every stat counts, and when', () => {
+  it('can find every country from its pin', () => {
+    const outlines: Outline[] = JSON.parse(
+      readFileSync(join(process.cwd(), 'public/country-outlines.json'), 'utf8'),
+    );
+    const [planet] = ofType('planet');
+    const found = planet.places.map(({ latitude, longitude }) =>
+      countryAt(outlines, longitude, latitude),
+    );
+    expect(found).not.toContain(undefined);
+    expect(new Set(found).size).toBe(planet.places.length);
+  });
+
+  it('ranks the countries in order', () => {
+    const [planet] = ofType('planet');
+    const ranks = planet.places.map(({ rank }, i) => rank ?? i + 1);
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  });
+
+  it('says where every stat comes from, who it counts, and when', () => {
     for (const stat of [hero.firstStat, ...stats]) {
+      expect(stat.source).toBeTruthy();
       expect(stat.whoCounted).toBeTruthy();
-      // A comparison of two periods names them in its scene instead.
-      expect(stat.period || stat.scene?.[0].afterName).toBeTruthy();
+      expect(stat.period).toBeTruthy();
     }
   });
 
@@ -91,7 +110,7 @@ describe.each(files)('%s', (file) => {
         chorus: scene.mainCount,
         liftOff: scene.up,
         toScale: scene.desktop,
-        beforeAfter: scene.rows?.find((row) => row.highlight)?.after,
+        race: scene.rows?.find((row) => row.highlight)?.after,
         twoJars: Math.round((scene.after / scene.before - 1) * 100),
       }[scene._template];
       if (drawn !== undefined) {

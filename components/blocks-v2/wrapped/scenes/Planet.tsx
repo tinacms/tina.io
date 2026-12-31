@@ -4,7 +4,6 @@ import { tinaField } from 'tinacms/dist/react';
 import { FOCUS_RING } from '@/component/styles/buttons';
 import { BAND, DATA } from '@/component/styles/data';
 import {
-  BODY_SMALL,
   CAPTION,
   CARD_TITLE,
   LABEL,
@@ -27,16 +26,20 @@ const LazyEarth = lazy(() => import('./Earth'));
 /**
  * The planet with its top countries on either side. It tours them by itself,
  * staying in each until her scene there ends, until the reader picks one in
- * the list or on the planet.
+ * the list or on the planet, or turns the planet.
  */
 export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
   const section = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
   const places = data.places ?? [];
-  const { active, moving, playing, pick, step, advance, toggle } = useTour(
-    section,
-    places.length,
-  );
+  const { active, moving, playing, pick, step, stop, advance, toggle } =
+    useTour(section, places.length);
+  /** Picking a country turns the planet back to it, even the same one again. */
+  const [picks, setPicks] = useState(0);
+  const pickPlace = (index: number) => {
+    pick(index);
+    setPicks((count) => count + 1);
+  };
   const max = Math.max(1, ...places.map((place) => place.value ?? 0));
   const half = Math.ceil(places.length / 2);
   const chosen = places[active];
@@ -60,11 +63,11 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
           <button
             type="button"
             aria-pressed={from + i === active}
-            onClick={() => pick(from + i)}
+            onClick={() => pickPlace(from + i)}
             data-tina-field={tinaField(place as never, 'country')}
             className={cn(
               FOCUS_RING,
-              'flex w-full flex-col gap-1 rounded-lg px-3 py-2 text-left transition-colors duration-500',
+              'flex w-full cursor-pointer flex-col gap-1 rounded-lg px-3 py-2 text-left transition-colors duration-500',
               mirrored && 'lg:items-end lg:text-right',
               from + i === active ? SURFACE.brand : 'hover:bg-white/10',
             )}
@@ -75,7 +78,9 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
                 mirrored && 'lg:flex-row-reverse',
               )}
             >
-              <span className={LABEL}>{place.country}</span>
+              <span className={LABEL}>
+                #{place.rank ?? from + i + 1} {place.country}
+              </span>
               <span className={LABEL}>
                 {formatValue(place.value ?? 0, data.unit)}
               </span>
@@ -89,6 +94,14 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
               style={{ width: percentOf(place.value, max) }}
             />
           </button>
+          {place.note && (
+            <p
+              className={cn(CAPTION, 'px-3 pt-1', mirrored && 'lg:text-right')}
+              data-tina-field={tinaField(place as never, 'note')}
+            >
+              {place.note}
+            </p>
+          )}
         </li>
       ))}
     </ol>
@@ -105,12 +118,23 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
     >
       <Stars />
       <SceneHeading data={stat} className="relative px-4" />
+      {moving && (
+        <div className="relative z-10 flex justify-center pt-2">
+          <TourButton playing={playing} what="tour" onClick={toggle} />
+        </div>
+      )}
       <div className="relative mx-auto grid max-w-[90rem] items-center gap-6 px-4 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)_minmax(0,1fr)]">
         <div className="relative lg:order-2">
           <div className="h-[34rem] pb-64 lg:h-[44rem] lg:pb-60">
             {near && (
               <Suspense fallback={null}>
-                <LazyEarth places={places} active={active} onPick={pick} />
+                <LazyEarth
+                  places={places}
+                  active={active}
+                  picks={picks}
+                  onPick={pickPlace}
+                  onTurn={stop}
+                />
               </Suspense>
             )}
           </div>
@@ -154,14 +178,8 @@ export const Planet = ({ stat, data }: SceneProps<PlanetData>) => {
         >
           {data.takeaway}
         </p>
-        <p className={BODY_SMALL}>
-          Pick a country to {moving ? 'fly there' : 'see it'}.
-        </p>
-        {moving && (
-          <TourButton playing={playing} what="tour" onClick={toggle} />
-        )}
       </div>
-      <SceneFootnote data={stat} />
+      <SceneFootnote data={stat} onDark />
     </section>
   );
 };

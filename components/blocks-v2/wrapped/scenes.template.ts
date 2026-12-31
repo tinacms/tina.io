@@ -81,6 +81,8 @@ const planet: Template = {
           type: 'string',
           options: [...TINA_CLIPS],
         },
+        number('rank', 'Rank', 'Only if it isn’t its place in this list.'),
+        text('note', 'Note', 'A line under it in the list.'),
       ],
     },
   ],
@@ -184,17 +186,18 @@ const crossover: Template = {
   ],
 };
 
-const beforeAfter: Template = {
-  name: 'beforeAfter',
-  label: 'Before and after (two bars each)',
+const race: Template = {
+  name: 'race',
+  label: 'Race (before and after)',
   fields: [
+    text('title', 'Title over the track'),
     takeaway,
     unit,
     text('beforeName', 'Before is called'),
     text('afterName', 'After is called'),
     {
       name: 'rows',
-      label: 'Rows',
+      label: 'Racers, one lane each',
       type: 'object',
       list: true,
       ui: { itemProps: (item) => ({ label: item?.label }) },
@@ -215,6 +218,7 @@ const liftOff: Template = {
     number('up', 'In the cloud'),
     number('down', 'On the ground', 'Both have to add up to 100.'),
     text('downLabel', 'On the ground, label', 'Follows the number.'),
+    text('downSticker', 'On the ground, sticker', 'Short, like “(free!)”.'),
     text('downNote', 'On the ground, second line'),
   ],
 };
@@ -273,7 +277,7 @@ export const sceneTemplates: Template[] = [
   chorus,
   climb,
   crossover,
-  beforeAfter,
+  race,
   liftOff,
   week,
   toScale,

@@ -79,13 +79,15 @@ export const TwoJars = ({ stat, data }: SceneProps<TwoJarsData>) => {
         />
         <div className="relative col-span-2 self-center lg:col-span-1 lg:col-start-2 lg:row-start-1">
           <SceneHeading data={stat} />
-          <p
-            className={`${SUB_HEADING} pt-8 text-center`}
-            data-tina-field={tinaField(data as never, 'takeaway')}
-          >
-            {data.takeaway}
-          </p>
-          <p className={`${BODY_SMALL} text-center`}>
+          {data.takeaway && (
+            <p
+              className={`${SUB_HEADING} pt-8 text-center`}
+              data-tina-field={tinaField(data as never, 'takeaway')}
+            >
+              {data.takeaway}
+            </p>
+          )}
+          <p className={`${BODY_SMALL} pt-4 text-center`}>
             One llama is {formatValue(perLlama)} {data.what}.
           </p>
         </div>

@@ -1,6 +1,11 @@
 import { tinaField } from 'tinacms/dist/react';
 import { BAND, DATA } from '@/component/styles/data';
-import { BODY, CARD_TITLE } from '@/component/styles/typography';
+import {
+  BODY,
+  CARD_TITLE,
+  SUB_HEADING,
+  SURFACE,
+} from '@/component/styles/typography';
 import { TinaClip } from '@/component/ui/tina/TinaClip';
 import { cn } from '@/lib/utils';
 import { formatValue } from '../format';
@@ -84,7 +89,19 @@ export const LiftOff = ({ stat, data }: SceneProps<LiftOffData>) => {
                 className={CARD_TITLE}
                 data-tina-field={tinaField(data as never, 'downLabel')}
               >
-                {formatValue(down, '%')} {data.downLabel}
+                {formatValue(down, '%')} {data.downLabel}{' '}
+                {data.downSticker && (
+                  <span
+                    className={cn(
+                      SURFACE.sticker,
+                      'inline-block -rotate-3 rounded-full px-4 pb-1 transition-transform [transition-delay:1700ms] duration-500 ease-[cubic-bezier(0.34,2.2,0.64,1)]',
+                      !revealed && 'scale-0 transition-none',
+                    )}
+                    data-tina-field={tinaField(data as never, 'downSticker')}
+                  >
+                    <span className={SUB_HEADING}>{data.downSticker}</span>
+                  </span>
+                )}
               </p>
               <p
                 className={BODY}

@@ -12,6 +12,7 @@ import { BAND, DATA } from '@/component/styles/data';
 import {
   CAPTION,
   LABEL,
+  ON_DARK,
   SUB_HEADING,
   SURFACE,
 } from '@/component/styles/typography';
@@ -19,6 +20,7 @@ import { TinaClip } from '@/component/ui/tina/TinaClip';
 import { cn } from '@/lib/utils';
 import { useMotionAllowed } from '@/utils/useMotionAllowed';
 import { formatHour, formatValue, parseNumbers } from '../format';
+import { seeded } from '../herd/formations';
 import { usePlayed } from '../motion/usePlayed';
 import { useReveal } from '../motion/useReveal';
 import { SceneFootnote } from '../parts/SceneFootnote';
@@ -104,78 +106,80 @@ export const Week = ({ stat, data }: SceneProps<WeekData>) => {
 
   return (
     <section
-      className={cn(
-        BAND.daylight,
-        'relative w-full overflow-hidden pt-16 lg:pt-24',
-      )}
+      className={cn(BAND.night, ON_DARK, 'relative w-full overflow-hidden')}
     >
-      <div className="mx-auto flex max-w-[80rem] flex-col items-center justify-center gap-6 px-4 pb-10 md:flex-row md:gap-16">
-        <SceneHeading data={stat} />
-        <TinaClip clip="weekend" className="h-48 w-52 lg:h-72 lg:w-80" />
-      </div>
-      <figure className="flex w-full flex-col gap-24 md:gap-32">
-        <figcaption
-          className={`${SUB_HEADING} px-4 text-center`}
-          data-tina-field={tinaField(data as never, 'takeaway')}
-        >
-          {data.takeaway}
-        </figcaption>
-        <div
-          ref={ref}
-          className="touch-pan-y"
-          onPointerDown={readHour}
-          onPointerMove={readHour}
-          onPointerLeave={letGo}
-        >
-          <div ref={plot} className="relative">
-            {days.map((day) => (
-              <Ridge
-                key={day.label}
-                day={day}
-                busiest={busiest}
-                share={Math.round((sum(day.values) / total) * 100)}
-                uncovered={uncovered}
-              />
-            ))}
-            <motion.div
-              className="pointer-events-none absolute inset-x-0 -top-12 bottom-0 md:-top-20"
-              style={{ x: across }}
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 -translate-x-1/2 border-l-2 border-slate-900"
-              />
-              <motion.span
-                className={`${SURFACE.brandSolid} absolute bottom-full left-0 min-w-20 whitespace-nowrap rounded-full px-3 py-1 text-center`}
-                style={{ x: pillShift }}
-              >
-                <span className={LABEL}>
-                  {isResting
-                    ? `Busiest hour: ${formatHour(peak)}`
-                    : formatHour(hour)}
-                </span>
-              </motion.span>
-            </motion.div>
-          </div>
-          <div className="relative h-8" aria-hidden="true">
-            {CLOCK.map((time) => (
-              <span
-                key={time}
-                className={cn(
-                  CAPTION,
-                  'absolute top-2 -translate-x-1/2 whitespace-nowrap',
-                  time % 6 !== 0 && 'hidden sm:block',
-                )}
-                style={{ left: `${(time / HOURS) * 100}%` }}
-              >
-                {time === 12 ? 'Noon' : formatHour(time)}
-              </span>
-            ))}
-          </div>
+      <div className="relative pt-16 lg:pt-24">
+        <Sky />
+        <div className="relative mx-auto flex max-w-[80rem] flex-col items-center justify-center gap-6 px-4 pb-10 md:flex-row md:gap-16">
+          <SceneHeading data={stat} />
+          <TinaClip clip="weekend" className="h-48 w-52 lg:h-72 lg:w-80" />
         </div>
-      </figure>
+        <figure className="relative flex w-full flex-col gap-28 md:gap-44">
+          <figcaption
+            className={`${SUB_HEADING} px-4 text-center`}
+            data-tina-field={tinaField(data as never, 'takeaway')}
+          >
+            {data.takeaway}
+          </figcaption>
+          <div
+            ref={ref}
+            className="touch-pan-y"
+            onPointerDown={readHour}
+            onPointerMove={readHour}
+            onPointerLeave={letGo}
+          >
+            <div ref={plot} className="relative isolate">
+              <MoonAndSun />
+              {days.map((day) => (
+                <Ridge
+                  key={day.label}
+                  day={day}
+                  busiest={busiest}
+                  share={Math.round((sum(day.values) / total) * 100)}
+                  uncovered={uncovered}
+                />
+              ))}
+              <motion.div
+                className="pointer-events-none absolute inset-x-0 -top-12 bottom-0 md:-top-20"
+                style={{ x: across }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-0 left-0 -translate-x-1/2 border-l-2 border-white"
+                />
+                <motion.span
+                  className={`${SURFACE.brandSolid} absolute bottom-full left-0 min-w-20 whitespace-nowrap rounded-full px-3 py-1 text-center`}
+                  style={{ x: pillShift }}
+                >
+                  <span className={LABEL}>
+                    {isResting
+                      ? `Busiest hour: ${formatHour(peak)}`
+                      : formatHour(hour)}
+                  </span>
+                </motion.span>
+              </motion.div>
+            </div>
+            <div className={cn(BAND.night, 'relative h-10')} aria-hidden="true">
+              {CLOCK.map((time) => (
+                <span
+                  key={time}
+                  className={cn(
+                    CAPTION,
+                    'absolute top-2 -translate-x-1/2 whitespace-nowrap',
+                    time % 6 !== 0 && 'hidden sm:block',
+                  )}
+                  style={{ left: `${(time / HOURS) * 100}%` }}
+                >
+                  {time === 12 ? 'Noon' : formatHour(time)}
+                </span>
+              ))}
+            </div>
+          </div>
+        </figure>
+      </div>
       <SceneFootnote
         data={stat}
+        onDark
         className="py-12"
         table={{
           name: data.takeaway,
@@ -190,6 +194,46 @@ export const Week = ({ stat, data }: SceneProps<WeekData>) => {
     </section>
   );
 };
+
+const STARS = Array.from({ length: 110 }, (_, i) => {
+  // Half before dawn, half after dusk, fewer the lighter it gets.
+  const out = seeded(i, 31) ** 1.4;
+  return {
+    id: `star-${i}`,
+    left: `${(i % 2 ? out * 27 : 100 - out * 15).toFixed(2)}%`,
+    top: `${(seeded(i, 32) * 100).toFixed(2)}%`,
+    size: i % 7 === 0 ? 'size-1' : 'size-0.5',
+  };
+});
+
+/** The hours as a sky: stars at night, sunrise, noon, sunset. */
+const Sky = () => (
+  <div aria-hidden="true" className={cn(BAND.day, 'absolute inset-0')}>
+    {/* Night at the top, so the words over it can be read. */}
+    <span className="week-veil absolute inset-0" />
+    {STARS.map(({ id, left, top, size }) => (
+      <span
+        key={id}
+        className={cn('absolute rounded-full bg-white/80', size)}
+        style={{ left, top }}
+      />
+    ))}
+  </div>
+);
+
+/** Behind the first ridge, each at its own hour. */
+const MoonAndSun = () => (
+  <div aria-hidden="true" className="absolute inset-0 -z-10">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 100 100"
+      className="absolute -top-20 left-[5%] w-10 fill-(--moon) md:-top-32 md:left-[7%] md:w-24"
+    >
+      <path d="M62 6A46 46 0 1 0 95 68A38 38 0 0 1 62 6Z" />
+    </svg>
+    <span className="absolute -top-24 left-1/2 size-20 -translate-x-1/2 rounded-full bg-(--sun) md:-top-40 md:size-36" />
+  </div>
+);
 
 const Ridge = ({
   day,

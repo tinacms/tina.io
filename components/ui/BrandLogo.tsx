@@ -13,8 +13,10 @@ const BRANDS: Record<string, { file: string; onDark?: true }> = {
   cloudflare: { file: 'cloudflare', onDark: true },
   codex: { file: 'codex' },
   cursor: { file: 'cursor' },
+  github: { file: 'github', onDark: true },
   netlify: { file: 'netlify', onDark: true },
   'next.js': { file: 'nextjs', onDark: true },
+  posthog: { file: 'posthog', onDark: true },
   vercel: { file: 'vercel', onDark: true },
 };
 
@@ -23,6 +25,12 @@ const ONE_MARK = ['cloudflare', 'nextjs'];
 
 export const hasLogo = (name?: string | null) =>
   Boolean(name && BRANDS[name.toLowerCase()]);
+
+/** The file with a brand's symbol, for drawing it on a canvas. */
+export const brandMark = (name?: string | null) => {
+  const brand = BRANDS[name?.toLowerCase() ?? ''];
+  return brand && `${FOLDER}/${brand.file}-mark.svg`;
+};
 
 type BrandLogoProps = {
   /** The brand's name, as an editor would type it. */

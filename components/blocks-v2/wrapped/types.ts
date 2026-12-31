@@ -5,6 +5,7 @@ export type StatText = {
   stat?: string | null;
   meaning?: string | null;
   detail?: string | null;
+  source?: string | null;
   whoCounted?: string | null;
   period?: string | null;
   articleUrl?: string | null;
@@ -33,6 +34,8 @@ export type PlanetData = {
     latitude?: number;
     longitude?: number;
     clip?: string;
+    rank?: number;
+    note?: string;
   }[];
 };
 
@@ -61,7 +64,8 @@ export type CrossoverData = {
   events?: { at?: string; text?: string }[];
 };
 
-export type BeforeAfterData = {
+export type RaceData = {
+  title?: string;
   takeaway?: string;
   unit?: string;
   beforeName?: string;
@@ -78,6 +82,7 @@ export type LiftOffData = {
   up?: number;
   down?: number;
   downLabel?: string;
+  downSticker?: string;
   downNote?: string;
 };
 

@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "TinaCMS Wrapped 2026: ten numbers and a lot of llamas",
-    "description": "How people built and edited websites with TinaCMS in 2026: commits, countries, Astro, AI apps, hosting, and five llama statistics nobody asked for."
+    "title": "TinaCMS Wrapped 2026: 10 numbers and a lot of llamas",
+    "description": "How people built and edited websites with TinaCMS in 2026: commits, countries, Astro, AI apps, hosting, and 5 llama statistics nobody asked for."
   },
   "blocks": [
     {
       "title": "TinaCMS Wrapped 2026",
-      "opening": "Ten numbers about how people used TinaCMS this year, and five about llamas.",
-      "whoCounted": "These are the people using TinaCMS: the developers and editors behind thousands of websites. We left our own team out wherever we could spot ourselves.",
+      "opening": "10 numbers about how people used TinaCMS this year, and 5 about llamas.",
+      "whoCounted": "These are the people using TinaCMS: the developers and editors behind thousands of websites. We left the SSW Consulting Team out wherever we could spot them.",
       "word": "2026",
       "llamaNote": "Each llama is 100 commits made to the TinaCMS ecosystem this year. Yes, they’re actually llamas.",
       "firstStat": {
@@ -78,10 +78,11 @@
             "perDay": 1051
           }
         ],
-        "whoCounted": "People saving content to their own projects through TinaCloud. Our own commits don’t count.",
-        "period": "1 January to 28 December 2026.",
         "quietest": "a day in January",
         "busiest": "a day in September",
+        "source": "GitHub",
+        "period": "Commits to GitHub through TinaCloud, Thu 1 Jan to Mon 28 Dec 2026.",
+        "whoCounted": "Excludes commits from the SSW Consulting Team.",
         "articleUrl": "/blog/tinacms-wrapped-2026#375610-commits"
       },
       "_template": "wrappedHero"
@@ -90,10 +91,8 @@
       "stat": "88%",
       "meaning": "more commits this December than last December",
       "detail": "From 541 more projects, so it isn’t one very anxious editor.",
-      "whoCounted": "People saving content to their own projects through TinaCloud. Our own commits don’t count.",
       "scene": [
         {
-          "takeaway": "The same 28 days, one year apart",
           "perLlama": 100,
           "beforeName": "December 2025",
           "afterName": "December 2026",
@@ -106,15 +105,16 @@
           "_template": "twoJars"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#88-more-this-december"
+      "source": "GitHub",
+      "period": "Commits to GitHub through TinaCloud, Mon 1 to Sun 28 Dec 2025 and Tue 1 to Mon 28 Dec 2026.",
+      "whoCounted": "Excludes commits from the SSW Consulting Team.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#88-more-this-december",
+      "_template": "wrappedStat"
     },
     {
       "stat": "136",
-      "meaning": "countries where someone edited a live TinaCMS site",
-      "detail": "Typos turn out to be universal.",
-      "whoCounted": "People who saved a change on a live TinaCMS site. The list is the ten countries with the most editors.",
-      "period": "9 March to 28 December 2026.",
+      "meaning": "countries where someone hit [Edit] on a live TinaCMS site",
+      "detail": "Click each country to view.",
       "scene": [
         {
           "takeaway": "Nearly 1 in 4 editors is in the United States",
@@ -199,20 +199,31 @@
               "latitude": 45.46,
               "longitude": 9.19,
               "clip": "spaghetti"
+            },
+            {
+              "country": "China",
+              "city": "Shenzhen",
+              "value": 1,
+              "rank": 40,
+              "latitude": 22.54,
+              "longitude": 114.06,
+              "clip": "dumplings",
+              "note": "We’re popular in China, too, but people there often use VPNs, so they’re harder to track."
             }
           ],
           "_template": "planet"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#136-countries"
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "whoCounted": "People who saved a change on a live site, excluding SSW Consulting’s own. Location estimated based on IP.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#136-countries",
+      "_template": "wrappedStat"
     },
     {
       "stat": "66%",
       "meaning": "of editors browse in English",
       "detail": "The other third browse in 38 more languages. Real llamas mostly hum.",
-      "whoCounted": "People who saved a change on a live TinaCMS site. The language is the one their browser is set to.",
-      "period": "9 March to 28 December 2026.",
       "scene": [
         {
           "mainGreeting": "Hello",
@@ -283,15 +294,16 @@
           "_template": "chorus"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#66-in-english"
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "whoCounted": "Based on each editor’s browser language.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#66-in-english",
+      "_template": "wrappedStat"
     },
     {
       "stat": "28%",
       "meaning": "of developers running TinaCMS locally now open it in an AI app",
       "detail": "In March it was 2%. The robots have taken an interest in your CMS.",
-      "whoCounted": "Everyone who opened TinaCMS on their own computer. A few of us may be in this one.",
-      "period": "March to 28 December 2026.",
       "scene": [
         {
           "takeaway": "From 2% of developers to 28% in nine months",
@@ -371,15 +383,16 @@
           "pickPrompt": "Pick a month"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#28-in-an-ai-app"
+      "source": "PostHog",
+      "period": "Sun 1 Mar to Mon 28 Dec 2026.",
+      "whoCounted": "Developers running TinaCMS on their own computer, which may include a few from the SSW Consulting Team.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#28-in-an-ai-app",
+      "_template": "wrappedStat"
     },
     {
       "stat": "73%",
       "meaning": "of new TinaCMS projects now start with Astro",
       "detail": "Astro and Next.js have swapped places since January. We made Astro the default in August, a month after everyone else had.",
-      "whoCounted": "People creating a new project with create-tina-app. Our automated tests don’t count.",
-      "period": "Share of each month’s new projects, 1 January to 28 December 2026.",
       "scene": [
         {
           "takeaway": "Astro passed Next.js in July",
@@ -461,17 +474,19 @@
           "_template": "crossover"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#73-astro"
+      "source": "PostHog",
+      "period": "Thu 1 Jan to Mon 28 Dec 2026, by month.",
+      "whoCounted": "People creating a new project with create-tina-app. Excludes the SSW Consulting Team’s automated tests.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#73-astro",
+      "_template": "wrappedStat"
     },
     {
       "stat": "34%",
       "meaning": "of sites on a hosting platform’s address are on Cloudflare",
       "detail": "It was 23% before July. Vercel still leads, and may want to check its mirrors.",
-      "whoCounted": "Live TinaCMS sites on a host’s own address, like vercel.app or pages.dev.",
-      "period": "9 March to 28 December 2026.",
       "scene": [
         {
+          "title": "The TinaCMS Hosting Grand Prix",
           "takeaway": "Cloudflare is catching up with Vercel",
           "unit": "%",
           "beforeName": "March to June",
@@ -499,35 +514,38 @@
               "after": 5
             }
           ],
-          "_template": "beforeAfter"
+          "_template": "race"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#34-cloudflare"
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "whoCounted": "Only counts live sites on a host’s own address, like vercel.app or pages.dev.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#34-cloudflare",
+      "_template": "wrappedStat"
     },
     {
       "stat": "86%",
       "meaning": "of live TinaCMS sites run on TinaCloud",
-      "whoCounted": "Live sites where someone saved a change this year. Previews and our own sites don’t count.",
-      "period": "9 March to 28 December 2026.",
       "scene": [
         {
           "up": 86,
           "down": 14,
           "downLabel": "self-host their TinaCMS backends",
+          "downSticker": "(free!)",
           "downNote": "TinaCMS is open source, so you can too.",
           "_template": "liftOff"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#86-tinacloud"
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "whoCounted": "Live sites with at least one saved change. Excludes previews and SSW Consulting’s own sites.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#86-tinacloud",
+      "_template": "wrappedStat"
     },
     {
       "stat": "5 in 6",
       "meaning": "edits happen Monday to Friday",
       "detail": "Tuesday is the busiest day and 2 pm is the busiest hour. To whoever saved something at 5 am on a Sunday: are you okay?",
-      "whoCounted": "People who saved a change on a live TinaCMS site, in their own time zone.",
-      "period": "9 March to 28 December 2026.",
       "scene": [
         {
           "takeaway": "A weekday gets about twice as many edits as a weekend day",
@@ -571,14 +589,15 @@
           "_template": "week"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#5-in-6-on-a-weekday"
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "whoCounted": "Saved changes on live TinaCMS sites, in each editor’s own time zone.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#5-in-6-on-a-weekday",
+      "_template": "wrappedStat"
     },
     {
       "stat": "94%",
       "meaning": "of editors use a desktop",
-      "whoCounted": "People who saved a change on a live TinaCMS site.",
-      "period": "9 March to 28 December 2026.",
       "scene": [
         {
           "desktop": 94,
@@ -589,11 +608,14 @@
           "_template": "toScale"
         }
       ],
-      "_template": "wrappedStat",
-      "articleUrl": "/blog/tinacms-wrapped-2026#94-on-a-desktop"
+      "source": "PostHog",
+      "period": "Mon 9 Mar to Mon 28 Dec 2026.",
+      "whoCounted": "People who saved a change on a live TinaCMS site. Some iPads report as desktops.",
+      "articleUrl": "/blog/tinacms-wrapped-2026#94-on-a-desktop",
+      "_template": "wrappedStat"
     },
     {
-      "title": "Five stats nobody asked for",
+      "title": "5 stats nobody asked for",
       "opening": "The numbers are real, and so are the llama facts.",
       "cards": [
         {
@@ -754,11 +776,10 @@
           "shape": "speech"
         }
       ],
-      "message": "Behind every number on this page is someone who sat down and made something. Thank you for making it with TinaCMS.",
-      "linkText": "Read the full write-up here",
+      "message": "Behind every number on this page are people making things that matter. Thank you for making it with TinaCMS, and for helping us create the best markdown CMS on the internet.",
+      "linkIntro": "Data nerd? Read the full TinaCMS Wrapped 2026 report here:",
+      "linkText": "Read the full report",
       "linkUrl": "/blog/tinacms-wrapped-2026",
-      "linkNote": "How we calculated these numbers, what we can and can’t see, and citations for the length of a llama.",
-      "whoCounted": "Commits and projects are from 1 January, the rest from 9 March, all to 28 December 2026. Ours aren’t counted.",
       "_template": "wrappedThanks"
     }
   ]
