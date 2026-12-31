@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "TinaCMS Wrapped 2026: 10 numbers and a lot of llamas",
-    "description": "How people built and edited websites with TinaCMS in 2026: commits, countries, Astro, AI apps, hosting, and 5 llama statistics nobody asked for."
+    "description": "How people built and edited websites with TinaCMS in 2026: commits, countries, Astro, AI apps, hosting, and 4 llama statistics nobody asked for."
   },
   "blocks": [
     {
       "title": "TinaCMS Wrapped 2026",
-      "opening": "10 numbers about how people used TinaCMS this year, and 5 about llamas.",
+      "opening": "10 numbers about how people used TinaCMS this year, and 4 about llamas.",
       "whoCounted": "These are the people using TinaCMS: the developers and editors behind thousands of websites. We left the SSW Consulting Team out wherever we could spot them.",
       "word": "2026",
       "llamaNote": "Each llama is 100 commits made to the TinaCMS ecosystem this year. Yes, they’re actually llamas.",
@@ -615,7 +615,7 @@
       "_template": "wrappedStat"
     },
     {
-      "title": "5 stats nobody asked for",
+      "title": "4 stats nobody asked for",
       "opening": "The numbers are real, and so are the llama facts.",
       "cards": [
         {
@@ -667,27 +667,6 @@
           ],
           "linkText": "The full math",
           "linkUrl": "/reports/tinacms-wrapped-2026#62-shaved-llamas"
-        },
-        {
-          "stat": "107 installs",
-          "meaning": "For every llama in America, to match this year’s npm downloads. They don’t have thumbs.",
-          "clip": "wave",
-          "workings": [
-            {
-              "label": "npm downloads in 2026",
-              "value": "3,180,842"
-            },
-            {
-              "label": "Llamas in the United States",
-              "value": "29,705"
-            },
-            {
-              "label": "Installs per llama",
-              "value": "107"
-            }
-          ],
-          "linkText": "The full math",
-          "linkUrl": "/reports/tinacms-wrapped-2026#107-installs-per-llama"
         },
         {
           "stat": "939 acres",
