@@ -33,6 +33,7 @@ import { RecipeBlock } from '../../components/blocks/Recipe.template';
 import { roadmapGridTemplate } from '../../components/blocks/RoadMap/RoadmapGrid.template';
 import { showcaseTemplate } from '../../components/blocks/Showcase/Showcase.template';
 import { spacerTemplate } from '../../components/blocks/Spacer/Spacer.template';
+import { statsTemplate } from '../../components/blocks/Stats/Stats.template';
 import { storyTemplate } from '../../components/blocks/Story/Story.template';
 import { tableTemplate } from '../../components/blocks/Table/table.template';
 import { testimonialsTemplate } from '../../components/blocks/Testimonial/Testimonials.template';
@@ -99,6 +100,7 @@ const templates = [
   tripleBoxTemplate as Template,
   professionalServicesTemplate as Template,
   versionsTemplate as Template,
+  statsTemplate as Template,
 ].map((template) => {
   const updatedTemplate = template;
   if (updatedTemplate.fields) {

@@ -40,6 +40,7 @@ import RecipeBlock from './Recipe';
 import { RoadmapGridBlock } from './RoadMap/RoadmapGrid';
 import { ShowcaseItemsBlock } from './Showcase/Showcase';
 import { SpacerComponent } from './Spacer/Spacer';
+import { StatsBlock } from './Stats/Stats';
 import TableBox from './Table/table';
 import TestimonialsBlock from './Testimonial/Testimonials';
 import { TextAndMediaColumnsComponent } from './TextAndMediaColumn/TextAndMediaColumns';
@@ -141,6 +142,8 @@ const blockByType = (block: PageBlocks, index: number, recentPosts?) => {
       return <TestimonialsBlock data={block} />;
     case 'PageBlocksVersions':
       return <VersionsBlock data={block} />;
+    case 'PageBlocksStats':
+      return <StatsBlock data={block} />;
     default:
       return null;
   }
