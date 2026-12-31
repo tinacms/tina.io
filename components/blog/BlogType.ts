@@ -49,4 +49,6 @@ export interface BlogPageClientProps {
   query: string;
   locale: Locale;
   slugPath: string;
+  /** Breadcrumb back to the index, for a collection that reuses the blog layout. Defaults to the blog. */
+  section?: { label: string; href: string };
 }

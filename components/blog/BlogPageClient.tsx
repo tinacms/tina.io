@@ -24,6 +24,7 @@ const BlogPageClient: React.FC<BlogPageClientProps> = ({
   query,
   locale,
   slugPath,
+  section,
 }) => {
   const { data: blogPostData } = useTina({ query, variables, data });
 
@@ -32,6 +33,10 @@ const BlogPageClient: React.FC<BlogPageClientProps> = ({
   const postedDate = formatDate(post.date);
   const avatar = blogAvatar(post.author, slugPath);
   const prefix = LOCALE_ROUTE_CONFIG[locale].pathPrefix;
+  const indexCrumb = section ?? {
+    label: strings.blogIndex.heading,
+    href: `${prefix}/blog`,
+  };
   const lastEditedDate = post.last_edited ? formatDate(post.last_edited) : null;
 
   const previousPage = post.prev
@@ -50,7 +55,7 @@ const BlogPageClient: React.FC<BlogPageClientProps> = ({
             ariaLabel={strings.blogPost.breadcrumb}
             parents={[
               { label: strings.blogPost.home, href: `${prefix}/` },
-              { label: strings.blogIndex.heading, href: `${prefix}/blog` },
+              indexCrumb,
             ]}
             current={post.title}
           />
