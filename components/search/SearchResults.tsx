@@ -11,6 +11,7 @@ import {
   SURFACE,
 } from '@/component/styles/typography';
 import { highlightText } from './SearchModal';
+import { searchResultHref } from './searchResultHref';
 export const SearchHeader = ({ query }: { query: string }) => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -154,7 +155,7 @@ export const SearchBody = ({ results }: { results: any }) => {
     <div className="py-10">
       {results?.blogs?.results.map((item: any) => (
         <div key={item.objectID} className="py-4 px-4 border-b group">
-          <Link href={`/blog/${item.slug}`}>
+          <Link href={searchResultHref(item)}>
             <h2 className={`${SUB_HEADING} break-words`}>
               {highlightText(item._highlightResult.title.value)}
             </h2>

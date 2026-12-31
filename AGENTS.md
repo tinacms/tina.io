@@ -57,7 +57,7 @@ pnpm create-rss     # Regenerate RSS feeds
   - `search/` (blog search modal and the `/search` results page components)
   - `ui/` — Reusable utility components (shadcn/ui)
   - `layout/` — Page layout wrappers
-- `content/` — TinaCMS-managed content (MDX/JSON). Subdirectories include `blog/`, `blog-zh/`, `pages/`, navigation, footer, and settings
+- `content/` — TinaCMS-managed content (MDX/JSON). Subdirectories include `blog/`, `blog-zh/`, `reports/`, `pages/`, navigation, footer, and settings
 - `tina/` — TinaCMS configuration:
   - `config.ts` — Main Tina config (client ID, branch, search, media)
   - `schema.tsx` — Top-level schema combining collections
@@ -89,7 +89,7 @@ Two locales: English (`en`, default) and Chinese (`zh`). Middleware handles loca
 
 ### TinaCMS Content Model
 
-12 collections defined in `tina/collectionsSchema/`: Pages, Blogs, Blogs-ZH, Examples, Meeting Links, Navigation Bar, Events, Footer, Settings, What's New (TinaCMS/TinaCloud), Conference. The generated `tina-lock.json` must be committed.
+13 collections defined in `tina/collectionsSchema/`: Pages, Blogs, Blogs-ZH, Reports (a copy of the blog collection served at `/reports` through the blog components), Examples, Meeting Links, Navigation Bar, Events, Footer, Settings, What's New (TinaCMS/TinaCloud), Conference. The generated `tina-lock.json` must be committed.
 
 ## Important Workflow Notes
 
