@@ -20,7 +20,3 @@ export const REPORTS_CRUMB = {
   label: REPORTS_STRINGS.heading,
   href: REPORTS_BASE_PATH,
 };
-
-export function reportOgImagePath(slugPath: string): string {
-  return `${REPORTS_BASE_PATH}/og/${slugPath}`;
-}

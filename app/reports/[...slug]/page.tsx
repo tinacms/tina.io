@@ -3,11 +3,7 @@ import { notFound } from 'next/navigation';
 import { getExcerpt } from 'utils/getExcerpt';
 import { getReport } from 'utils/reports/getReport';
 import { fetchReportSlugs } from 'utils/reports/reportSlugs';
-import {
-  REPORTS_BASE_PATH,
-  REPORTS_CRUMB,
-  reportOgImagePath,
-} from 'utils/reports/reportsSection';
+import { REPORTS_BASE_PATH, REPORTS_CRUMB } from 'utils/reports/reportsSection';
 import settings from '@/content/settings/config.json';
 import { getSeo } from '@/utils/metadata/getSeo';
 
@@ -40,7 +36,6 @@ export async function generateMetadata({
     title: `${post.title} | TinaCMS Reports`,
     description: excerpt,
     canonicalUrl: `${settings.siteUrl}${REPORTS_BASE_PATH}/${slugPath}`,
-    ogImage: reportOgImagePath(slugPath),
   });
 }
 

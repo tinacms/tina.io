@@ -16,6 +16,7 @@ import {
 } from '@/component/styles/typography';
 import { TextLink } from '@/component/ui/TextLink';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { searchResultHref } from './searchResultHref';
 // Helper function for highlighting Algolia search hits
 export const highlightText = (text: string) => {
   const regex = /<em>(.*?)<\/em>/g;
@@ -61,7 +62,7 @@ export const SearchResultsOverflowBody = ({
           key={item.objectID}
           className="py-3 px-4 border-b border-gray-100 group hover:bg-gray-50 transition-colors"
         >
-          <Link href={`/blog/${item.slug}`} onClick={onResultClick}>
+          <Link href={searchResultHref(item)} onClick={onResultClick}>
             <h2 className={`${SUB_HEADING} break-words`}>
               {highlightText(item._highlightResult.title.value)}
             </h2>

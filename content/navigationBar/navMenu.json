@@ -126,6 +126,10 @@
           "href": "/blog"
         },
         {
+          "label": "Reports",
+          "href": "/reports"
+        },
+        {
           "label": "Examples",
           "href": "/examples"
         },
