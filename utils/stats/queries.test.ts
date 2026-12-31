@@ -18,6 +18,15 @@ describe('stats queries', () => {
     },
   );
 
+  it.each(
+    ALL.filter(([, query]) =>
+      /'(saved-content|media-manager-content-uploaded)'/.test(query),
+    ),
+  )('%s leaves out branch and pull request previews', (_name, query) => {
+    // The page says previews aren't counted, so every site filter drops them.
+    expect(query).toContain('deploy-preview-');
+  });
+
   it.each(ALL)('%s escapes regex dots for HogQL', (_name, query) => {
     // A bare `\.` inside a HogQL string literal reaches the regex as `.`,
     // which matches any character.

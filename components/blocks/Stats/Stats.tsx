@@ -159,7 +159,7 @@ function Dashboard({ stats }: { stats: LiveStats }) {
 
       <section
         aria-label="Headline figures"
-        className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
       >
         <KpiTile
           eyebrow="Editors"
@@ -726,7 +726,7 @@ function orderAiApps(breakdown: LiveBreakdown | null): LiveBreakdown | null {
 
 function Placeholder() {
   return (
-    <div className="grid gap-6 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-6 pb-12 sm:grid-cols-2 xl:grid-cols-4">
       {['one', 'two', 'three', 'four'].map((key) => (
         <div key={key} className={CARD_CLASS}>
           <SkeletonBar width="w-24" />

@@ -75,10 +75,17 @@ describe('getLiveStats', () => {
   const originalKey = process.env.POSTHOG_STATS_API_KEY;
 
   // Answers PostHog from `rows`, and npm and GitHub with fixed figures.
-  function serve(rows: Record<string, Record<string, number>>) {
+  // Queries in `failing` answer with an error.
+  function serve(
+    rows: Record<string, Record<string, number>>,
+    failing: string[] = [],
+  ) {
     global.fetch = jest.fn(async (url: string, init?: RequestInit) => {
       if (url.includes('posthog.com')) {
         const query = JSON.parse(String(init?.body)).query.query;
+        if (failing.includes(query)) {
+          return { ok: false, status: 500 };
+        }
         if (GROUPS[query] && Object.keys(rows).length) {
           return { ok: true, json: async () => GROUPS[query] };
         }
@@ -162,6 +169,36 @@ describe('getLiveStats', () => {
     expect(stats.editors.value).toBeNull();
     expect(stats.tinacloud.value).toBeNull();
     expect(stats['npm-tinacms'].value).toBe(123456);
+  });
+
+  it('leaves out a chart whose breakdown query failed', async () => {
+    serve(ROWS, [COUNTRIES_QUERY, AI_APP_BREAKDOWN_QUERY]);
+    const { charts } = await getLiveStats();
+
+    // Not "Other 100%" from an empty list of parts.
+    expect(charts.countries).toBeNull();
+    expect(charts.aiApps).toBeNull();
+    expect(charts.platforms).not.toBeNull();
+  });
+
+  it('counts a source that never answers as failed', async () => {
+    global.fetch = jest.fn(
+      () => new Promise(() => {}),
+    ) as unknown as typeof fetch;
+    // Fire every timeout at once instead of after 20 seconds.
+    const timers = jest.spyOn(global, 'setTimeout').mockImplementation(((
+      resolve: () => void,
+    ) => {
+      Promise.resolve().then(resolve);
+      return 0;
+    }) as unknown as typeof setTimeout);
+
+    const stats = await getLiveStats();
+    timers.mockRestore();
+
+    expect(byId(stats).editors.value).toBeNull();
+    expect(byId(stats)['npm-tinacms'].value).toBeNull();
+    expect(stats.charts.countries).toBeNull();
   });
 
   it('hides a share resting on fewer than 50', async () => {

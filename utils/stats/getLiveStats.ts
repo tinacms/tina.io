@@ -91,6 +91,17 @@ function otherLanguages(
   return `The rest browse in ${published - 1} other languages, read from the browser’s language setting.`;
 }
 
+const SOURCE_TIMEOUT_MS = 20_000;
+
+/** A source that doesn't answer in time counts as failed, so it can't hang the build. */
+function withTimeout<T>(source: Promise<T | null>): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), SOURCE_TIMEOUT_MS);
+  });
+  return Promise.race([source, timeout]).finally(() => clearTimeout(timer));
+}
+
 /**
  * Every figure on /stats over the last 30 days. Each source is asked on its
  * own, so one that fails leaves only its own figures empty.
@@ -107,15 +118,15 @@ export async function getLiveStats(): Promise<LiveStats> {
     github,
     ...downloads
   ] = await Promise.all([
-    runHogQL(EDITING_QUERY),
-    runHogQL(COMMITS_QUERY),
-    runHogQL(NEW_PROJECTS_QUERY),
-    runHogQL(AI_APPS_QUERY),
-    runHogQL(HOSTING_QUERY),
-    runHogQL(BACKEND_QUERY),
-    runHogQL(IMAGES_QUERY),
-    fetchGitHubRepo(),
-    ...NPM_PACKAGES.map(fetchNpmDownloads),
+    withTimeout(runHogQL(EDITING_QUERY)),
+    withTimeout(runHogQL(COMMITS_QUERY)),
+    withTimeout(runHogQL(NEW_PROJECTS_QUERY)),
+    withTimeout(runHogQL(AI_APPS_QUERY)),
+    withTimeout(runHogQL(HOSTING_QUERY)),
+    withTimeout(runHogQL(BACKEND_QUERY)),
+    withTimeout(runHogQL(IMAGES_QUERY)),
+    withTimeout(fetchGitHubRepo()),
+    ...NPM_PACKAGES.map((name) => withTimeout(fetchNpmDownloads(name))),
   ]);
   const stars = github?.stars ?? null;
 
@@ -130,15 +141,15 @@ export async function getLiveStats(): Promise<LiveStats> {
     templates,
     ...npmDays
   ] = await Promise.all([
-    runHogQLGroups(DAILY_EDITING_QUERY),
-    runHogQLGroups(DAILY_COMMITS_QUERY),
-    runHogQLGroups(COUNTRIES_QUERY),
-    runHogQLGroups(LANGUAGES_QUERY),
-    runHogQLGroups(DEVICES_QUERY),
-    runHogQLGroups(PLATFORMS_QUERY),
-    runHogQLGroups(AI_APP_BREAKDOWN_QUERY),
-    runHogQLGroups(TEMPLATES_QUERY),
-    ...NPM_PACKAGES.map(fetchNpmDailyDownloads),
+    withTimeout(runHogQLGroups(DAILY_EDITING_QUERY)),
+    withTimeout(runHogQLGroups(DAILY_COMMITS_QUERY)),
+    withTimeout(runHogQLGroups(COUNTRIES_QUERY)),
+    withTimeout(runHogQLGroups(LANGUAGES_QUERY)),
+    withTimeout(runHogQLGroups(DEVICES_QUERY)),
+    withTimeout(runHogQLGroups(PLATFORMS_QUERY)),
+    withTimeout(runHogQLGroups(AI_APP_BREAKDOWN_QUERY)),
+    withTimeout(runHogQLGroups(TEMPLATES_QUERY)),
+    ...NPM_PACKAGES.map((name) => withTimeout(fetchNpmDailyDownloads(name))),
   ]);
 
   const charts: LiveCharts = {
@@ -210,16 +221,16 @@ export async function getLiveStats(): Promise<LiveStats> {
                   : backend.live_sites - backend.tinacloud_sites,
             },
           ]
-        : [],
+        : null,
       backend?.live_sites,
       { label: (key) => BACKEND_NAMES[key] ?? null },
     ),
     aiApps: breakdown(
       'ai-apps',
       'developers running TinaCMS locally',
-      aiApps
+      aiApps && aiAppKinds
         ? [
-            ...counted(aiAppKinds),
+            ...(counted(aiAppKinds) ?? []),
             {
               key: 'none',
               count:
@@ -229,7 +240,7 @@ export async function getLiveStats(): Promise<LiveStats> {
                   : aiApps.local_developers - aiApps.ai_app_developers,
             },
           ]
-        : [],
+        : null,
       aiApps?.local_developers,
       {
         label: (key) => AI_APP_NAMES[key] ?? null,
@@ -438,18 +449,21 @@ function displayName(type: 'region' | 'language', code: string): string | null {
   }
 }
 
-function counted(rows: HogQLGroupRow[] | null): CountedKind[] {
-  return (rows ?? []).map((row) => ({ key: row.key, count: row.values.n }));
+function counted(rows: HogQLGroupRow[] | null): CountedKind[] | null {
+  return rows
+    ? rows.map((row) => ({ key: row.key, count: row.values.n }))
+    : null;
 }
 
 function breakdown(
   id: string,
   of: string,
-  parts: CountedKind[],
+  parts: CountedKind[] | null,
   whole: number | null | undefined,
   options: Parameters<typeof publishBreakdown>[2],
 ): LiveBreakdown | null {
-  const slices = publishBreakdown(parts, whole, options);
+  // A failed query is unknown, not an empty list: that would read "Other 100%".
+  const slices = parts && publishBreakdown(parts, whole, options);
   return slices?.length ? { id, of, slices, source: 'PostHog' } : null;
 }
 
