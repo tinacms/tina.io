@@ -1,0 +1,5 @@
+/* Match the card title and section navigation hover without recolouring the preview. */
+.links {
+  --text-body: var(--text-strong);
+  --text-link: var(--section-nav-hover);
+}

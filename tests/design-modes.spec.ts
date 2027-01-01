@@ -102,6 +102,13 @@ const indexLocator = (page: Page): Locator =>
 const isDark = (page: Page) =>
   modeRoot(page).evaluate((root) => root.classList.contains('dark'));
 
+const swatchColor = (page: Page, token: string) =>
+  page
+    .locator('#text-colors p')
+    .filter({ hasText: token })
+    .locator('span')
+    .evaluate((element) => getComputedStyle(element).backgroundColor);
+
 /**
  * Picks a mode with the toggle, at any width. Retries the click until it
  * takes, since a click before hydration does nothing.
@@ -535,15 +542,7 @@ test.describe('index', () => {
     }) => {
       await openDesign(page);
       await chooseMode(page, mode);
-      const swatch = page
-        .locator('#text-colors p')
-        .filter({
-          hasText: '--section-nav-hover',
-        })
-        .locator('span');
-      const orange = await swatch.evaluate(
-        (element) => getComputedStyle(element).backgroundColor,
-      );
+      const orange = await swatchColor(page, '--section-nav-hover');
       const expectHover = async (link: Locator) => {
         await link.hover();
         await expect(link).toHaveCSS('color', orange);
@@ -793,6 +792,33 @@ test.describe('index', () => {
 });
 
 test.describe('map', () => {
+  for (const mode of MODES) {
+    test(`card titles and part links share default and hover colours in ${mode}`, async ({
+      page,
+    }) => {
+      await openDesign(page);
+      await chooseMode(page, mode);
+      const map = page.getByRole('navigation', { name: MAP_LABEL });
+      const strong = await swatchColor(page, '--text-strong');
+      const orange = await swatchColor(page, '--section-nav-hover');
+
+      const rows = map.getByRole('list');
+      await expect(rows).toHaveCount(CATEGORY_LABELS.length);
+      for (const row of await rows.all()) {
+        const title = row.locator('li > a').first();
+        const part = row.locator('li p a').first();
+        await expect(title).toHaveCSS('color', strong);
+        await expect(part).toHaveCSS('color', strong);
+        await title.hover();
+        await expect(title).toHaveCSS('color', orange);
+        await expect(part).toHaveCSS('color', strong);
+        await part.hover();
+        await expect(part).toHaveCSS('color', orange);
+        await expect(title).toHaveCSS('color', strong);
+      }
+    });
+  }
+
   test('12. the map shows each category in its own row, every section with a preview, its name and its parts', async ({
     page,
   }) => {

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { BUTTON, FOCUS_RING_PEER } from '@/component/styles/buttons';
 import { BUTTON_LEVEL_GUIDE } from '@/component/styles/buttons.guide';
+import guideCard from '@/component/styles/GuideCard.module.css';
 import {
   BODY,
   BODY_SMALL,
@@ -10,7 +11,6 @@ import {
   PAGE_TITLE,
   SECTION_TITLE,
   SUB_HEADING,
-  SUBTLE_LINK,
   SURFACE,
   TITLE_LINK,
 } from '@/component/styles/typography';
@@ -111,7 +111,7 @@ export const FrontDoor = ({
               </div>
               <a
                 href={`#${section.id}`}
-                className={`${SUB_HEADING} ${TITLE_LINK} peer focus-visible:outline-hidden after:absolute after:inset-0 after:rounded-2xl`}
+                className={`${SUB_HEADING} ${TITLE_LINK} ${guideCard.links} peer focus-visible:outline-hidden after:absolute after:inset-0 after:rounded-2xl`}
               >
                 {section.title}
               </a>
@@ -119,13 +119,13 @@ export const FrontDoor = ({
                 aria-hidden
                 className={`${FOCUS_RING_PEER} pointer-events-none absolute inset-0 rounded-2xl`}
               />
-              <p className={BODY_SMALL}>
+              <p className={`${BODY_SMALL} ${guideCard.links}`}>
                 {section.groups.map((group, index) => (
                   <span key={group.id}>
                     {index > 0 && ' · '}
                     <a
                       href={`#${group.id}`}
-                      className={`${SUBTLE_LINK} relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center lg:inline lg:min-h-auto lg:min-w-auto`}
+                      className={`${TITLE_LINK} relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center lg:inline lg:min-h-auto lg:min-w-auto`}
                     >
                       {group.title}
                     </a>
