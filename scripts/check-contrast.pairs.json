@@ -343,6 +343,12 @@
       "exempt": "decorative divider"
     },
     {
+      "context": "Section navigation hover and press in the index and phone menu",
+      "fg": "--section-nav-hover",
+      "bg": ["page", "sky-page", "card", "--menu-surface", "menu-item-hover"],
+      "kind": "text"
+    },
+    {
       "context": "Nav menus: row text and its hover colour, on the panel and the hover row",
       "fg": ["--text-body", "--text-link-hover"],
       "bg": ["--menu-surface", "menu-item-hover"],

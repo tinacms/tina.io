@@ -118,6 +118,7 @@ Every piece of text uses one type role. Role names live in `components/styles/ty
 - **Colour follows the surface:** on a dark or orange container, put `ON_DARK` on the container; on a chip, pill or coloured row, put a `SURFACE.*` on it. The roles inside recolour themselves. Only the page title is orange.
 - **Rich text:** wrap markdown in `RICH_TEXT` (`RichTextWrapper` and `DocsTextWrapper` already do). The styled-components stylesheets `components/styles/RichText.tsx` and `DocsRichText.tsx` hold spacing only.
 - **Fonts** come with the roles. IBM Plex Sans ships 500 and 600 only, so headings have no bold.
+- **Section navigation** uses `SECTION_NAV_HEADING` for sidebar group headings and `EYEBROW` for group labels in the “On this page” menu. Both use `SECTION_NAV_LINK` for links. Hover and press use bold orange text, and keyboard focus shows an inset ring. Keep `INDEX_CURRENT` with `aria-current="location"` for the sidebar's orange bar. Site dropdowns keep `NAV_MENU_LINK` and inline links keep `LINK`. See `/design#section-navigation`.
 - **Tokens:** components name roles, `SURFACE.*`, `LINE.*`, `INK.*`, `DECOR.*` and `ON_DARK`, never colour tokens, palette shades or hex values. Primitives → semantic tokens → roles, each layer pointing only at the one before. How to use them: *Colour*.
 - **No role fits:** add one to `styles/tailwind.css`, `typography.ts` and `typography.guide.ts`, then use it.
 
@@ -152,7 +153,7 @@ Every button is one of three levels, all one size (#4964). Level names live in `
 - **Text links aren't buttons:** a standalone “Read more →” is `TextLink` (`components/ui/TextLink.tsx`), which always draws the short arrow; pass `as="span"` inside a card that is itself the link. Links inside a sentence are `LINK`. Never hand-build a text link with `EYEBROW_LINK` and an icon.
 - **Social links:** `SocialLinks` (`components/ui/SocialLinks.tsx`): button size in the neutral outline with brand-colour logos. Not a button level.
 - **Pagination:** numbered list pages use `Pagination`; the end of a blog post uses `PostPagination` (“Previous post” / “Next post” cards). Both in `components/ui/Pagination.tsx`.
-- **Segmented toggles:** `SegmentedToggle` (`components/ui/SegmentedToggle.tsx`) for one choice from a few short options, like Monthly / Annually. Don't hand-build one.
+- **Segmented toggles:** Use `SegmentedToggle` (`components/ui/SegmentedToggle.tsx`) for one choice from a few short options, like Monthly / Annually. Keep visible labels alongside optional decorative icons, as in the Light / Dark switcher on `/design`.
 - **Tabs:** flat tabs on dark code panels use `TAB_LIST` and `TAB` from `components/styles/tabs.ts`, with `role="tablist"` / `role="tab"` and `aria-selected`.
 - **Neutral outline:** white with a light slate border that darkens on hover (`NEUTRAL_OUTLINE`); the command field, social links, the current page number and post cards share it.
 - **Command field:** `CodeButton` only: `COMMAND_FIELD` and `COMMAND_COPY` (`menu.ts`) with the `COMMAND` type role for the command.

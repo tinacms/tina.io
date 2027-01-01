@@ -443,6 +443,8 @@
   --segmented-ink: var(--text-link);
   /* Top-level nav links (NAV_LINK): link blue. */
   --nav-link-ink: var(--text-link);
+  /* In-page section links on the sky wash and in the phone menu. */
+  --section-nav-hover: var(--orange-700);
   /* Pagination (the /blog list): ink numbers with a light slate outline on
      hover. The current page wears the neutral outline. */
   --pagination-ink: var(--ink-900);
@@ -837,6 +839,7 @@
   --segmented-ink: var(--neutral-200);
   /* Top-level nav links in the strong ink, blue on hover. */
   --nav-link-ink: var(--neutral-50);
+  --section-nav-hover: var(--orange-400);
   --pagination-ink: var(--neutral-50);
   --pagination-hover-border: var(--neutral-500);
   /* Content: social links and logos all near-white; code panels
@@ -1072,6 +1075,7 @@
   --segmented-track-edge: transparent;
   --segmented-ink: var(--text-link);
   --nav-link-ink: var(--text-link);
+  --section-nav-hover: var(--orange-700);
   --pagination-ink: var(--ink-900);
   --pagination-hover-border: var(--slate-300);
   --social-link-ink: var(--ink-900);
@@ -1226,7 +1230,6 @@
 }
 
 html {
-  min-width: 380px;
   width: 100%;
 }
 

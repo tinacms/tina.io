@@ -42,7 +42,7 @@ const TYPOGRAPHY: OutlineSection = {
 
 const COLOUR: OutlineSection = {
   id: 'color',
-  title: 'Color',
+  title: 'Colors',
   intro:
     "Each role sets its own text color, so components don't name colors. To change a text color, change the surface under it.",
   groups: [
@@ -73,11 +73,11 @@ const BUTTONS: OutlineSection = {
 const LINKS: OutlineSection = {
   id: 'links',
   title: 'Links',
-  intro: `Text links, social links and the neutral outline. ${ONE_LOOK}`,
+  intro: `Standalone links, social links and the neutral outline. ${ONE_LOOK}`,
   // Links and Navigation were one section; its old anchor lands here.
   aliases: ['links-and-navigation'],
   groups: [
-    { id: 'text-links', title: 'Text links' },
+    { id: 'text-links', title: 'Standalone links' },
     { id: 'social-links', title: 'Social links' },
     { id: 'neutral-outline', title: 'Neutral outline' },
   ],
@@ -86,8 +86,9 @@ const LINKS: OutlineSection = {
 const NAVIGATION: OutlineSection = {
   id: 'navigation',
   title: 'Navigation',
-  intro: `Pagination, dropdown menus, segmented toggles, tabs and the command field. ${ONE_LOOK}`,
+  intro: `Section navigation, pagination, dropdown menus, segmented toggles, tabs and the command field. ${ONE_LOOK}`,
   groups: [
+    { id: 'section-navigation', title: 'Section navigation' },
     { id: 'pagination', title: 'Pagination' },
     { id: 'menus', title: 'Dropdown menus' },
     { id: 'segmented-toggles', title: 'Segmented toggles' },

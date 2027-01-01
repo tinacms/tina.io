@@ -704,19 +704,6 @@ pre.prism-code.language-json {
   border-color: var(--tab-indicator);
   color: var(--text-strong);
 }
-/* The mode toggle's icons: the moon shows in light and the sun in
-   dark, from CSS alone, so the right one paints before hydration. */
-@utility mode-icon-light {
-  @variant dark {
-    display: none;
-  }
-}
-@utility mode-icon-dark {
-  display: none;
-  @variant dark {
-    display: inline-block;
-  }
-}
 
 /* ──────────────────────────────────────────────────────────────────────────
    ROLES — every text style on the site, defined once. Components use the
@@ -805,6 +792,13 @@ pre.prism-code.language-json {
 }
 @utility role-nav-menu-link {
   @apply font-sans font-medium text-lg xl:text-base leading-normal tracking-normal normal-case text-body transition-colors hover:text-link-hover;
+}
+@utility role-section-nav-heading {
+  @apply font-ibm-plex font-semibold text-base leading-normal tracking-widest uppercase text-label;
+}
+/* Same-page navigation. Keep the focus ring inside the scrollable index. */
+@utility role-section-nav-link {
+  @apply font-sans font-medium text-lg xl:text-base leading-normal tracking-normal normal-case text-body transition-colors focus-ring-inset hover:text-section-nav-hover hover:font-bold active:text-section-nav-hover active:font-bold;
 }
 @utility role-footer-link {
   @apply font-ibm-plex font-semibold text-base leading-normal tracking-wide uppercase text-strong;

@@ -9,10 +9,7 @@ import {
   SECTION_TITLE,
   SUB_HEADING,
 } from '@/component/styles/typography';
-import { TEXT_COLOURS } from '@/component/styles/typography.guide';
 import { Button } from '@/component/ui/Button';
-import { TextLink } from '@/component/ui/TextLink';
-import { SegmentedToggleExample } from './SegmentedToggleExample';
 
 /** The heading and body roles the type scale shows, largest first. */
 const SCALE = [
@@ -36,21 +33,6 @@ const TypeScale = () => (
   </div>
 );
 
-/**
- * Every text colour as one strip of swatches, each named underneath from lg;
- * below it the strip shows the colours only, and the table names them.
- */
-const ColourStrip = () => (
-  <div className="flex w-full">
-    {TEXT_COLOURS.map((c) => (
-      <div key={c.token} className="grid min-w-0 flex-1 gap-2">
-        <span className={`${c.swatch} block h-16`} />
-        <span className={`${CODE} hidden truncate lg:block`}>{c.token}</span>
-      </div>
-    ))}
-  </div>
-);
-
 /** The three button levels, side by side. */
 const ButtonLevels = () => (
   <div className="flex flex-wrap items-center gap-4">
@@ -62,22 +44,10 @@ const ButtonLevels = () => (
   </div>
 );
 
-const TextLinks = () => (
-  <div className="flex flex-wrap items-center gap-8">
-    <TextLink href="#text-links">Read more</TextLink>
-    <TextLink href="#text-links">See all events</TextLink>
-  </div>
-);
-
 /** Each section's graphic, keyed by the section's id. */
 const GRAPHICS: Record<string, () => ReactNode> = {
   typography: TypeScale,
-  color: ColourStrip,
   buttons: ButtonLevels,
-  links: TextLinks,
-  // The combined section the page had before Links and Navigation split.
-  'links-and-navigation': TextLinks,
-  navigation: () => <SegmentedToggleExample />,
 };
 
 export type SectionOpenerProps = {
@@ -85,11 +55,7 @@ export type SectionOpenerProps = {
   id: string;
 };
 
-/**
- * A section's opening graphic, drawn from its own roles and components: the
- * type scale, the text colours, the button levels, the text links or the
- * segmented toggle. It sits straight under the intro, with no lines around it.
- */
+/** Show the type scale or button levels below the section intro. */
 export const SectionOpener = ({ id }: SectionOpenerProps) => {
   const Graphic = GRAPHICS[id];
   if (!Graphic) {

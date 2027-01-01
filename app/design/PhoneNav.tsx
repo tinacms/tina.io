@@ -7,7 +7,7 @@ import { MENU_ITEM, MENU_PANEL, MENU_REVEAL } from '@/component/styles/menu';
 import {
   EYEBROW,
   LABEL,
-  NAV_MENU_LINK,
+  SECTION_NAV_LINK,
   SURFACE,
 } from '@/component/styles/typography';
 import { ModeToggle } from './ModeToggle';
@@ -70,13 +70,13 @@ export const PhoneNav = ({
 
   return (
     <div
-      className={`relative flex items-center justify-between gap-3 ${className}`}
+      className={`relative flex items-center justify-between gap-2 ${className}`}
     >
       <div ref={menuRef} className="relative">
         <button
           ref={triggerRef}
           type="button"
-          className={`${NEUTRAL_OUTLINE} ${FOCUS_RING} inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg px-4`}
+          className={`${NEUTRAL_OUTLINE} ${FOCUS_RING} inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg px-2.5 sm:px-4`}
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((isOpen) => !isOpen)}
@@ -102,7 +102,7 @@ export const PhoneNav = ({
                     <li key={section.id}>
                       <a
                         href={`#${section.id}`}
-                        className={`${MENU_ITEM} ${NAV_MENU_LINK} min-h-11`}
+                        className={`${MENU_ITEM} ${SECTION_NAV_LINK} min-h-11`}
                         onClick={() => setOpen(false)}
                       >
                         {section.title}
@@ -115,7 +115,7 @@ export const PhoneNav = ({
           </ul>
         </nav>
       </div>
-      <ModeToggle className={NEUTRAL_OUTLINE} />
+      <ModeToggle />
     </div>
   );
 };

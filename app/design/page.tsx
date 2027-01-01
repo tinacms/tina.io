@@ -39,7 +39,7 @@ import {
   ROLE_GROUPS,
   roleClass,
   SURFACE_GUIDE,
-  TEXT_COLOURS,
+  TEXT_COLOUR_ROWS,
   TYPE_EXCEPTIONS,
   TYPE_RULES,
 } from '@/component/styles/typography.guide';
@@ -47,6 +47,7 @@ import { Button, ButtonGroup } from '@/component/ui/Button';
 import { Pagination, PostPagination } from '@/component/ui/Pagination';
 import { SocialLinks, TINA_SOCIAL_LINKS } from '@/component/ui/SocialLinks';
 import { TextLink } from '@/component/ui/TextLink';
+import { ColourStrip } from './ColourStrip';
 import { FrontDoor } from './FrontDoor';
 import { Group } from './Group';
 import { GuideTable } from './GuideTable';
@@ -60,6 +61,7 @@ import {
 import { PhoneNav } from './PhoneNav';
 import { RoleTable } from './RoleTable';
 import { Section } from './Section';
+import { SectionIndex } from './SectionIndex';
 import { SegmentedToggleExample } from './SegmentedToggleExample';
 
 export const metadata: Metadata = {
@@ -92,10 +94,10 @@ export default function StyleGuidePage() {
     // The site layout already provides <main>. Below lg the index column is
     // hidden, the content wrapper is display: contents, and the header's
     // phone navigation takes the index's place.
-    <div className="mx-auto grid w-full max-w-(--breakpoint-2xl) gap-16 px-4 py-16 md:px-8 lg:flex lg:items-start lg:gap-12 lg:px-12">
+    <div className="mx-auto grid w-full max-w-(--breakpoint-2xl) gap-20 px-4 py-16 md:px-8 lg:flex lg:items-start lg:gap-12 lg:px-12">
       <IndexColumn />
 
-      <div className="max-lg:contents lg:grid lg:min-w-0 lg:flex-1 lg:gap-16">
+      <div className="max-lg:contents lg:grid lg:min-w-0 lg:flex-1 lg:gap-24">
         <header>
           <PhoneNav
             categories={OUTLINE_CATEGORIES}
@@ -161,23 +163,45 @@ export default function StyleGuidePage() {
             title="Text colors"
             intro="Check these when you add a role. The values live in app/global.css."
           >
+            <ColourStrip />
             <GuideTable
               columns={['Token', 'Used by', 'Use for']}
-              rows={TEXT_COLOURS.map((c) => ({
+              rows={TEXT_COLOUR_ROWS.map((c) => ({
                 key: c.token,
                 cells: [
-                  <p key="token" className={`${CODE} whitespace-nowrap`}>
+                  <p
+                    key="token"
+                    className={`${CODE} flex items-center gap-2 md:min-w-44`}
+                  >
                     <span
-                      className={`${c.swatch} mr-2 inline-block size-3 rounded-sm align-middle`}
+                      className={`${c.swatch} size-3 shrink-0 rounded-sm`}
                     />
                     {c.token}
                   </p>,
-                  <p key="used" className={CODE}>
+                  <p key="used" className={`${CODE} wrap-anywhere md:min-w-36`}>
                     {c.usedBy.join(', ')}
                   </p>,
-                  <p key="use" className={BODY_SMALL}>
-                    {c.useFor}
-                  </p>,
+                  <div
+                    key="use"
+                    className={`${BODY_SMALL} wrap-anywhere md:min-w-48`}
+                  >
+                    <p>{c.useFor}</p>
+                    {c.gradientStops && (
+                      <>
+                        <p className="mt-3">
+                          The <code className={CODE}>*</code> represents the
+                          three gradient stops:
+                        </p>
+                        <ul className="mt-1 list-disc pl-5">
+                          {c.gradientStops.map(({ token, position }) => (
+                            <li key={token}>
+                              <code className={CODE}>{token}</code> ({position})
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>,
                 ],
               }))}
             />
@@ -210,7 +234,7 @@ export default function StyleGuidePage() {
             />
             <GuideTable
               columns={['Background', 'Surface', 'Use for']}
-              widths={['w-5/12', 'w-1/6', 'w-5/12']}
+              widths={['w-1/3', 'w-1/3 xl:w-1/4', 'w-auto']}
               rows={PAGE_BACKGROUNDS.map((b) => ({
                 key: b.label,
                 cells: [
@@ -227,7 +251,7 @@ export default function StyleGuidePage() {
                       </p>
                     ))}
                   </div>,
-                  <p key="name" className={CODE}>
+                  <p key="name" className={`${CODE} wrap-anywhere`}>
                     SURFACE.{b.name}
                   </p>,
                   <p key="use" className={BODY_SMALL}>
@@ -444,13 +468,10 @@ export default function StyleGuidePage() {
           <Section id={LINKS.id} title={LINKS.title} intro={LINKS.intro}>
             <Group
               id="text-links"
-              title="Text links"
-              intro="TextLink for a standalone “Read more →”: SLUB in the link color, underlined, always ending in the short arrow. No other arrow or icon. Inside a card that is itself the link, use as=&quot;span&quot;. Links inside a sentence are LINK."
+              title="Standalone links"
+              intro="Use TextLink for a standalone link like “Read more →”. It includes an underline and a short arrow. If the entire card is clickable, use as=&quot;span&quot;. For a link within a sentence, use LINK."
             >
-              <div className="flex flex-wrap items-center gap-8">
-                <TextLink href="#text-links">Read more</TextLink>
-                <TextLink href="#text-links">See all events</TextLink>
-              </div>
+              <TextLink href="#text-links">Read more</TextLink>
             </Group>
             <Group
               id="social-links"
@@ -476,6 +497,17 @@ export default function StyleGuidePage() {
           title={NAVIGATION.title}
           intro={NAVIGATION.intro}
         >
+          <Group
+            id="section-navigation"
+            title="Section navigation"
+            intro="Use SECTION_NAV_HEADING for sidebar groups and EYEBROW for group labels in the “On this page” menu. Both use SECTION_NAV_LINK for links. Hover or press a link to see it turn bold and orange. Tab to a link to see its focus ring. The orange bar (INDEX_CURRENT) marks the current section as you scroll."
+          >
+            <SectionIndex
+              categories={OUTLINE_CATEGORIES}
+              label="Section navigation example"
+              className="w-full max-w-64"
+            />
+          </Group>
           <Group
             id="pagination"
             title="Pagination"
@@ -545,7 +577,7 @@ export default function StyleGuidePage() {
           <Group
             id="segmented-toggles"
             title="Segmented toggles"
-            intro="SegmentedToggle: one choice from two or three short options, like Monthly / Annually. A frosted track with square corners, link-blue options, and a Secondary blue thumb that slides under the selected one. In dark mode the track is the card with the strong edge, and the options take the body ink. Each option is a pressed button."
+            intro="Use SegmentedToggle for a choice that takes effect immediately, like Monthly or Annually. Keep each label visible, even when you add an icon, as in this guide’s Light and Dark switcher. The selected option has a blue background and is announced as pressed."
           >
             <SegmentedToggleExample />
           </Group>

@@ -30,7 +30,9 @@ const ROUTE = '/design';
 const MODES = ['light', 'dark'] as const;
 type Mode = (typeof MODES)[number];
 
-const WIDTHS = { desktop: 1440, phone: 390 } as const;
+const WIDTHS = { desktop: 1440, phone: 390, smallPhone: 320 } as const;
+/** The narrowest width with side-by-side table cells (md). */
+const TABLE_MIN_WIDTH = 768;
 /** The narrowest width with the index column and the toggle (lg). */
 const INDEX_MIN_WIDTH = 1024;
 const VIEWPORT_HEIGHT = 900;
@@ -67,12 +69,12 @@ const KNOWN_CONSOLE_ERRORS: {
 
 /**
  * The toggle and index contract: .dark on <html>,
- * a "Dark mode" button pressed when dark, the choice stored under
+ * a "Color theme" group with the active mode pressed, the choice stored under
  * tina-design-mode, and the visible "Style guide sections" nav as the index.
  * Below lg that label is on the phone menu instead, shown while it is open.
  */
 const MODE_ROOT_SELECTOR = 'html';
-const TOGGLE_NAME = /^dark mode$/i;
+const TOGGLE_NAME = 'Color theme';
 const STORAGE_KEY = 'tina-design-mode';
 const INDEX_LABEL = 'Style guide sections';
 /** The guide's categories, in order, as the index and the map label them. */
@@ -88,24 +90,39 @@ const DARK_CLASS = /\bdark\b/;
 const modeRoot = (page: Page): Locator =>
   page.locator(MODE_ROOT_SELECTOR).first();
 const toggleLocator = (page: Page): Locator =>
-  page.getByRole('button', { name: TOGGLE_NAME });
+  page.getByRole('group', { name: TOGGLE_NAME });
+const modeButton = (page: Page, mode: Mode) =>
+  toggleLocator(page).getByRole('button', {
+    name: mode === 'light' ? 'Light' : 'Dark',
+    exact: true,
+  });
 /** Only the visible nav: the index from lg up, the open phone menu below. */
 const indexLocator = (page: Page): Locator =>
   page.getByRole('navigation', { name: INDEX_LABEL });
 const isDark = (page: Page) =>
   modeRoot(page).evaluate((root) => root.classList.contains('dark'));
 
+const swatchColor = (page: Page, token: string) =>
+  page
+    .locator('#text-colors p')
+    .filter({ hasText: token })
+    .locator('span')
+    .evaluate((element) => getComputedStyle(element).backgroundColor);
+
 /**
  * Picks a mode with the toggle, at any width. Retries the click until it
  * takes, since a click before hydration does nothing.
  */
 const chooseMode = async (page: Page, mode: Mode) => {
-  const toggle = toggleLocator(page);
   await expect(async () => {
     if ((await isDark(page)) !== (mode === 'dark')) {
-      await toggle.click();
+      await modeButton(page, mode).click();
     }
     expect(await isDark(page)).toBe(mode === 'dark');
+    await expect(modeButton(page, mode)).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   }).toPass();
 };
 
@@ -279,7 +296,57 @@ for (const mode of MODES) {
   }
 }
 
-// Every section and group has its own id, the slug of its own title.
+test('guide headings link to their existing section or group', async ({
+  page,
+}) => {
+  await openDesign(page);
+  const headings = page.locator('main section[id] :is(h2, h3)');
+  const missing = await headings.evaluateAll((items) =>
+    items
+      .filter((heading) => {
+        const target = heading.closest('[id]');
+        return !target || heading.querySelector('a')?.hash !== `#${target.id}`;
+      })
+      .map((heading) => heading.textContent),
+  );
+  expect(missing).toEqual([]);
+
+  const link = page.locator('#text-links h3 a');
+  await expect(link).toHaveAccessibleName('Standalone links');
+  await link.hover();
+  await expect(link.locator('svg')).toHaveCSS('opacity', '1');
+  await page.mouse.move(0, 0);
+  await expect(link.locator('svg')).toHaveCSS('opacity', '0');
+  await page.locator('#text-links a.arrow-link').first().focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(link).toBeFocused();
+  await expect(link.locator('svg')).toHaveCSS('opacity', '1');
+  await link.press('Enter');
+  await expect(page).toHaveURL(/#text-links$/);
+  await expect(
+    indexLocator(page).locator('[aria-current="location"]'),
+  ).toHaveText('Links');
+});
+
+test('surface names fit their column when the table and sidebar appear', async ({
+  page,
+}) => {
+  await openDesign(page);
+  await page.evaluate(() => document.fonts.ready);
+  const names = page.locator('#surfaces').getByText(/^SURFACE\./);
+  await expect(names.filter({ hasText: 'SURFACE.pagePlain' })).toBeVisible();
+  for (const width of [TABLE_MIN_WIDTH, INDEX_MIN_WIDTH, WIDTHS.desktop]) {
+    await page.setViewportSize({ width, height: VIEWPORT_HEIGHT });
+    const overflowing = await names.evaluateAll((labels) =>
+      labels
+        .filter((label) => label.scrollWidth > label.clientWidth)
+        .map((label) => label.textContent),
+    );
+    expect(overflowing, `surface names at ${width}px`).toEqual([]);
+  }
+});
+
+// Section and group ids stay unique even when their titles change.
 test('no DOM id repeats on /design', async ({ page }) => {
   await openDesign(page);
   const repeated = await page.evaluate(() => {
@@ -371,6 +438,10 @@ test.describe('toggle', () => {
     await openDesign(page);
     await page.emulateMedia({ colorScheme: 'dark' });
     await expect(modeRoot(page)).toHaveClass(DARK_CLASS);
+    await expect(modeButton(page, 'dark')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
 
     await chooseMode(page, 'light');
     await page.emulateMedia({ colorScheme: 'light' });
@@ -378,41 +449,46 @@ test.describe('toggle', () => {
     await expect(modeRoot(page)).not.toHaveClass(DARK_CLASS);
   });
 
-  for (const width of [WIDTHS.desktop, INDEX_MIN_WIDTH, WIDTHS.phone]) {
+  for (const width of [INDEX_MIN_WIDTH, ...Object.values(WIDTHS)]) {
     test(`4. the toggle is named, keyboard-operable, outlined and visible at ${width}px`, async ({
       page,
     }) => {
       const MAX_TABS = 40;
       await page.setViewportSize({ width, height: VIEWPORT_HEIGHT });
+      await page.emulateMedia({ colorScheme: 'light' });
       await openDesign(page);
       const toggle = toggleLocator(page);
       await expect(toggle).toHaveAccessibleName(TOGGLE_NAME);
-      await expect(toggle, `toggle at ${width}px`).toBeInViewport();
+      await expect(toggle, `toggle at ${width}px`).toBeInViewport({ ratio: 1 });
       // Key presses before hydration do nothing, so wait for React's handlers.
-      await waitForHydration(toggle);
+      const light = modeButton(page, 'light');
+      const dark = modeButton(page, 'dark');
+      await waitForHydration(light);
+      await expect(light).toHaveText('Light');
+      await expect(dark).toHaveText('Dark');
 
       for (let tab = 0; tab < MAX_TABS; tab++) {
         await page.keyboard.press('Tab');
         if (
-          await toggle.evaluate((element) => element === document.activeElement)
+          await light.evaluate((element) => element === document.activeElement)
         ) {
           break;
         }
       }
-      await expect(toggle).toBeFocused();
-      expect(
-        await toggle.evaluate(
-          (element) => getComputedStyle(element).outlineStyle,
-        ),
-        'focus outline',
-      ).not.toBe('none');
-
-      for (const key of ['Space', 'Enter']) {
-        const before = await isDark(page);
-        await page.keyboard.press(key);
-        await expect.poll(() => isDark(page), `${key} switches`).toBe(!before);
-        await expect(toggle).toHaveAttribute('aria-pressed', String(!before));
-      }
+      await expect(light).toBeFocused();
+      await expect(light).not.toHaveCSS('outline-style', 'none');
+      await page.keyboard.press('Tab');
+      await expect(dark).toBeFocused();
+      await expect(dark).not.toHaveCSS('outline-style', 'none');
+      await page.keyboard.press('Space');
+      await expect(modeRoot(page)).toHaveClass(DARK_CLASS);
+      await expect(dark).toHaveAttribute('aria-pressed', 'true');
+      await expect(light).toHaveAttribute('aria-pressed', 'false');
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Enter');
+      await expect(modeRoot(page)).not.toHaveClass(DARK_CLASS);
+      await expect(light).toHaveAttribute('aria-pressed', 'true');
+      await expect(dark).toHaveAttribute('aria-pressed', 'false');
     });
   }
 
@@ -460,6 +536,48 @@ test.describe('index', () => {
   const currentLinks = (page: Page) =>
     indexLocator(page).locator('a[aria-current="location"]');
 
+  for (const mode of MODES) {
+    test(`section links use the documented orange in ${mode} and keep the current marker`, async ({
+      page,
+    }) => {
+      await openDesign(page);
+      await chooseMode(page, mode);
+      const orange = await swatchColor(page, '--section-nav-hover');
+      const expectHover = async (link: Locator) => {
+        await link.hover();
+        await expect(link).toHaveCSS('color', orange);
+        await expect(link).toHaveCSS('font-weight', '700');
+      };
+
+      const index = indexLocator(page);
+      const marker = currentLinks(page);
+      await expect(marker).toHaveAttribute('href', '#typography');
+      const bar = await marker.evaluate(
+        (element) => getComputedStyle(element).borderLeft,
+      );
+      const color = index.getByRole('link', { name: 'Colors', exact: true });
+      await expect(color).toHaveCSS('font-weight', '500');
+      await expectHover(color);
+      await expect(marker).toHaveAttribute('href', '#typography');
+      await expect(marker).toHaveCSS('border-left', bar);
+      await expectHover(page.locator('#section-navigation a[href="#color"]'));
+
+      const menuLink = page.locator('#menus').getByRole('link', {
+        name: 'Docs for TinaCMS',
+      });
+      await menuLink.hover();
+      await expect(menuLink).toHaveCSS('font-weight', '500');
+      await expect(menuLink).not.toHaveCSS('color', orange);
+
+      await page.setViewportSize({
+        width: WIDTHS.phone,
+        height: VIEWPORT_HEIGHT,
+      });
+      await page.getByRole('button', { name: MENU_TRIGGER_NAME }).click();
+      await expectHover(color);
+    });
+  }
+
   test('7. the index lists the category labels and every section once, in page order', async ({
     page,
   }) => {
@@ -484,6 +602,13 @@ test.describe('index', () => {
       result.sections,
     );
     expect(result.labels, 'category labels').toEqual(CATEGORY_LABELS);
+    const index = indexLocator(page);
+    for (const heading of await index.locator('p').all()) {
+      await expect(heading).toHaveCSS('font-size', '16px');
+      await expect(heading).toHaveCSS('font-weight', '600');
+    }
+    await expect(index.locator(':scope > ul')).toHaveCSS('row-gap', '32px');
+    await expect(index.locator('..')).toHaveCSS('row-gap', '32px');
   });
 
   test('7a. the page labels each category above the section it opens', async ({
@@ -667,6 +792,33 @@ test.describe('index', () => {
 });
 
 test.describe('map', () => {
+  for (const mode of MODES) {
+    test(`card titles and part links share default and hover colours in ${mode}`, async ({
+      page,
+    }) => {
+      await openDesign(page);
+      await chooseMode(page, mode);
+      const map = page.getByRole('navigation', { name: MAP_LABEL });
+      const strong = await swatchColor(page, '--text-strong');
+      const orange = await swatchColor(page, '--section-nav-hover');
+
+      const rows = map.getByRole('list');
+      await expect(rows).toHaveCount(CATEGORY_LABELS.length);
+      for (const row of await rows.all()) {
+        const title = row.locator('li > a').first();
+        const part = row.locator('li p a').first();
+        await expect(title).toHaveCSS('color', strong);
+        await expect(part).toHaveCSS('color', strong);
+        await title.hover();
+        await expect(title).toHaveCSS('color', orange);
+        await expect(part).toHaveCSS('color', strong);
+        await part.hover();
+        await expect(part).toHaveCSS('color', orange);
+        await expect(title).toHaveCSS('color', strong);
+      }
+    });
+  }
+
   test('12. the map shows each category in its own row, every section with a preview, its name and its parts', async ({
     page,
   }) => {
@@ -747,9 +899,7 @@ test.describe('map', () => {
               ),
             ).size,
         );
-        const strip = document.querySelector(
-          'section#color > :first-child > :last-child',
-        );
+        const strip = document.querySelector('#text-colors > div:has(+ table)');
         const shown = Array.from(strip?.querySelectorAll('span') ?? []).filter(
           (span) => span.getClientRects().length > 0,
         );
@@ -822,7 +972,8 @@ test.describe('map', () => {
     const trigger = page.getByRole('button', { name: MENU_TRIGGER_NAME });
     for (const [name, control] of [
       ['trigger', trigger],
-      ['toggle', toggleLocator(page)],
+      ['light', modeButton(page, 'light')],
+      ['dark', modeButton(page, 'dark')],
     ] as const) {
       const size = await sizeOf(control);
       expect(size.width, `${name} width`).toBeGreaterThanOrEqual(TAP_TARGET_PX);

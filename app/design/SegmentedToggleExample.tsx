@@ -11,15 +11,17 @@ export const SegmentedToggleExample = ({
 }) => {
   const [period, setPeriod] = useState<'monthly' | 'annually'>('monthly');
   return (
-    <SegmentedToggle
-      label="Billing period"
-      options={[
-        { value: 'monthly', label: 'Monthly' },
-        { value: 'annually', label: 'Annually' },
-      ]}
-      value={period}
-      onChange={setPeriod}
-      fill={fill}
-    />
+    <div className={fill ? 'w-full' : 'w-full max-w-xs'}>
+      <SegmentedToggle
+        label="Billing period"
+        options={[
+          { value: 'monthly', label: 'Monthly' },
+          { value: 'annually', label: 'Annually' },
+        ]}
+        value={period}
+        onChange={setPeriod}
+        fill
+      />
+    </div>
   );
 };

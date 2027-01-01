@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   SEGMENTED_OPTION,
   SEGMENTED_SELECTED,
@@ -16,18 +17,16 @@ export const SegmentedToggle = <T extends string>({
   label,
   fill = false,
 }: {
-  options: { value: NoInfer<T>; label: string }[];
-  value: T;
+  options: { value: NoInfer<T>; label: string; icon?: ReactNode }[];
+  /** A browser preference can be unknown until hydration. */
+  value: T | null;
   onChange: (value: NoInfer<T>) => void;
   /** What the toggle chooses, for screen readers, e.g. “Billing period”. */
   label: string;
   /** Stretch to the container's width, options sharing it, with tighter side padding. */
   fill?: boolean;
 }) => {
-  const selected = Math.max(
-    0,
-    options.findIndex((option) => option.value === value),
-  );
+  const selected = options.findIndex((option) => option.value === value);
   return (
     // biome-ignore lint/a11y/useSemanticElements: a pressed-button group, not a fieldset of inputs
     <div
@@ -37,23 +36,36 @@ export const SegmentedToggle = <T extends string>({
     >
       {/* Calculated, so set inline: the thumb is one option wide and
           slides by whole options to the selected one. */}
-      <span
-        aria-hidden="true"
-        className={SEGMENTED_SELECTED}
-        style={{
-          width: `${100 / options.length}%`,
-          transform: `translateX(${selected * 100}%)`,
-        }}
-      />
+      {selected >= 0 && (
+        <span
+          aria-hidden="true"
+          className={SEGMENTED_SELECTED}
+          style={{
+            width: `${100 / options.length}%`,
+            transform: `translateX(${selected * 100}%)`,
+          }}
+        />
+      )}
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
           aria-pressed={option.value === value}
-          className={fill ? `${SEGMENTED_OPTION} px-4` : SEGMENTED_OPTION}
+          className={
+            fill
+              ? `${SEGMENTED_OPTION} ${option.icon ? 'px-2' : 'px-4'}`
+              : SEGMENTED_OPTION
+          }
           onClick={() => onChange(option.value)}
         >
-          {option.label}
+          {option.icon ? (
+            <span className="flex items-center justify-center gap-1.5">
+              <span aria-hidden="true">{option.icon}</span>
+              {option.label}
+            </span>
+          ) : (
+            option.label
+          )}
         </button>
       ))}
     </div>

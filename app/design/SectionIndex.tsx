@@ -2,7 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { INDEX_CURRENT } from '@/component/styles/tabs';
-import { EYEBROW, NAV_MENU_LINK } from '@/component/styles/typography';
+import {
+  SECTION_NAV_HEADING,
+  SECTION_NAV_LINK,
+} from '@/component/styles/typography';
 import type { OutlineCategory, OutlineSection } from './outline';
 
 /**
@@ -72,9 +75,11 @@ const keepInView = (container: HTMLElement | null, link: Element | null) => {
  */
 export const SectionIndex = ({
   categories,
+  label = 'Style guide sections',
   className = '',
 }: {
   categories: OutlineCategory[];
+  label?: string;
   className?: string;
 }) => {
   const [current, setCurrent] = useState<string | null>(null);
@@ -133,11 +138,11 @@ export const SectionIndex = ({
   }, [current]);
 
   return (
-    <nav ref={navRef} aria-label="Style guide sections" className={className}>
-      <ul className="grid gap-4">
+    <nav ref={navRef} aria-label={label} className={className}>
+      <ul className="grid gap-8">
         {categories.map((category) => (
-          <li key={category.title} className="grid gap-4">
-            <p className={`${EYEBROW} pl-3`}>{category.title}</p>
+          <li key={category.title} className="grid gap-4 pl-3">
+            <p className={SECTION_NAV_HEADING}>{category.title}</p>
             <ul className="grid gap-4">
               {category.sections.map((section) => {
                 const isCurrent = current === section.id;
@@ -145,7 +150,7 @@ export const SectionIndex = ({
                   <li key={section.id}>
                     <a
                       href={`#${section.id}`}
-                      className={`${NAV_MENU_LINK} block border-l-2 ${isCurrent ? INDEX_CURRENT : 'border-transparent'} pl-3`}
+                      className={`${SECTION_NAV_LINK} block border-l-2 ${isCurrent ? INDEX_CURRENT : 'border-transparent'} pl-2.5`}
                       aria-current={isCurrent ? 'location' : undefined}
                       onClick={() => hold(`#${section.id}`)}
                     >

@@ -31,7 +31,7 @@ const SpecList = ({ columns, rows }: GuideTableProps) => (
       return (
         <li
           key={row.key}
-          className={`grid gap-6 border-t ${LINE.subtle} py-8 last:border-b md:grid-cols-2 md:gap-x-12`}
+          className={`grid gap-6 border-t ${LINE.subtle} py-8 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-2 md:gap-x-12`}
         >
           <div className="min-w-0 self-center wrap-anywhere">{specimen}</div>
           <dl className="grid min-w-0 content-center gap-3">
@@ -63,7 +63,7 @@ export const GuideTable = (props: GuideTableProps) => {
   }
   return (
     <table
-      className={`w-full text-left max-md:block ${widths ? 'md:table-fixed' : ''}`}
+      className={`w-full text-left max-md:block max-md:[table+&]:border-t ${LINE.subtle} max-md:[table+&]:pt-5 ${widths ? 'md:table-fixed' : ''}`}
     >
       {widths && (
         <colgroup>
@@ -88,7 +88,7 @@ export const GuideTable = (props: GuideTableProps) => {
         {rows.map((row) => (
           <tr
             key={row.key}
-            className={`border-t ${LINE.subtle} max-md:grid max-md:gap-3 max-md:py-5 md:last:border-b`}
+            className={`border-t ${LINE.subtle} max-md:grid max-md:gap-3 max-md:py-5 max-md:first:border-t-0 max-md:first:pt-0 max-md:last:pb-0 md:last:[&>td]:pb-0`}
           >
             {row.cells.map((cell, i) => (
               <td
